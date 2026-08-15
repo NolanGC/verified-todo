@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Alchemy (IaC state/build output)
+.alchemy/
+
+# Vite/Vitest
+.vite/
+coverage/
+
+# Editor/OS
+.DS_Store

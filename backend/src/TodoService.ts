@@ -32,12 +32,8 @@ const toWireTodo = (row: TodoRow): typeof Todo.Encoded => ({
   createdAt: row.createdAt.getTime(),
 });
 
-// Declared as a bare Tag, with `.make()` attaching props + runtime below,
-// so the name can be computed from `Stage` — `precreate` reads a directly
-// literal `name` field raw (before Input/Output resolution runs), so a
-// Stage-derived name only resolves correctly as the *whole* props Effect
-// that `.make()` accepts, not as an Effect embedded in one field of a
-// plain object.
+// Bare Tag + `.make()` so `name` can come from `Stage`: precreate reads a
+// literal `name` raw, so it must resolve as the whole props Effect.
 export class TodoService extends Cloudflare.Worker<
   TodoService,
   Cloudflare.WorkerShape
@@ -45,21 +41,12 @@ export class TodoService extends Cloudflare.Worker<
 
 export default TodoService.make(
   Effect.gen(function* () {
-    // This whole module (props *and* impl) is bundled as the deployed
-    // worker's own script (`main: import.meta.url` below), so this
-    // generator body executes a second time inside the actual Workers
-    // runtime on cold start — where `Stage` doesn't exist (it's a
-    // CLI/plan-time-only service). Guard it the same way alchemy's own
-    // binding services do: skip the plan-only lookup once deployed, since
-    // a deployed worker never needs its own `name` at runtime, only at
-    // precreate/reconcile time on the CLI side.
+    // This module is also the deployed worker's script, so this body reruns
+    // in the Workers runtime, where the plan-time-only `Stage` is absent.
     const stage = globalThis.__ALCHEMY_RUNTIME__ ? "" : yield* Stage;
     return {
-      // Deterministic (stage-only, no random suffix) so alchemy.run.ts can
-      // compute VITE_API_URL and FRONTEND_ORIGIN as plain strings before
-      // either worker deploys — no circular dependency on each other's
-      // Output. Sanitized the same way as in alchemy.run.ts so both sides
-      // derive the identical DNS-safe name.
+      // Deterministic and DNS-safe, matching alchemy.run.ts, so both URLs are
+      // known before either worker deploys.
       name: `verified-todo-api-${stage.toLowerCase().replace(/[^a-z0-9-]/g, "-")}`,
       main: import.meta.url,
       dev: { port: 1339, strictPort: true },
@@ -226,11 +213,8 @@ export default TodoService.make(
       ),
     };
   }).pipe(
-    // `Layer.fresh`: ConnectBinding captures the host worker it binds to,
-    // and Effect memoizes layer builds globally — without `fresh`, another
-    // worker's build could reuse this one and the Hyperdrive binding would
-    // land on only one of them. Provided once here so BetterAuthPg and the
-    // direct Drizzle connection above share the same binding.
+    // `Layer.fresh` because ConnectBinding captures its host worker and Effect
+    // memoizes layers globally — sharing it would bind only one worker.
     Effect.provide(BetterAuthPg),
     Effect.provide(Layer.fresh(Cloudflare.Hyperdrive.ConnectBinding)),
   ),

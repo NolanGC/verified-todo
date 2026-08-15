@@ -37,20 +37,10 @@ type MakeAuthOptions = {
   isLocal: boolean;
 };
 
-// Exactly one origin may make credentialed requests: the frontend bound as
-// FRONTEND_ORIGIN in alchemy.run.ts (the deployed Website in cloud stages,
-// http://localhost:1337 under `alchemy dev`). Nothing else — a wildcard
-// would let any site ride the SameSite=None session cookie, and even a
-// dev-localhost entry would let a local process hit production with it.
-// Option.none means the binding is missing (a wiring bug): deny everything.
-//
-// The packaged desktop app (packages/desktop) is the one exception: Tauri
-// serves the same frontend bundle from a fixed local origin
-// (`tauri://localhost` on macOS/Linux, `http://tauri.localhost` on Windows).
-// Allowing it does not reopen the wildcard hole: browsers can't fake these
-// origins, and each Tauri app has its own webview cookie jar, so no other
-// process can ride the session cookie. Under `alchemy dev` the desktop shell
-// loads http://localhost:1337 directly and never hits this branch.
+// Only FRONTEND_ORIGIN may make credentialed requests. A wildcard would let
+// any site ride the SameSite=None session cookie; Option.none (missing
+// binding) denies everything. The Tauri origins are the one exception —
+// browsers can't fake them and each app has its own cookie jar.
 const DESKTOP_ORIGINS: ReadonlySet<string> = new Set([
   "tauri://localhost",
   "http://tauri.localhost",
@@ -99,10 +89,8 @@ const makeAuth = (pool: pg.Pool, options: MakeAuthOptions) => {
       const origin = request?.headers.get("origin");
       return origin != null && isAllowedOrigin(origin) ? [origin] : [];
     },
-    // Prod: the frontend and this worker are different workers.dev sites,
-    // so the session cookie must be `SameSite=None; Secure` to cross sites.
-    // Dev: both origins are localhost (same-site), and Safari refuses
-    // `Secure` cookies over plain http, so keep the defaults there.
+    // Prod is cross-site, so the cookie needs `SameSite=None; Secure`. Dev is
+    // same-site localhost, where Safari refuses `Secure` over http.
     advanced: options.isLocal
       ? {}
       : {
@@ -120,11 +108,7 @@ const makeAuth = (pool: pg.Pool, options: MakeAuthOptions) => {
 type AuthInstance = ReturnType<typeof makeAuth>;
 
 export type BetterAuthApi = {
-  /**
-   * Whether `origin` may make credentialed requests against this worker.
-   * Reads the worker environment when called, so only invoke it inside a
-   * request handler (where the runtime env exists).
-   */
+  /** Reads the worker env, so call only inside a request handler. */
   isAllowedOrigin: (origin: string) => boolean;
   withAuth: <A>(
     requestUrl: string,
@@ -137,25 +121,17 @@ export type BetterAuthApi = {
 };
 
 /**
- * Effect-native BetterAuth for workers. `withAuth` builds a per-invocation
- * BetterAuth instance over the shared Hyperdrive connection: pg sockets
- * cannot be reused across Worker invocations, so a fresh single-connection
- * pool is opened per request (cheap — Hyperdrive does the real pooling
- * server-side) and closed when the effect settles.
+ * Effect-native BetterAuth for workers. `withAuth` opens a fresh pool per
+ * invocation, since pg sockets can't cross Worker invocations; Hyperdrive
+ * does the real pooling server-side.
  */
 export class BetterAuth extends Context.Service<BetterAuth, BetterAuthApi>()(
   "BetterAuth",
 ) {}
 
-/**
- * Request-level helpers shared by every worker that gates routes on the
- * BetterAuth session. Build once per worker from the yielded `BetterAuth`
- * service.
- */
+/** Route-gating helpers; build once per worker from `BetterAuth`. */
 export const makeAuthGate = (auth: BetterAuthApi) => {
-  // Resolve the caller's session from the request cookie. Runs on every
-  // gated route; BetterAuth's cookie cache answers most lookups without
-  // touching the database.
+  // BetterAuth's cookie cache answers most lookups without hitting the db.
   const sessionUser: Effect.Effect<
     Option.Option<AuthUser>,
     AuthError,
@@ -178,17 +154,13 @@ export const makeAuthGate = (auth: BetterAuthApi) => {
       ),
     );
 
-  // Credentialed CORS: the session cookie only flows cross-origin when the
-  // specific origin is echoed back (a wildcard is invalid with
-  // credentials); the allowlist is the deployed frontend.
+  // Credentialed CORS: a wildcard is invalid, the origin must be echoed back.
   const cors = HttpMiddleware.cors({
     allowedOrigins: auth.isAllowedOrigin,
     credentials: true,
   });
 
-  // BetterAuth owns everything under /api/auth/* (sign-up, sign-in,
-  // sign-out, get-session, and OAuth callbacks later); mount this on that
-  // route.
+  // BetterAuth owns everything under /api/auth/*; mount this there.
   const handleAuthApi = Effect.gen(function* () {
     const request = yield* HttpServerRequest.HttpServerRequest;
     const source = request.source as Request;
@@ -214,11 +186,8 @@ export const BetterAuthPg = Layer.effect(
       "BETTER_AUTH_SECRET",
     );
 
-    // FRONTEND_ORIGIN is a plain-text binding attached in alchemy.run.ts
-    // (the Website's URL — it can't be bound from here without creating a
-    // module cycle with ChatService). Read lazily: it only exists at
-    // runtime, and this layer also builds at plan time. Empty means the
-    // first deploy of a fresh stage ran before the Website URL existed.
+    // Bound in alchemy.run.ts and read lazily: it exists only at runtime, and
+    // this layer also builds at plan time.
     const frontendOrigin = (): Option.Option<string> => {
       const raw = env.FRONTEND_ORIGIN as string | undefined;
       return raw ? Option.some(new URL(raw).origin) : Option.none();

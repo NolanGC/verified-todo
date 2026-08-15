@@ -1,4 +1,5 @@
 import { Input } from "@foldkit/ui";
+import * as stylex from "@stylexjs/stylex";
 import { Match as M, Option, Schema as S } from "effect";
 import { Command, Submodel } from "foldkit";
 import { html, type Html } from "foldkit/html";
@@ -7,12 +8,11 @@ import { ts } from "foldkit/schema";
 import { evo } from "foldkit/struct";
 
 import { FailedAuth, SignIn, SignUp, SucceededAuth } from "../auth";
+import { shared, sx } from "../style";
+import { colors, fontSize, layout, lineHeight, space } from "../tokens.stylex";
 
-// The BetterAuth sign-in / sign-up form as a page submodel: apps embed it
-// with `h.submodel` + a wrapper message, and intercept `SucceededAuth` to
-// perform their own logged-in transition. Everything else about the form —
-// fields, pending state, error display, mode switching — lives here so every
-// app shares one implementation.
+// The BetterAuth sign-in / sign-up form as a page submodel. Parents embed it
+// with `h.submodel` and intercept `SucceededAuth` to transition themselves.
 
 // MODEL
 
@@ -28,10 +28,8 @@ export const Model = S.Struct({
   password: S.String,
   pending: S.Boolean,
   error: S.Option(S.String),
-  // True while the boot-time `CheckSession` is still in flight and the
-  // localStorage cache was empty — the form waits so a valid cookie doesn't
-  // flash it before logging in. Driven by the parent (it owns the session
-  // check) via `setCheckingSession`.
+  // Set by the parent while the boot-time `CheckSession` is in flight, so a
+  // valid cookie doesn't flash the form before logging in.
   checkingSession: S.Boolean,
 });
 export type Model = typeof Model.Type;
@@ -65,9 +63,7 @@ export const Message = S.Union([
   UpdatedPassword,
   SwitchedMode,
   Submitted,
-  // Results of the SignIn/SignUp commands issued below. `SucceededAuth` is
-  // handled by the parent (it swaps the whole model to logged-in), so it's
-  // a no-op here.
+  // `SucceededAuth` is handled by the parent, so it's a no-op here.
   SucceededAuth,
   FailedAuth,
 ]);
@@ -116,8 +112,40 @@ export const update = (model: Model, message: Message): UpdateReturn =>
 
 // VIEW
 
-const fieldClass =
-  "w-full border border-neutral-700 bg-neutral-950 px-4 py-3 text-neutral-100 outline-none placeholder:text-neutral-500 focus-visible:border-neutral-400 focus-visible:ring-1 focus-visible:ring-neutral-400 disabled:opacity-50";
+const styles = stylex.create({
+  panel: {
+    marginInline: "auto",
+    maxWidth: layout.narrow,
+  },
+
+  form: {
+    marginTop: space.xxl,
+    display: "flex",
+    flexDirection: "column",
+    gap: space.lg,
+  },
+
+  fieldGroup: {
+    display: "flex",
+    flexDirection: "column",
+    gap: space.xxs,
+  },
+
+  label: {
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.sm,
+    color: colors.textMuted,
+  },
+
+  modeSwitch: {
+    marginTop: space.xl,
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.sm,
+    color: { default: colors.textMuted, ":hover": colors.textHover },
+    textDecorationLine: "underline",
+    textUnderlineOffset: "4px",
+  },
+});
 
 export const view = Submodel.defineView<Model, Message>((model): Html => {
   const h = html<Message>();
@@ -138,34 +166,34 @@ export const view = Submodel.defineView<Model, Message>((model): Html => {
       onInput: options.onInput,
       toView: (attributes) =>
         h.div(
-          [h.Class("flex flex-col gap-1")],
+          [...sx(h, styles.fieldGroup)],
           [
             h.label(
-              [...attributes.label, h.Class("text-sm text-neutral-400")],
+              [...attributes.label, ...sx(h, styles.label)],
               [options.label],
             ),
             h.input([
               ...attributes.input,
               h.Type(options.type),
               h.Autocomplete(options.autocomplete),
-              h.Class(fieldClass),
+              ...sx(h, shared.field),
             ]),
           ],
         ),
     });
 
   return h.main(
-    [h.Class("min-h-screen bg-neutral-950 px-6 py-24 text-neutral-100")],
+    [...sx(h, shared.screen, shared.centered)],
     [
       h.div(
-        [h.Class("mx-auto max-w-sm")],
+        [...sx(h, styles.panel)],
         [
           h.h1(
-            [h.Class("text-2xl font-bold")],
+            [...sx(h, shared.heading)],
             [isSignIn ? "Sign in" : "Create an account"],
           ),
           h.form(
-            [h.Class("mt-8 flex flex-col gap-4"), h.OnSubmit(Submitted())],
+            [...sx(h, styles.form), h.OnSubmit(Submitted())],
             [
               isSignIn
                 ? h.empty
@@ -196,18 +224,13 @@ export const view = Submodel.defineView<Model, Message>((model): Html => {
               Option.match(model.error, {
                 onNone: () => h.empty,
                 onSome: (error) =>
-                  h.p(
-                    [h.Class("text-sm text-red-400"), h.Role("alert")],
-                    [error],
-                  ),
+                  h.p([...sx(h, shared.errorText), h.Role("alert")], [error]),
               }),
               h.button(
                 [
                   h.Type("submit"),
                   h.Disabled(model.pending || model.checkingSession),
-                  h.Class(
-                    "border border-neutral-700 bg-neutral-800 px-4 py-3 font-medium text-neutral-100 hover:bg-neutral-700 disabled:opacity-50",
-                  ),
+                  ...sx(h, shared.button),
                 ],
                 [
                   model.checkingSession
@@ -231,9 +254,7 @@ export const view = Submodel.defineView<Model, Message>((model): Html => {
                   mode: isSignIn ? SignUpMode() : SignInMode(),
                 }),
               ),
-              h.Class(
-                "mt-6 text-sm text-neutral-400 underline underline-offset-4 hover:text-neutral-200",
-              ),
+              ...sx(h, styles.modeSwitch),
             ],
             [
               isSignIn

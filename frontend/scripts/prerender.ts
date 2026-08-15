@@ -1,6 +1,9 @@
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 import { resolve } from "node:path";
 
+// Compiles StyleX in the app modules imported below; see stylex-register.ts.
+import "./stylex-register";
+
 const RENDER_TIMEOUT_MS = 5000;
 const RENDER_POLL_INTERVAL_MS = 25;
 const ROOT_PLACEHOLDER = '<div id="root"></div>';

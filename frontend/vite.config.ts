@@ -3,17 +3,15 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin, type ResolvedConfig } from "vite";
 
-import tailwindcss from "@tailwindcss/vite";
+import stylex from "@stylexjs/unplugin";
+
+import { stylexOptions } from "./scripts/stylex-options";
 
 const IMPORT_META_ENV_PREFIX = "import.meta.env.";
 
 // Prerenders the landing page: after the client bundle is written,
-// scripts/prerender.ts boots the app in happy-dom at `/` and injects the
-// rendered HTML into dist index.html, so the landing is served as static
-// markup. VITE_ vars are forwarded to the script because app modules read
-// import.meta.env at import time; `config.define` covers builds driven by
-// Alchemy (which injects env via define), `config.env` covers plain
-// `vite build` runs.
+// scripts/prerender.ts renders `/` in happy-dom into dist index.html. VITE_
+// vars are forwarded because app modules read import.meta.env at import time.
 const prerenderLanding = (): Plugin => {
   let config: ResolvedConfig;
 
@@ -68,5 +66,5 @@ const prerenderLanding = (): Plugin => {
 };
 
 export default defineConfig({
-  plugins: [tailwindcss(), prerenderLanding()],
+  plugins: [stylex.vite(stylexOptions), prerenderLanding()],
 });

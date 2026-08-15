@@ -5,9 +5,7 @@ import { m } from "foldkit/message";
 
 import { API_URL } from "./config";
 
-// The client-side session is a cached copy of the user profile; the actual
-// authority is the http-only cookie BetterAuth set, which the server
-// validates on every gated request.
+// A cached copy of the profile; the http-only cookie is the authority.
 export const Session = S.Struct({
   userId: UserId,
   email: S.String,
@@ -41,9 +39,7 @@ const toSession = (payload: typeof UserPayload.Type): Session => ({
   name: payload.user.name,
 });
 
-// All BetterAuth endpoints are cookie-authenticated, so every call must be
-// credentialed — that's what makes the browser attach/store the session
-// cookie across the frontend/chat-service origin split.
+// Cookie-authenticated across an origin split, so every call is credentialed.
 const authFetch = (path: string, init?: RequestInit) =>
   Effect.tryPromise(async () => {
     const response = await fetch(new URL(path, API_URL), {

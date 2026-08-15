@@ -26,17 +26,9 @@ export default Alchemy.Stack(
     const stage = yield* Alchemy.Stage;
     const { dev } = yield* Alchemy.AlchemyContext;
 
-    // The account's workers.dev subdomain — fixed for this Cloudflare
-    // account (`wrangler whoami` / dashboard), not per-stage. Set in .env
-    // locally and in CI env for cloud deploys. Combined with each worker's
-    // deterministic `name` (below), this makes both URLs plain strings known
-    // before either resource deploys, so Website and TodoService never need
-    // each other's live Output to configure VITE_API_URL / FRONTEND_ORIGIN —
-    // no circular dependency, no bootstrap-order deploy required. Worker
-    // names must be DNS-safe, so stage names like `dev_someone` are
-    // sanitized. `alchemy dev` serves both workers locally on the strict
-    // ports below, so dev cross-references point at localhost and don't need
-    // the subdomain.
+    // Account-wide workers.dev subdomain (`wrangler whoami`), from .env or CI.
+    // With deterministic worker names it makes both URLs plain strings known
+    // before either deploys, so neither needs the other's Output.
     const subdomain = process.env.CLOUDFLARE_WORKERS_SUBDOMAIN;
     if (!dev && subdomain === undefined) {
       return yield* Effect.die(

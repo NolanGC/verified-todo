@@ -1,5 +1,6 @@
 import { MAX_TODO_TITLE_LENGTH, Todo, TodoId } from "@foldkit/backend";
 import { Input } from "@foldkit/ui";
+import * as stylex from "@stylexjs/stylex";
 import { Array, Effect, Match as M, Option, Schema as S } from "effect";
 import { Command, Runtime } from "foldkit";
 import { html, type Document, type Html } from "foldkit/html";
@@ -30,13 +31,22 @@ import {
   todosRouter,
   urlToAppRoute,
 } from "./route";
+import { shared, sx } from "./style";
+import {
+  breakpoints,
+  colors,
+  fontSize,
+  fontWeight,
+  layout,
+  lineHeight,
+  space,
+} from "./tokens.stylex";
 
 const APP_NAME = "verified-todo";
 
 // MODEL
 
-// Todos live in Postgres, so the client fetches them after login and models
-// them as remote data.
+// Fetched after login, so modelled as remote data.
 export const TodosLoading = ts("TodosLoading");
 export const TodosFailed = ts("TodosFailed", { error: S.String });
 export const TodosLoaded = ts("TodosLoaded", { todos: S.Array(Todo) });
@@ -44,8 +54,7 @@ export const TodosLoaded = ts("TodosLoaded", { todos: S.Array(Todo) });
 const TodosState = S.Union([TodosLoading, TodosFailed, TodosLoaded]);
 type TodosState = typeof TodosState.Type;
 
-// Top-level union: todo state only exists when logged in. The
-// sign-in/sign-up form itself is the shared `Login` page submodel.
+// Todo state only exists when logged in.
 export const LoggedOut = ts("LoggedOut", {
   route: AppRoute,
   loginPage: Login.Model,
@@ -60,6 +69,9 @@ export const LoggedIn = ts("LoggedIn", {
   // True while a create request is in flight; the form is disabled so a
   // double submit can't insert twice.
   creating: S.Boolean,
+  // Ids whose delete is in flight; hidden by the list view. The todo stays
+  // in `todos`, so a failure restores the row in place.
+  deleting: S.Array(TodoId),
   // Latest failed mutation (create/toggle/delete); cleared on the next edit.
   actionError: S.Option(S.String),
 });
@@ -89,6 +101,11 @@ export const UpdatedTodo = m("UpdatedTodo", { todo: Todo });
 export const ClickedDelete = m("ClickedDelete", { id: TodoId });
 export const DeletedTodo = m("DeletedTodo", { id: TodoId });
 export const FailedMutateTodo = m("FailedMutateTodo", { error: S.String });
+// Delete carries the id so the optimistically hidden row can be restored.
+export const FailedDeleteTodo = m("FailedDeleteTodo", {
+  id: TodoId,
+  error: S.String,
+});
 export const GotLoginMessage = m("GotLoginMessage", {
   message: Login.Message,
 });
@@ -109,6 +126,7 @@ export const Message = S.Union([
   ClickedDelete,
   DeletedTodo,
   FailedMutateTodo,
+  FailedDeleteTodo,
   GotLoginMessage,
   ClickedSignOut,
   GotSession,
@@ -125,9 +143,8 @@ export const Flags = S.Struct({
 });
 export type Flags = typeof Flags.Type;
 
-// The localStorage copy of the session gives an instant logged-in first
-// paint; `CheckSession` then confirms against the cookie, which is the
-// actual authority.
+// The localStorage copy gives an instant logged-in first paint; the cookie
+// checked by `CheckSession` is the authority.
 export const flags: Effect.Effect<Flags> = readStoredSession.pipe(
   Effect.map((maybeSession) => Flags.make({ maybeSession })),
 );
@@ -147,6 +164,7 @@ const initLoggedIn = (route: AppRoute, session: Session): LoggedIn =>
     todos: TodosLoading(),
     newTitle: "",
     creating: false,
+    deleting: [],
     actionError: Option.none(),
   });
 
@@ -210,10 +228,8 @@ const RedirectToHome = Command.define(
   CompletedNavigateInternal,
 )(replaceUrl(homeRouter()).pipe(Effect.as(CompletedNavigateInternal())));
 
-// All API endpoints are cookie-authenticated, so every call must be
-// credentialed — that's what makes the browser attach the session cookie
-// across the frontend/api origin split. Error responses are plain text, so
-// the body doubles as the user-facing message.
+// Cookie-authenticated across an origin split, so every call is credentialed.
+// Error bodies are plain text and double as the user-facing message.
 const apiFetch = (path: string, init?: RequestInit) =>
   Effect.tryPromise(async () => {
     const response = await fetch(new URL(path, API_URL), {
@@ -319,18 +335,19 @@ export const DeleteTodo = Command.define(
   "DeleteTodo",
   { id: TodoId },
   DeletedTodo,
-  FailedMutateTodo,
+  FailedDeleteTodo,
 )(({ id }) =>
   apiFetch(`/api/todos/${id}`, { method: "DELETE" }).pipe(
     Effect.map(({ response, text }) =>
       response.ok
         ? DeletedTodo({ id })
-        : FailedMutateTodo({
+        : FailedDeleteTodo({
+            id,
             error: errorMessage(response, text, "Failed to delete the todo."),
           }),
     ),
     Effect.catch((error) =>
-      Effect.succeed(FailedMutateTodo({ error: String(error) })),
+      Effect.succeed(FailedDeleteTodo({ id, error: String(error) })),
     ),
   ),
 );
@@ -517,9 +534,21 @@ export const update = (model: Model, message: Message): UpdateReturn =>
           ? [evo(model, { todos: (todos) => replaceTodo(todos, todo) }), []]
           : [model, []],
 
-      ClickedDelete: ({ id }) =>
-        model._tag === "LoggedIn" ? [model, [DeleteTodo({ id })]] : [model, []],
+      // Hide the row now, ask the server after.
+      ClickedDelete: ({ id }) => {
+        if (model._tag !== "LoggedIn" || model.deleting.includes(id)) {
+          return [model, []];
+        }
+        return [
+          evo(model, {
+            deleting: (deleting) => [...deleting, id],
+            actionError: () => Option.none(),
+          }),
+          [DeleteTodo({ id })],
+        ];
+      },
 
+      // Confirmed: drop the todo for real and stop tracking it.
       DeletedTodo: ({ id }) =>
         model._tag === "LoggedIn"
           ? [
@@ -533,6 +562,22 @@ export const update = (model: Model, message: Message): UpdateReturn =>
                         ),
                       })
                     : todos,
+                deleting: (deleting) =>
+                  Array.filter(deleting, (pending) => pending !== id),
+              }),
+              [],
+            ]
+          : [model, []],
+
+      // Rejected: forget the optimistic hide and the row reappears where it
+      // was, because the todo itself was never removed from `todos`.
+      FailedDeleteTodo: ({ error, id }) =>
+        model._tag === "LoggedIn"
+          ? [
+              evo(model, {
+                deleting: (deleting) =>
+                  Array.filter(deleting, (pending) => pending !== id),
+                actionError: () => Option.some(error),
               }),
               [],
             ]
@@ -560,29 +605,245 @@ export const managedResources = undefined;
 
 // VIEW
 
+const styles = stylex.create({
+  nav: {
+    borderBottomWidth: "1px",
+    borderBottomStyle: "solid",
+    borderBottomColor: colors.divider,
+  },
+
+  navBar: {
+    marginInline: "auto",
+    display: "flex",
+    maxWidth: layout.wide,
+    alignItems: "center",
+    gap: space.sm,
+    paddingInline: { default: space.md, [breakpoints.sm]: space.lg },
+    paddingBlock: space.md,
+  },
+
+  brand: {
+    marginInlineEnd: { default: space.sm, [breakpoints.sm]: space.lg },
+    flexShrink: 0,
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.sm,
+    fontWeight: fontWeight.bold,
+    textTransform: "uppercase",
+    color: colors.textMuted,
+  },
+
+  navLinks: {
+    display: "flex",
+    minWidth: 0,
+    flexGrow: 1,
+    alignItems: "center",
+    gap: space.xxs,
+  },
+
+  navLink: {
+    paddingInline: space.md,
+    paddingBlock: space.sm,
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.sm,
+    fontWeight: fontWeight.medium,
+  },
+
+  // Merged last-wins over `navLink`.
+  navLinkActive: {
+    backgroundColor: colors.surfaceHover,
+    color: colors.text,
+  },
+
+  navLinkIdle: {
+    backgroundColor: { default: null, ":hover": colors.surface },
+    color: { default: colors.textMuted, ":hover": colors.textHover },
+  },
+
+  navAccount: {
+    marginInlineStart: { default: space.sm, [breakpoints.sm]: "auto" },
+    display: "flex",
+    flexShrink: 0,
+    alignItems: "center",
+    gap: { default: space.sm, [breakpoints.sm]: space.md },
+  },
+
+  navUser: {
+    display: { default: "none", [breakpoints.sm]: "inline" },
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.sm,
+    color: colors.textMuted,
+  },
+
+  // Recessed counterpart to `shared.button`; sign-out and per-todo delete.
+  mutedButton: {
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: colors.borderControl,
+    backgroundColor: {
+      default: colors.surface,
+      ":hover": colors.surfaceHover,
+    },
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.sm,
+  },
+
+  signOutButton: {
+    paddingInline: { default: space.sm, [breakpoints.sm]: space.md },
+    paddingBlock: space.xs,
+    fontWeight: fontWeight.medium,
+    color: colors.textControl,
+  },
+
+  landing: {
+    marginInline: "auto",
+    maxWidth: layout.prose,
+  },
+
+  landingHeading: {
+    fontSize: fontSize.xl3,
+    lineHeight: lineHeight.xl3,
+    fontWeight: fontWeight.bold,
+  },
+
+  landingBody: {
+    marginTop: space.md,
+    color: colors.textMuted,
+  },
+
+  landingLink: {
+    marginTop: space.xxl,
+    display: "inline-block",
+    textDecorationLine: "underline",
+    textUnderlineOffset: "4px",
+  },
+
+  page: {
+    marginInline: "auto",
+    maxWidth: layout.prose,
+    paddingInline: space.lg,
+    paddingBlock: space.xxxl,
+  },
+
+  composer: {
+    marginTop: space.xl,
+    display: "flex",
+    gap: space.sm,
+  },
+
+  composerField: {
+    minWidth: 0,
+    flexGrow: 1,
+  },
+
+  submitButton: {
+    flexShrink: 0,
+  },
+
+  actionError: {
+    marginTop: space.md,
+  },
+
+  todoList: {
+    marginTop: space.xxl,
+  },
+
+  todoItems: {
+    display: "flex",
+    flexDirection: "column",
+    gap: space.sm,
+  },
+
+  todoItem: {
+    display: "flex",
+    alignItems: "center",
+    gap: space.md,
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    paddingInline: space.lg,
+    paddingBlock: space.md,
+  },
+
+  todoCheckbox: {
+    width: space.lg,
+    height: space.lg,
+    flexShrink: 0,
+    accentColor: colors.accent,
+  },
+
+  todoTitle: {
+    minWidth: 0,
+    flexGrow: 1,
+    overflowWrap: "break-word",
+  },
+
+  todoTitleDone: {
+    color: colors.textFaint,
+    textDecorationLine: "line-through",
+  },
+
+  deleteButton: {
+    flexShrink: 0,
+    paddingInline: space.sm,
+    paddingBlock: space.xxs,
+    color: { default: colors.textMuted, ":hover": colors.textHover },
+  },
+
+  status: {
+    marginTop: space.xxl,
+    color: colors.textFaint,
+  },
+
+  remaining: {
+    marginTop: space.lg,
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.sm,
+    color: colors.textFaint,
+  },
+
+  notFound: {
+    marginInline: "auto",
+    maxWidth: layout.wide,
+    paddingInline: space.lg,
+    paddingBlock: space.xxxl,
+  },
+
+  notFoundCard: {
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    padding: space.lg,
+  },
+
+  notFoundBody: {
+    marginTop: space.sm,
+    color: colors.textMuted,
+  },
+
+  notFoundLink: {
+    marginTop: space.lg,
+    display: "inline-block",
+    paddingBlock: space.sm,
+  },
+});
+
 const navigationView = (model: LoggedIn): Html => {
   const h = html<Message>();
 
   return h.nav(
-    [h.Class("border-b border-neutral-900")],
+    [...sx(h, styles.nav)],
     [
       h.div(
-        [
-          h.Class(
-            "mx-auto flex max-w-5xl items-center gap-2 px-3 py-3 sm:px-4",
-          ),
-        ],
+        [...sx(h, styles.navBar)],
         [
           h.div(
-            [
-              h.Class(
-                "mr-2 shrink-0 text-sm font-bold uppercase text-neutral-400 sm:mr-4",
-              ),
-            ],
+            [...sx(h, styles.brand)],
             [h.a([h.Href(homeRouter())], [APP_NAME])],
           ),
           h.ul(
-            [h.Class("flex min-w-0 flex-1 items-center gap-1")],
+            [...sx(h, styles.navLinks)],
             [
               h.li(
                 [],
@@ -590,12 +851,12 @@ const navigationView = (model: LoggedIn): Html => {
                   h.a(
                     [
                       h.Href(todosRouter()),
-                      h.Class(
-                        `px-3 py-2 text-sm font-medium ${
-                          model.route._tag === "Todos"
-                            ? "bg-neutral-800 text-neutral-100"
-                            : "text-neutral-400 hover:bg-neutral-900 hover:text-neutral-200"
-                        }`,
+                      ...sx(
+                        h,
+                        styles.navLink,
+                        model.route._tag === "Todos"
+                          ? styles.navLinkActive
+                          : styles.navLinkIdle,
                       ),
                     ],
                     ["Todos"],
@@ -605,23 +866,14 @@ const navigationView = (model: LoggedIn): Html => {
             ],
           ),
           h.div(
+            [...sx(h, styles.navAccount)],
             [
-              h.Class(
-                "ml-2 flex shrink-0 items-center gap-2 sm:ml-auto sm:gap-3",
-              ),
-            ],
-            [
-              h.span(
-                [h.Class("hidden text-sm text-neutral-400 sm:inline")],
-                [model.session.name],
-              ),
+              h.span([...sx(h, styles.navUser)], [model.session.name]),
               h.button(
                 [
                   h.Type("button"),
                   h.OnClick(ClickedSignOut()),
-                  h.Class(
-                    "border border-neutral-700 bg-neutral-900 px-2 py-1.5 text-sm font-medium text-neutral-300 hover:bg-neutral-800 sm:px-3",
-                  ),
+                  ...sx(h, styles.mutedButton, styles.signOutButton),
                 ],
                 ["Sign out"],
               ),
@@ -655,16 +907,13 @@ const loggedOutView = (model: LoggedOut): Document => {
       NotFound: ({ path }) => ({
         title: "Not Found",
         body: h.div(
-          [h.Class("min-h-screen bg-neutral-950 text-neutral-100")],
+          [...sx(h, shared.screen)],
           [notFoundView("Page not found", `No route for ${path}.`)],
         ),
       }),
     }),
   );
 };
-
-const authFieldClass =
-  "w-full border border-neutral-700 bg-neutral-950 px-4 py-3 text-neutral-100 outline-none placeholder:text-neutral-500 focus-visible:border-neutral-400 focus-visible:ring-1 focus-visible:ring-neutral-400 disabled:opacity-50";
 
 const loginView = (model: LoggedOut): Html => {
   const h = html<Message>();
@@ -697,7 +946,7 @@ const loggedInView = (model: LoggedIn): Document => {
     title:
       model.route._tag === "NotFound" ? "Not Found" : `Todos — ${APP_NAME}`,
     body: h.div(
-      [h.Class("min-h-screen bg-neutral-950 text-neutral-100")],
+      [...sx(h, shared.screen)],
       [navigationView(model), routeContent],
     ),
   };
@@ -707,14 +956,14 @@ const landingView = (isLoggedIn: boolean): Html => {
   const h = html<Message>();
 
   return h.main(
-    [h.Class("min-h-screen bg-neutral-950 px-6 py-24 text-neutral-100")],
+    [...sx(h, shared.screen, shared.centered)],
     [
       h.div(
-        [h.Class("mx-auto max-w-xl")],
+        [...sx(h, styles.landing)],
         [
-          h.h1([h.Class("text-3xl font-bold")], [APP_NAME]),
+          h.h1([...sx(h, styles.landingHeading)], [APP_NAME]),
           h.p(
-            [h.Class("mt-3 text-neutral-400")],
+            [...sx(h, styles.landingBody)],
             [
               "A simple todo list built end-to-end with Effect, using Foldkit and Alchemy.",
             ],
@@ -722,7 +971,7 @@ const landingView = (isLoggedIn: boolean): Html => {
           h.a(
             [
               h.Href(isLoggedIn ? todosRouter() : loginRouter()),
-              h.Class("mt-8 inline-block underline underline-offset-4"),
+              ...sx(h, styles.landingLink),
             ],
             [isLoggedIn ? "Open your todos →" : "Sign in to your todos →"],
           ),
@@ -737,11 +986,7 @@ const todoItemView = (todo: Todo): Html => {
 
   return h.keyed("li")(
     todo.id,
-    [
-      h.Class(
-        "flex items-center gap-3 border border-neutral-800 bg-neutral-900 px-4 py-3",
-      ),
-    ],
+    [...sx(h, styles.todoItem)],
     [
       h.input([
         h.Type("checkbox"),
@@ -752,16 +997,10 @@ const todoItemView = (todo: Todo): Html => {
             ? `Mark "${todo.title}" as not done`
             : `Mark "${todo.title}" as done`,
         ),
-        h.Class("size-4 shrink-0 accent-neutral-400"),
+        ...sx(h, styles.todoCheckbox),
       ]),
       h.span(
-        [
-          h.Class(
-            todo.completed
-              ? "min-w-0 flex-1 break-words text-neutral-500 line-through"
-              : "min-w-0 flex-1 break-words",
-          ),
-        ],
+        [...sx(h, styles.todoTitle, todo.completed && styles.todoTitleDone)],
         [todo.title],
       ),
       h.button(
@@ -769,9 +1008,7 @@ const todoItemView = (todo: Todo): Html => {
           h.Type("button"),
           h.OnClick(ClickedDelete({ id: todo.id })),
           h.AriaLabel(`Delete "${todo.title}"`),
-          h.Class(
-            "shrink-0 border border-neutral-700 bg-neutral-900 px-2 py-1 text-sm text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200",
-          ),
+          ...sx(h, styles.mutedButton, styles.deleteButton),
         ],
         ["Delete"],
       ),
@@ -785,27 +1022,34 @@ const todoListView = (model: LoggedIn): Html => {
   return M.value(model.todos).pipe(
     M.withReturnType<Html>(),
     M.tagsExhaustive({
-      TodosLoading: () =>
-        h.p([h.Class("mt-8 text-neutral-500")], ["Loading todos…"]),
+      TodosLoading: () => h.p([...sx(h, styles.status)], ["Loading todos…"]),
       TodosFailed: ({ error }) =>
-        h.p([h.Class("mt-8 text-sm text-red-400"), h.Role("alert")], [error]),
+        h.p(
+          [...sx(h, styles.todoList, shared.errorText), h.Role("alert")],
+          [error],
+        ),
       TodosLoaded: ({ todos }) => {
-        if (todos.length === 0) {
-          return h.p(
-            [h.Class("mt-8 text-neutral-500")],
-            ["Nothing to do yet."],
-          );
+        // In-flight deletes are excluded from rows, empty state and count.
+        const visible = Array.filter(
+          todos,
+          (todo) => !model.deleting.includes(todo.id),
+        );
+        if (visible.length === 0) {
+          return h.p([...sx(h, styles.status)], ["Nothing to do yet."]);
         }
-        const remaining = Array.filter(todos, (todo) => !todo.completed).length;
+        const remaining = Array.filter(
+          visible,
+          (todo) => !todo.completed,
+        ).length;
         return h.div(
-          [h.Class("mt-8")],
+          [...sx(h, styles.todoList)],
           [
             h.ul(
-              [h.Class("flex flex-col gap-2")],
-              Array.map(todos, todoItemView),
+              [...sx(h, styles.todoItems)],
+              Array.map(visible, todoItemView),
             ),
             h.p(
-              [h.Class("mt-4 text-sm text-neutral-500")],
+              [...sx(h, styles.remaining)],
               [
                 remaining === 1
                   ? "1 todo remaining"
@@ -827,11 +1071,11 @@ const todosView = (model: LoggedIn): Html => {
     model.newTitle.trim().length <= MAX_TODO_TITLE_LENGTH;
 
   return h.main(
-    [h.Class("mx-auto max-w-xl px-4 py-10")],
+    [...sx(h, styles.page)],
     [
-      h.h1([h.Class("text-2xl font-bold")], ["Todos"]),
+      h.h1([...sx(h, shared.heading)], ["Todos"]),
       h.form(
-        [h.Class("mt-6 flex gap-2"), h.OnSubmit(SubmittedNewTodo())],
+        [...sx(h, styles.composer), h.OnSubmit(SubmittedNewTodo())],
         [
           Input.view<Message>({
             id: "new-todo",
@@ -840,17 +1084,17 @@ const todosView = (model: LoggedIn): Html => {
             onInput: (value) => UpdatedNewTitle({ value }),
             toView: (attributes) =>
               h.div(
-                [h.Class("min-w-0 flex-1")],
+                [...sx(h, styles.composerField)],
                 [
                   h.label(
-                    [...attributes.label, h.Class("sr-only")],
+                    [...attributes.label, ...sx(h, shared.srOnly)],
                     ["New todo"],
                   ),
                   h.input([
                     ...attributes.input,
                     h.Type("text"),
                     h.Placeholder("What needs doing?"),
-                    h.Class(authFieldClass),
+                    ...sx(h, shared.field),
                   ]),
                 ],
               ),
@@ -859,9 +1103,7 @@ const todosView = (model: LoggedIn): Html => {
             [
               h.Type("submit"),
               h.Disabled(!canSubmit),
-              h.Class(
-                "shrink-0 border border-neutral-700 bg-neutral-800 px-4 py-3 font-medium text-neutral-100 hover:bg-neutral-700 disabled:opacity-50",
-              ),
+              ...sx(h, shared.button, styles.submitButton),
             ],
             [model.creating ? "Adding…" : "Add"],
           ),
@@ -870,7 +1112,10 @@ const todosView = (model: LoggedIn): Html => {
       Option.match(model.actionError, {
         onNone: () => h.empty,
         onSome: (error) =>
-          h.p([h.Class("mt-3 text-sm text-red-400"), h.Role("alert")], [error]),
+          h.p(
+            [...sx(h, styles.actionError, shared.errorText), h.Role("alert")],
+            [error],
+          ),
       }),
       todoListView(model),
     ],
@@ -881,19 +1126,17 @@ const notFoundView = (heading: string, detail: string): Html => {
   const h = html<Message>();
 
   return h.section(
-    [h.Class("mx-auto max-w-5xl px-4 py-10")],
+    [...sx(h, styles.notFound)],
     [
       h.div(
-        [h.Class("border border-neutral-800 bg-neutral-900 p-4")],
+        [...sx(h, styles.notFoundCard)],
         [
-          h.h1([h.Class("text-2xl font-bold")], [heading]),
-          h.p([h.Class("mt-2 text-neutral-400")], [detail]),
+          h.h1([...sx(h, shared.heading)], [heading]),
+          h.p([...sx(h, styles.notFoundBody)], [detail]),
           h.a(
             [
               h.Href(homeRouter()),
-              h.Class(
-                "mt-4 inline-block border border-neutral-700 bg-neutral-800 px-4 py-2 font-medium text-neutral-100 hover:bg-neutral-700",
-              ),
+              ...sx(h, shared.button, styles.notFoundLink),
             ],
             ["Back home"],
           ),

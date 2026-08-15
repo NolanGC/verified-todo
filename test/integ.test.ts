@@ -1,22 +1,6 @@
-// Integration test against REAL infrastructure: deploys the full stack
-// (Postgres branch + Drizzle migrations, Hyperdrive, BetterAuth secret,
-// both Cloudflare workers) before the tests and destroys it after.
-//
-// Covers:
-// - Deploy and teardown of the whole stack, including adoption of resources
-//   stranded by earlier failed runs (`adopt: true`).
-// - Stack outputs exist (website/api URLs, database branch id, Hyperdrive id).
-// - Auth gating: anonymous /api/todos → 401.
-// - Real BetterAuth email sign-up returning a usable session cookie.
-// - Full CRUD through the API: create (with server-side title trimming and
-//   422 on an empty title), list, toggle, delete.
-// - Per-user isolation: a second user can't see, toggle, or delete the
-//   first user's todo (the userId-scoped WHERE clauses answer 404).
-//
-// Does NOT cover:
-// - Sign-in, sign-out, session expiry (only sign-up is exercised).
-// - The Website worker beyond deploying it, and none of the frontend.
-// - Local dev mode (`alchemy dev`); the test always deploys to the cloud.
+// Integration test against REAL infrastructure: deploys the full stack before
+// the tests and destroys it after. Covers auth gating, sign-up, todo CRUD and
+// per-user isolation. Does not cover sign-in/out, the frontend, or dev mode.
 import * as Alchemy from "alchemy";
 import * as Cloudflare from "alchemy/Cloudflare";
 import * as Drizzle from "alchemy/Drizzle";
@@ -45,18 +29,14 @@ const { test, beforeAll, afterAll, deploy, destroy } = Test.make({
   ),
   // Local state on disk: each run deploys and destroys its own stack.
   state: Alchemy.localState(),
-  // Resource names are deterministic per stage, so anything a past run
-  // stranded (failed teardown, lost local state) collides with the next
-  // create. Adopt instead of failing: the run takes ownership and the
-  // teardown finally deletes it.
+  // Names are deterministic per stage, so adopt whatever a failed past run
+  // stranded rather than colliding with it.
   adopt: true,
 });
 
 const stack = beforeAll(deploy(Stack));
 
-// Teardown must not leave paid resources behind, so ride out transient API
-// failures. Destroy plans from state, so a retry only deletes whatever is
-// still standing.
+// Teardown must not leave paid resources behind, so retry transient failures.
 afterAll(
   destroy(Stack).pipe(
     Effect.retry({ times: 3, schedule: Schedule.spaced("10 seconds") }),
@@ -71,11 +51,8 @@ interface ApiResponse {
   readonly setCookie: ReadonlyArray<string>;
 }
 
-// A freshly created Hyperdrive config takes a while to propagate to the
-// edge; until then every DB-backed route 500s even though the worker itself
-// answers (getWhenReady passes). `api` below throws on any 5xx, and only
-// those failures are retried; 4xx and assertion failures are real bugs and
-// surface immediately.
+// A fresh Hyperdrive config takes a while to propagate, until which DB-backed
+// routes 5xx. Only 5xx is retried; 4xx and assertion failures are real bugs.
 const isWarmupFailure = (error: unknown): boolean =>
   /failed \(5\d\d\)/.test(
     String(
@@ -139,9 +116,7 @@ const api = (
     }),
   );
 
-// Creates a real user through the auth API and returns the session cookie
-// BetterAuth set, so requests below authenticate the same way a browser
-// would.
+// Creates a real user and returns the session cookie, as a browser would.
 const signUpTestUser = (apiUrl: string) =>
   Effect.gen(function* () {
     const response = yield* api(apiUrl, "/api/auth/sign-up/email", {

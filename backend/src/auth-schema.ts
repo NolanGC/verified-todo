@@ -1,12 +1,8 @@
 import { boolean, index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
-// BetterAuth core tables (email+password now; the `account` table already
-// carries the OAuth columns, so adding GitHub/Google later is config-only).
-// Column shapes follow `@better-auth/cli generate` output for the drizzle
-// adapter; property names must match BetterAuth's field names exactly.
-//
-// App tables live in schema.ts, which re-exports this module so drizzle-kit
-// sees one schema.
+// BetterAuth core tables, shaped by `@better-auth/cli generate`; property
+// names must match BetterAuth's field names exactly. Re-exported by schema.ts
+// so drizzle-kit sees one schema.
 
 export const User = pgTable("user", {
   id: text("id").primaryKey(),
