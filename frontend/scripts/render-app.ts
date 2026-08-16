@@ -29,7 +29,8 @@ container.id = "root";
 document.body.appendChild(container);
 
 const doc = main.view(makeModel() as never);
-patch(container, doc.body);
+// Our views always produce a body; `Document.body` is typed as `Html` (nullable).
+patch(container, doc.body as NonNullable<typeof doc.body>);
 
 const assetsDir = new URL("../dist/assets/", import.meta.url).pathname;
 const assets = await readdir(assetsDir);
