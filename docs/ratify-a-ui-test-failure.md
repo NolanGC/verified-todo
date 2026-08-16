@@ -1,0 +1,87 @@
+# Ratifying a UI test failure
+
+Use this when `bun run test:ui` reports a frame that does not match its Paper
+spec. "Ratify" means: change the app's view so the pixels match the design.
+
+The Paper frame is the spec. The app's `view()` must reproduce it. We never
+edit the frame to make the test pass.
+
+## The loop
+
+1. Run the test and find the failing frame:
+
+   ```
+   bun run test:ui
+   ```
+
+2. Open the diff image to see where the pixels differ:
+
+   ```
+   open design/out/px/diff-<key>.png
+   ```
+
+   Also useful: `spec-<key>.png` (the design) and `app-<key>.png` (what we
+   render).
+
+3. Read the design's markup. It lives as JSX and is the source of truth for
+   structure, sizes, spacing, and colors:
+
+   ```
+   design/spec/<key>.jsx
+   ```
+
+   Match your `view()` to that JSX: the same elements, text, spacing, padding,
+   colors, and font sizes.
+
+4. Edit the corresponding view in `frontend/src/main.ts` (the `todosView`,
+   `todoItemView`, `todoListView`, etc.). Use **pure StyleX**: every visual
+   value goes in a `styles.*` entry (in the `stylex.create` block), referenced
+   from the view with `...sx(h, styles.x)`.
+
+5. Rebuild the stylesheet, then re-run:
+
+   ```
+   bun run build:static && bun run test:ui
+   ```
+
+   The build is required because `render-app.ts` inlines the compiled StyleX
+   CSS; without a rebuild the screenshot uses stale styles.
+
+6. Repeat until the frame passes. Fix frames one at a time.
+
+## Before you change anything
+
+- **Read `docs/stylex.md` first.** It is the authoritative StyleX authoring
+  guide (composition, conditional styles, media queries, defining
+  constants/variables, and antipatterns). Any change you make must follow it.
+  Keep it in context for the whole session.
+
+## Rules for editing the view
+
+- **Design for composability.** Solve the problem with the maximum reusability:
+  build small, general StyleX entries you can combine rather than one-off
+  styles. Prefer shared tokens (`colors.*`, `space.*`, `fontSize.*` from
+  `tokens.stylex.ts`) and reusable style objects over literals, so a new frame
+  is composed from existing pieces instead of re-declaring them.
+- **No inline styles.** Every visual value lives in the StyleX block. No
+  `h.Style({ ... })` literals in the view body.
+- **No data in the style.** A style entry is a static object. It may not read
+  `model`, a todo, or a count. Values derived from data (e.g. a done count, a
+  disabled state) are decided in the view and passed as StyleX *keys*
+  (`todo.completed && styles.done`), never inside the style object.
+- **No branching in the view that changes what a style is.** Same pattern as
+  above: pick between whole styles with `cond && styles.x`, do not compute a
+  style.
+- **Read the numbers off the JSX.** Padding, gap, font size, line height,
+  border width, color — copy them exactly from `design/spec/<key>.jsx`.
+- **Keep the semantics.** Don't drop the `<label>`, ARIA labels, or roles to
+  make pixels match; Scene tests (Tier 1) rely on them.
+
+## Why this has no performance cost
+
+`view()` is a pure function: same model in, same element tree out. StyleX
+objects are static module-level constants, so re-renders re-use them; nothing
+is rebuilt per render and no work is added to the update or patch phases.
+A ratify change only alters what a pure function returns for a given input.
+The slow-warning budgets (view 16ms, update 4ms, patch 8ms) are unaffected by
+an edit that keeps style objects static.

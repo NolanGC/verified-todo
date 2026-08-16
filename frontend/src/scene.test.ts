@@ -69,20 +69,21 @@ describe("view", () => {
     );
   });
 
-  test("logged in, the nav shows the user and a sign out button", () => {
+  test("logged in, the todos page shows the sign out control", () => {
     Scene.scene(
       { update, view },
       Scene.with(loggedInModel),
-      Scene.expect(Scene.text("Ada")).toExist(),
       Scene.expect(Scene.role("button", { name: "Sign out" })).toExist(),
+      Scene.expect(Scene.text("verified-todo")).toExist(),
+      Scene.expect(Scene.text("1 DONE")).toExist(),
+      Scene.expect(Scene.text("/ 2 TOTAL")).toExist(),
     );
   });
 
-  test("the todo list renders items, controls, and the remaining count", () => {
+  test("the todo list renders items, controls, and the header count", () => {
     Scene.scene(
       { update, view },
       Scene.with(loggedInModel),
-      Scene.expect(Scene.role("heading", { name: "Todos" })).toExist(),
       Scene.expect(Scene.text("Buy milk")).toExist(),
       Scene.expect(Scene.text("Bake bread")).toExist(),
       Scene.expect(Scene.label("New todo")).toExist(),
@@ -93,7 +94,6 @@ describe("view", () => {
       Scene.expect(
         Scene.role("button", { name: 'Delete "Buy milk"' }),
       ).toExist(),
-      Scene.expect(Scene.text("1 todo remaining")).toExist(),
     );
   });
 
@@ -105,9 +105,11 @@ describe("view", () => {
       Scene.expect(
         Scene.role("button", { name: 'Delete "Buy milk"' }),
       ).not.toExist(),
-      // Bake bread is completed, so nothing is left to do once milk is gone.
+      // Bake bread is completed; the count covers the full list (milk still
+      // in the model), so the header shows 1 of 2 done.
       Scene.expect(Scene.text("Bake bread")).toExist(),
-      Scene.expect(Scene.text("0 todos remaining")).toExist(),
+      Scene.expect(Scene.text("1 DONE")).toExist(),
+      Scene.expect(Scene.text("/ 2 TOTAL")).toExist(),
     );
   });
 

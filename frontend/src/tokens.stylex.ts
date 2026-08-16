@@ -4,23 +4,25 @@ import * as stylex from "@stylexjs/stylex";
 // `defineVars` becomes CSS custom properties (themeable via `createTheme`);
 // `defineConsts` is inlined at build time. Values are Tailwind v4's scales.
 
+// Values are the Paper design tokens (the external spec), not invented here.
+// Keep the semantic slot names 1:1 with design/tokens.css where they overlap.
 export const colors = stylex.defineVars({
-  page: "oklch(0.145 0 0)", // neutral-950
-  surface: "oklch(0.205 0 0)", // neutral-900
-  surfaceHover: "oklch(0.269 0 0)", // neutral-800
-  control: "oklch(0.269 0 0)", // neutral-800
-  controlHover: "oklch(0.371 0 0)", // neutral-700
-  divider: "oklch(0.205 0 0)", // neutral-900
-  border: "oklch(0.269 0 0)", // neutral-800
-  borderControl: "oklch(0.371 0 0)", // neutral-700
-  borderFocus: "oklch(0.708 0 0)", // neutral-400
-  accent: "oklch(0.708 0 0)", // neutral-400
-  text: "oklch(0.97 0 0)", // neutral-100
-  textHover: "oklch(0.922 0 0)", // neutral-200
-  textControl: "oklch(0.87 0 0)", // neutral-300
-  textMuted: "oklch(0.708 0 0)", // neutral-400
-  textFaint: "oklch(0.556 0 0)", // neutral-500
-  textDanger: "oklch(0.704 0.191 22.216)", // red-400
+  page: "#12100E",
+  surface: "#1B1815",
+  surfaceHover: "#241F1B",
+  control: "#1B1815", // alias of surface
+  controlHover: "#241F1B", // alias of surface-hover
+  divider: "#221E1A",
+  border: "#2C2622",
+  borderControl: "#3A322C",
+  borderFocus: "#E9A23B", // accent
+  accent: "#E9A23B",
+  text: "#F4EDE3",
+  textHover: "#F4EDE3", // alias of text
+  textControl: "#A2968A", // alias of text-muted
+  textMuted: "#A2968A",
+  textFaint: "#857A6F",
+  textDanger: "#C4614A",
 });
 
 export const space = stylex.defineConsts({
@@ -36,22 +38,40 @@ export const space = stylex.defineConsts({
 });
 
 export const fontSize = stylex.defineConsts({
-  sm: "0.875rem",
-  base: "1rem",
+  xs: "0.75rem", // 12px
+  sm: "0.875rem", // 14px
+  base: "1rem", // 16px
+  lg: "1.125rem",
   xl2: "1.5rem",
   xl3: "1.875rem",
+  xl4: "2.5rem", // 40px
 });
 
 export const lineHeight = stylex.defineConsts({
-  sm: "1.25rem",
-  base: "1.5rem",
+  sm: "1.25rem", // 20px
+  base: "1.5rem", // 24px
   xl2: "2rem",
   xl3: "2.25rem",
+  xl4: "2.75rem", // 44px
 });
 
 export const fontWeight = stylex.defineConsts({
   medium: "500",
+  semibold: "600",
   bold: "700",
+});
+
+export const letterSpacing = stylex.defineConsts({
+  tight: "-0.02em",
+  normal: "0em",
+  wide: "0.08em",
+});
+
+export const radius = stylex.defineConsts({
+  sm: "6px",
+  md: "10px",
+  lg: "14px",
+  full: "999px",
 });
 
 export const layout = stylex.defineConsts({

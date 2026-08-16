@@ -1,0 +1,57 @@
+// Renders the real app view for a fixture model to a standalone HTML document.
+//   bun scripts/render-app.ts 'todos_in_loaded_many@1440'
+//
+// This calls `view(model)` directly and mounts the returned VNode tree into a
+// DOM element with foldkit's own patcher — no runtime, no commands, no network.
+import { GlobalRegistrator } from "@happy-dom/global-registrator";
+import { mkdir, readdir } from "node:fs/promises";
+
+import { fontFaceCss } from "../../design/html";
+
+process.env.VITE_API_URL ??= "http://localhost:8788";
+await import("./stylex-register");
+
+const key = process.argv[2];
+if (!key) throw new Error("usage: bun scripts/render-app.ts <frame-key>");
+
+// snabbdom (pulled in by foldkit's vdom) reads `window` at import time.
+GlobalRegistrator.register({ url: "http://localhost/todos" });
+
+const { FIXTURES } = await import("../src/design/fixtures");
+const main = await import("../src/main");
+const { patch } = await import("../node_modules/foldkit/dist/vdom.js");
+
+const makeModel = FIXTURES[key as keyof typeof FIXTURES] as (() => object) | undefined;
+if (!makeModel) throw new Error(`no fixture for ${key}`);
+
+const container = document.createElement("div");
+container.id = "root";
+document.body.appendChild(container);
+
+const doc = main.view(makeModel() as never);
+patch(container, doc.body);
+
+const assetsDir = new URL("../dist/assets/", import.meta.url).pathname;
+const assets = await readdir(assetsDir);
+const cssFile = assets.find((f) => f.endsWith(".css"));
+if (!cssFile) throw new Error("no built stylesheet found in ../dist/assets; run vite build first");
+const builtCss = await Bun.file(`${assetsDir}${cssFile}`).text();
+
+const html = `<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+${fontFaceCss()}
+${builtCss}
+    </style>
+  </head>
+  <body>${document.body.innerHTML}</body>
+</html>
+`;
+
+const outDir = new URL("../../design/out/app/", import.meta.url);
+await mkdir(outDir, { recursive: true });
+const outPath = `${outDir.pathname}${key}.html`;
+await Bun.write(outPath, html);
+console.log(`${outPath} (${html.length} bytes)`);

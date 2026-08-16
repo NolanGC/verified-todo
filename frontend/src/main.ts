@@ -1,5 +1,4 @@
 import { MAX_TODO_TITLE_LENGTH, Todo, TodoId } from "@foldkit/backend";
-import { Input } from "@foldkit/ui";
 import * as stylex from "@stylexjs/stylex";
 import { Array, Effect, Match as M, Option, Schema as S } from "effect";
 import { Command, Runtime } from "foldkit";
@@ -38,7 +37,9 @@ import {
   fontSize,
   fontWeight,
   layout,
+  letterSpacing,
   lineHeight,
+  radius,
   space,
 } from "./tokens.stylex";
 
@@ -717,77 +718,141 @@ const styles = stylex.create({
     textUnderlineOffset: "4px",
   },
 
-  page: {
-    marginInline: "auto",
-    maxWidth: layout.prose,
-    paddingInline: space.lg,
-    paddingBlock: space.xxxl,
-  },
+  // === Todos page (mirrors design/spec/todos_in_loaded_many@1440.jsx) ===
 
-  composer: {
-    marginTop: space.xl,
+  todosPage: {
+    minHeight: "100vh",
     display: "flex",
-    gap: space.sm,
+    flexDirection: "column",
+    alignItems: "center",
+    backgroundColor: colors.page,
+    color: colors.text,
+    paddingTop: space.huge, // 96px
+    paddingBottom: "64px",
+    paddingInline: space.xl, // 24px
+    fontSynthesis: "none",
+    WebkitFontSmoothing: "antialiased",
+    MozOsxFontSmoothing: "grayscale",
   },
 
-  composerField: {
+  todosColumn: {
+    width: "600px",
+    display: "flex",
+    flexDirection: "column",
+    gap: space.xxxl, // 40px
+  },
+
+  todosHeader: {
+    display: "flex",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+    width: "100%",
+  },
+
+  todosHeaderLeft: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "10px",
+  },
+
+  wordmark: {
+    color: colors.text,
+    fontFamily: '"Instrument Serif", serif',
+    fontSize: fontSize.xl4, // 40px
+    letterSpacing: letterSpacing.tight, // -0.02em
+    lineHeight: lineHeight.xl4, // 44px
+  },
+
+  countRow: {
+    display: "flex",
+    alignItems: "center",
+    gap: "5px",
+  },
+
+  countDone: {
+    color: colors.accent,
+    fontSize: fontSize.xs, // 12px
+    fontWeight: fontWeight.medium,
+    letterSpacing: letterSpacing.wide, // 0.08em
+    lineHeight: "16px",
+  },
+
+  countTotal: {
+    color: colors.textFaint,
+    fontSize: fontSize.xs,
+    letterSpacing: letterSpacing.wide,
+    lineHeight: "16px",
+  },
+
+  signOutWrap: {
+    paddingTop: "12px",
+  },
+
+  signOut: {
+    padding: 0,
+    backgroundColor: "transparent",
+    borderWidth: 0,
+    color: colors.textMuted,
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.sm,
+    appearance: "none",
+    cursor: "pointer",
+  },
+
+  composeBar: {
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    backgroundColor: colors.surface,
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: colors.borderControl,
+    borderRadius: radius.lg, // 14px
+    paddingBlock: "14px",
+    paddingLeft: "16px",
+    paddingRight: "14px",
+    width: "100%",
+  },
+
+  composeIcon: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+    width: "22px",
+    height: "22px",
+  },
+
+  composeInput: {
     minWidth: 0,
     flexGrow: 1,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    color: colors.text,
+    fontSize: fontSize.base,
+    lineHeight: lineHeight.base,
+    padding: 0,
+    outlineStyle: "none",
+    "::placeholder": { color: colors.textFaint },
   },
 
-  submitButton: {
+  composeAdd: {
     flexShrink: 0,
+    borderWidth: 0,
+    backgroundColor: colors.accent,
+    borderRadius: radius.sm, // 6px
+    paddingBlock: "8px",
+    paddingInline: "16px",
+    color: colors.page,
+    fontSize: fontSize.sm,
+    fontWeight: fontWeight.semibold,
+    lineHeight: lineHeight.sm,
+    appearance: "none",
+    cursor: "pointer",
   },
 
   actionError: {
     marginTop: space.md,
-  },
-
-  todoList: {
-    marginTop: space.xxl,
-  },
-
-  todoItems: {
-    display: "flex",
-    flexDirection: "column",
-    gap: space.sm,
-  },
-
-  todoItem: {
-    display: "flex",
-    alignItems: "center",
-    gap: space.md,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    paddingInline: space.lg,
-    paddingBlock: space.md,
-  },
-
-  todoCheckbox: {
-    width: space.lg,
-    height: space.lg,
-    flexShrink: 0,
-    accentColor: colors.accent,
-  },
-
-  todoTitle: {
-    minWidth: 0,
-    flexGrow: 1,
-    overflowWrap: "break-word",
-  },
-
-  todoTitleDone: {
-    color: colors.textFaint,
-    textDecorationLine: "line-through",
-  },
-
-  deleteButton: {
-    flexShrink: 0,
-    paddingInline: space.sm,
-    paddingBlock: space.xxs,
-    color: { default: colors.textMuted, ":hover": colors.textHover },
   },
 
   status: {
@@ -795,11 +860,68 @@ const styles = stylex.create({
     color: colors.textFaint,
   },
 
-  remaining: {
-    marginTop: space.lg,
-    fontSize: fontSize.sm,
-    lineHeight: lineHeight.sm,
+  todoList: {
+    display: "flex",
+    flexDirection: "column",
+    width: "100%",
+  },
+
+  todoRow: {
+    display: "flex",
+    alignItems: "center",
+    gap: "14px",
+    paddingBlock: "15px",
+    paddingLeft: "16px",
+    paddingRight: "14px",
+    width: "100%",
+  },
+
+  todoRowDivider: {
+    borderBottomWidth: "1px",
+    borderBottomStyle: "solid",
+    borderBottomColor: colors.divider,
+  },
+
+  todoCheckbox: {
+    width: "22px",
+    height: "22px",
+    flexShrink: 0,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 0,
+    borderWidth: "1.5px",
+    borderStyle: "solid",
+    borderColor: colors.borderControl,
+    borderRadius: radius.full,
+    backgroundColor: "transparent",
+    appearance: "none",
+    cursor: "pointer",
+  },
+
+  todoCheckboxDone: {
+    borderColor: colors.accent,
+    backgroundColor: colors.accent,
+  },
+
+  todoTitle: {
+    minWidth: 0,
+    flexGrow: 1,
+    color: colors.text,
+    fontSize: fontSize.base,
+    lineHeight: lineHeight.base,
+  },
+
+  todoTitleDone: {
     color: colors.textFaint,
+    textDecorationLine: "line-through",
+    textDecorationThickness: "1px",
+    textUnderlinePosition: "from-font",
+  },
+
+  delete: {
+    flexShrink: 0,
+    cursor: "pointer",
   },
 
   notFound: {
@@ -929,8 +1051,13 @@ const loginView = (model: LoggedOut): Html => {
 const loggedInView = (model: LoggedIn): Document => {
   const h = html<Message>();
 
+  // The todos route is a self-contained page (per its Paper frame): no shared
+  // nav shell. Home and the error/redirect routes keep the nav.
   if (model.route._tag === "Home") {
     return { title: APP_NAME, body: landingView(true) };
+  }
+  if (model.route._tag === "Todos") {
+    return { title: `Todos — ${APP_NAME}`, body: todosView(model) };
   }
 
   const routeContent = M.value(model.route).pipe(
@@ -938,13 +1065,11 @@ const loggedInView = (model: LoggedIn): Document => {
       NotFound: ({ path }) =>
         notFoundView("Page not found", `No route for ${path}.`),
       Login: () => h.empty,
-      Todos: () => todosView(model),
     }),
   );
 
   return {
-    title:
-      model.route._tag === "NotFound" ? "Not Found" : `Todos — ${APP_NAME}`,
+    title: model.route._tag === "NotFound" ? "Not Found" : `Todos — ${APP_NAME}`,
     body: h.div(
       [...sx(h, shared.screen)],
       [navigationView(model), routeContent],
@@ -981,36 +1106,103 @@ const landingView = (isLoggedIn: boolean): Html => {
   );
 };
 
-const todoItemView = (todo: Todo): Html => {
+// Inline icons. Stroke colors are the design-token hexes (the SVG stroke
+// attribute can't reference a StyleX var); they stay 1:1 with tokens.stylex.
+const plusIcon = (): Html => {
   const h = html<Message>();
+  return h.svg(
+    [
+      h.Attribute("width", "18"),
+      h.Attribute("height", "18"),
+      h.Attribute("viewBox", "0 0 18 18"),
+    ],
+    [
+      h.path(
+        [
+          h.Attribute("d", "M9 3.75V14.25M3.75 9H14.25"),
+          h.Attribute("fill", "none"),
+          h.Attribute("stroke", colors.textFaint),
+          h.Attribute("stroke-width", "1.5"),
+          h.Attribute("stroke-linecap", "round"),
+        ],
+        [],
+      ),
+    ],
+  );
+};
+
+const checkIcon = (): Html => {
+  const h = html<Message>();
+  return h.svg(
+    [
+      h.Attribute("width", "12"),
+      h.Attribute("height", "12"),
+      h.Attribute("viewBox", "0 0 12 12"),
+    ],
+    [
+      h.path(
+        [
+          h.Attribute("d", "M2.5 6.25L4.9 8.5L9.5 3.75"),
+          h.Attribute("fill", "none"),
+          h.Attribute("stroke", colors.page),
+          h.Attribute("stroke-width", "1.8"),
+          h.Attribute("stroke-linecap", "round"),
+          h.Attribute("stroke-linejoin", "round"),
+        ],
+        [],
+      ),
+    ],
+  );
+};
+
+const todoItemView = (todo: Todo, hasDivider: boolean): Html => {
+  const h = html<Message>();
+
+  const toggleLabel = todo.completed
+    ? `Mark "${todo.title}" as not done`
+    : `Mark "${todo.title}" as done`;
 
   return h.keyed("li")(
     todo.id,
-    [...sx(h, styles.todoItem)],
+    [...sx(h, styles.todoRow, hasDivider && styles.todoRowDivider)],
     [
-      h.input([
-        h.Type("checkbox"),
-        h.Checked(todo.completed),
-        h.OnClick(ClickedToggle({ id: todo.id, completed: !todo.completed })),
-        h.AriaLabel(
-          todo.completed
-            ? `Mark "${todo.title}" as not done`
-            : `Mark "${todo.title}" as done`,
-        ),
-        ...sx(h, styles.todoCheckbox),
-      ]),
+      h.button(
+        [
+          h.Type("button"),
+          h.Role("checkbox"),
+          h.AriaChecked(todo.completed),
+          h.OnClick(ClickedToggle({ id: todo.id, completed: !todo.completed })),
+          h.AriaLabel(toggleLabel),
+          ...sx(h, styles.todoCheckbox, todo.completed && styles.todoCheckboxDone),
+        ],
+        todo.completed ? [checkIcon()] : [],
+      ),
       h.span(
         [...sx(h, styles.todoTitle, todo.completed && styles.todoTitleDone)],
         [todo.title],
       ),
-      h.button(
+      h.svg(
         [
-          h.Type("button"),
-          h.OnClick(ClickedDelete({ id: todo.id })),
+          h.Attribute("width", "18"),
+          h.Attribute("height", "18"),
+          h.Attribute("viewBox", "0 0 18 18"),
+          h.Role("button"),
           h.AriaLabel(`Delete "${todo.title}"`),
-          ...sx(h, styles.mutedButton, styles.deleteButton),
+          h.OnClick(ClickedDelete({ id: todo.id })),
+          ...sx(h, styles.delete),
         ],
-        ["Delete"],
+        [
+          h.path(
+            [
+              h.Attribute("d", "M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5"),
+              h.Attribute("fill", "none"),
+              h.Attribute("stroke", colors.textFaint),
+              h.Attribute("stroke-width", "1.5"),
+              h.Attribute("stroke-linecap", "round"),
+            ],
+            [],
+          ),
+        ],
       ),
     ],
   );
@@ -1037,31 +1229,23 @@ const todoListView = (model: LoggedIn): Html => {
         if (visible.length === 0) {
           return h.p([...sx(h, styles.status)], ["Nothing to do yet."]);
         }
-        const remaining = Array.filter(
-          visible,
-          (todo) => !todo.completed,
-        ).length;
-        return h.div(
+        // The design draws a divider under every row except the last.
+        return h.ul(
           [...sx(h, styles.todoList)],
-          [
-            h.ul(
-              [...sx(h, styles.todoItems)],
-              Array.map(visible, todoItemView),
-            ),
-            h.p(
-              [...sx(h, styles.remaining)],
-              [
-                remaining === 1
-                  ? "1 todo remaining"
-                  : `${remaining} todos remaining`,
-              ],
-            ),
-          ],
+          visible.map((todo, i) => todoItemView(todo, i < visible.length - 1)),
         );
       },
     }),
   );
 };
+
+const todoCount = (model: LoggedIn): { done: number; total: number } =>
+  model.todos._tag === "TodosLoaded"
+    ? {
+        done: Array.filter(model.todos.todos, (t) => t.completed).length,
+        total: model.todos.todos.length,
+      }
+    : { done: 0, total: 0 };
 
 const todosView = (model: LoggedIn): Html => {
   const h = html<Message>();
@@ -1070,54 +1254,87 @@ const todosView = (model: LoggedIn): Html => {
     model.newTitle.trim().length > 0 &&
     model.newTitle.trim().length <= MAX_TODO_TITLE_LENGTH;
 
+  const { done, total } = todoCount(model);
+
   return h.main(
-    [...sx(h, styles.page)],
+    [...sx(h, styles.todosPage)],
     [
-      h.h1([...sx(h, shared.heading)], ["Todos"]),
-      h.form(
-        [...sx(h, styles.composer), h.OnSubmit(SubmittedNewTodo())],
+      h.div(
+        [...sx(h, styles.todosColumn)],
         [
-          Input.view<Message>({
-            id: "new-todo",
-            value: model.newTitle,
-            isDisabled: model.creating,
-            onInput: (value) => UpdatedNewTitle({ value }),
-            toView: (attributes) =>
+          h.div(
+            [...sx(h, styles.todosHeader)],
+            [
               h.div(
-                [...sx(h, styles.composerField)],
+                [...sx(h, styles.todosHeaderLeft)],
                 [
-                  h.label(
-                    [...attributes.label, ...sx(h, shared.srOnly)],
-                    ["New todo"],
+                  h.div([...sx(h, styles.wordmark)], [APP_NAME]),
+                  h.div(
+                    [...sx(h, styles.countRow)],
+                    [
+                      h.div([...sx(h, styles.countDone)], [`${done} DONE`]),
+                      h.div([...sx(h, styles.countTotal)], [`/ ${total} TOTAL`]),
+                    ],
                   ),
-                  h.input([
-                    ...attributes.input,
-                    h.Type("text"),
-                    h.Placeholder("What needs doing?"),
-                    ...sx(h, shared.field),
-                  ]),
                 ],
               ),
-          }),
-          h.button(
-            [
-              h.Type("submit"),
-              h.Disabled(!canSubmit),
-              ...sx(h, shared.button, styles.submitButton),
+              h.div(
+                [...sx(h, styles.signOutWrap)],
+                [
+                  h.div(
+                    [
+                      h.Role("button"),
+                      h.OnClick(ClickedSignOut()),
+                      h.Attribute("tabindex", "0"),
+                      ...sx(h, styles.signOut),
+                    ],
+                    ["Sign out"],
+                  ),
+                ],
+              ),
             ],
-            [model.creating ? "Adding…" : "Add"],
           ),
+          h.form(
+            [...sx(h, styles.composeBar), h.OnSubmit(SubmittedNewTodo())],
+            [
+              h.div([...sx(h, styles.composeIcon)], [plusIcon()]),
+              h.label(
+                [
+                  h.Attribute("htmlFor", "new-todo"),
+                  ...sx(h, shared.srOnly),
+                ],
+                ["New todo"],
+              ),
+              h.input([
+                h.Id("new-todo"),
+                h.Type("text"),
+                h.Placeholder("What needs doing?"),
+                h.Value(model.newTitle),
+                h.OnInput((value) => UpdatedNewTitle({ value })),
+                h.Disabled(model.creating),
+                ...sx(h, styles.composeInput),
+              ]),
+              h.button(
+                [
+                  h.Type("submit"),
+                  h.Disabled(!canSubmit),
+                  ...sx(h, styles.composeAdd),
+                ],
+                [model.creating ? "Adding…" : "Add"],
+              ),
+            ],
+          ),
+          Option.match(model.actionError, {
+            onNone: () => h.empty,
+            onSome: (error) =>
+              h.p(
+                [...sx(h, styles.actionError, shared.errorText), h.Role("alert")],
+                [error],
+              ),
+          }),
+          todoListView(model),
         ],
       ),
-      Option.match(model.actionError, {
-        onNone: () => h.empty,
-        onSome: (error) =>
-          h.p(
-            [...sx(h, styles.actionError, shared.errorText), h.Role("alert")],
-            [error],
-          ),
-      }),
-      todoListView(model),
     ],
   );
 };
