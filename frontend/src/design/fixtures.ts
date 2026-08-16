@@ -8,7 +8,7 @@
 import { TodoId, UserId, type Todo } from "@foldkit/backend";
 import { DateTime, Option } from "effect";
 
-import { TodosLoaded, type Model } from "../main";
+import { TodosFailed, TodosLoaded, TodosLoading, type Model } from "../main";
 import { TodosRoute } from "../route";
 import { measuredTodoList } from "../../tests/support/virtualList";
 
@@ -31,17 +31,36 @@ const todos: readonly Todo[] = [
   { id: TodoId.make("00000000-0000-4000-8000-000000000007"), title: "Seed design tokens from Paper", completed: true, createdAt },
 ];
 
+const baseModel = (): Omit<Extract<Model, { _tag: "LoggedIn" }>, "todos"> => ({
+  _tag: "LoggedIn",
+  route: TodosRoute(),
+  session: SESSION,
+  newTitle: "",
+  creating: false,
+  deleting: [],
+  actionError: Option.none(),
+  todoList: measuredTodoList("todo-list"),
+});
+
 export const FIXTURES = {
   "todos_in_loaded_many@1440": (): Model => ({
-    _tag: "LoggedIn",
-    route: TodosRoute(),
-    session: SESSION,
+    ...baseModel(),
     todos: TodosLoaded({ todos }),
-    newTitle: "",
-    creating: false,
-    deleting: [],
-    actionError: Option.none(),
-    todoList: measuredTodoList("todo-list"),
+  }),
+
+  "todos_in_loading@1440": (): Model => ({
+    ...baseModel(),
+    todos: TodosLoading(),
+  }),
+
+  "todos_in_empty@1440": (): Model => ({
+    ...baseModel(),
+    todos: TodosLoaded({ todos: [] }),
+  }),
+
+  "todos_in_failed@1440": (): Model => ({
+    ...baseModel(),
+    todos: TodosFailed({ error: "Failed to load todos." }),
   }),
 } as const;
 

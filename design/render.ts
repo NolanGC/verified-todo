@@ -10,6 +10,9 @@ const DIR = new URL(".", import.meta.url).pathname;
 // compare.ts and export.ts.
 export const VIEWPORTS: Record<string, { width: number; height: number }> = {
   "todos_in_loaded_many@1440": { width: 1440, height: 900 },
+  "todos_in_loading@1440": { width: 1440, height: 900 },
+  "todos_in_empty@1440": { width: 1440, height: 900 },
+  "todos_in_failed@1440": { width: 1440, height: 900 },
 };
 
 if (import.meta.main) {

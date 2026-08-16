@@ -772,7 +772,7 @@ const styles = stylex.create({
   },
 
   todosHeader: {
-    height: "19px",
+    height: "20px",
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
@@ -810,7 +810,7 @@ const styles = stylex.create({
   },
 
   compose: {
-    height: "19px",
+    height: "20px",
     display: "flex",
     alignItems: "center",
     gap: space.md, // 12px
@@ -859,15 +859,15 @@ const styles = stylex.create({
   },
 
   status: {
-    color: colors.textFaint,
-    fontSize: fontSize.base,
-    lineHeight: lineHeight.base,
+    color: colors.textMuted,
+    fontSize: "15px",
+    lineHeight: "18px",
   },
 
   listError: {
     color: colors.textDanger,
-    fontSize: fontSize.base,
-    lineHeight: lineHeight.base,
+    fontSize: "15px",
+    lineHeight: "18px",
   },
 
   // Passed as VirtualList's containerClassName (a raw className string, not
@@ -1159,9 +1159,9 @@ const todoListView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
   return M.value(model.todos).pipe(
     M.withReturnType<Html>(),
     M.tagsExhaustive({
-      TodosLoading: () => h.p([...sx(h, styles.status)], ["Loading…"]),
+      TodosLoading: () => h.div([...sx(h, styles.status)], ["Loading…"]),
       TodosFailed: ({ error }) =>
-        h.p(
+        h.div(
           [...sx(h, styles.listError), h.Role("alert")],
           [error],
         ),
@@ -1172,7 +1172,7 @@ const todoListView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
           (todo) => !model.deleting.includes(todo.id),
         );
         if (visible.length === 0) {
-          return h.p([...sx(h, styles.status)], ["Nothing to do yet."]);
+          return h.div([...sx(h, styles.status)], ["Nothing to do yet."]);
         }
         return h.submodel({
           slotId: "todo-list",
