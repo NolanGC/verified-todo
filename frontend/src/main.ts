@@ -1,4 +1,5 @@
 import { Todo, TodoId } from "@foldkit/backend";
+import * as VirtualList from "@foldkit/ui/virtualList";
 import * as stylex from "@stylexjs/stylex";
 import { Array, Effect, Match as M, Option, Schema as S } from "effect";
 import { Command, Runtime } from "foldkit";
@@ -6,6 +7,7 @@ import { type Document, type Html, type HtmlBuilder } from "foldkit/html";
 import { m } from "foldkit/message";
 import { UrlRequest, load, pushUrl, replaceUrl } from "foldkit/navigation";
 import { ts } from "foldkit/schema";
+import * as Subscription from "foldkit/subscription";
 import { evo } from "foldkit/struct";
 import { Url, toString as urlToString } from "foldkit/url";
 
@@ -44,6 +46,14 @@ import {
 
 const APP_NAME = "verified-todo";
 
+// Height of one rendered todo row, in px: content (18px, matching
+// todoRow's line height) plus the same 24px pitch styles.todoList used to
+// apply via `gap`. VirtualList needs a single fixed number up front — see
+// todoRow's `alignSelf: "start"` for how the content stays flush at the
+// top of that slot instead of centering, to keep the pitch identical to
+// the pre-virtualization gap-based layout.
+export const TODO_ROW_HEIGHT_PX = 42;
+
 // MODEL
 
 // Fetched after login, so modelled as remote data.
@@ -74,6 +84,7 @@ export const LoggedIn = ts("LoggedIn", {
   deleting: S.Array(TodoId),
   // Latest failed mutation (create/toggle/delete); cleared on the next edit.
   actionError: S.Option(S.String),
+  todoList: VirtualList.Model,
 });
 export type LoggedIn = typeof LoggedIn.Type;
 
@@ -110,6 +121,9 @@ export const GotLoginMessage = m("GotLoginMessage", {
   message: Login.Message,
 });
 export const ClickedSignOut = m("ClickedSignOut");
+export const GotVirtualListMessage = m("GotVirtualListMessage", {
+  message: VirtualList.Message,
+});
 
 export const Message = S.Union([
   CompletedNavigateInternal,
@@ -129,6 +143,7 @@ export const Message = S.Union([
   FailedDeleteTodo,
   GotLoginMessage,
   ClickedSignOut,
+  GotVirtualListMessage,
   GotSession,
   FailedCheckSession,
   CompletedSignOut,
@@ -166,6 +181,7 @@ const initLoggedIn = (route: AppRoute, session: Session): LoggedIn =>
     creating: false,
     deleting: [],
     actionError: Option.none(),
+    todoList: VirtualList.init({ id: "todo-list", rowHeightPx: TODO_ROW_HEIGHT_PX }),
   });
 
 export const init: Runtime.RoutingApplicationInit<Model, Message, Flags> = (
@@ -467,6 +483,17 @@ export const update = (model: Model, message: Message): UpdateReturn =>
       ClickedSignOut: () => [model, [SignOut()]],
       CompletedSignOut: () => leaveLoggedIn(),
 
+      GotVirtualListMessage: ({ message }) => {
+        if (model._tag !== "LoggedIn") return [model, []];
+        const [todoList, commands] = VirtualList.update(model.todoList, message);
+        return [
+          evo(model, { todoList: () => todoList }),
+          Command.mapMessages(commands, (message) =>
+            GotVirtualListMessage({ message }),
+          ),
+        ];
+      },
+
       GotTodos: ({ todos }) =>
         model._tag === "LoggedIn"
           ? [evo(model, { todos: () => TodosLoaded({ todos }) }), []]
@@ -590,9 +617,22 @@ export const update = (model: Model, message: Message): UpdateReturn =>
 
 // SUBSCRIPTIONS
 
-// This app has no sockets or other live resources; exported (as nothing) so
-// entry.ts and scripts/prerender.ts can drive every app the same way.
-export const subscriptions = undefined;
+// Only used when `when` is false (LoggedOut); TypeScript still needs
+// `toChildModel` to type-check for the whole Model union.
+const fallbackVirtualListModel = VirtualList.init({
+  id: "todo-list",
+  rowHeightPx: TODO_ROW_HEIGHT_PX,
+});
+
+export const subscriptions: Subscription.Subscriptions<Model, Message> = Subscription.lift({
+  todoListContainerEvents: VirtualList.subscriptions.containerEvents,
+})({
+  when: (model: Model) => model._tag === "LoggedIn",
+  toChildModel: (model: Model) =>
+    model._tag === "LoggedIn" ? model.todoList : fallbackVirtualListModel,
+  toParentMessage: (message) => GotVirtualListMessage({ message }),
+});
+
 export const managedResources = undefined;
 
 // VIEW
@@ -709,7 +749,7 @@ const styles = stylex.create({
     textUnderlineOffset: "4px",
   },
 
-  // === Todos page (mirrors design/spec/todos_in_loaded_many@1440.jsx) ===
+  // === Todos page (mirrors design/spec/todos_in_loaded_many@1440.html) ===
 
   todosPage: {
     minHeight: "100vh",
@@ -718,82 +758,77 @@ const styles = stylex.create({
     alignItems: "center",
     backgroundColor: colors.page,
     color: colors.text,
-    paddingTop: "128px",
-    paddingBottom: "64px",
-    paddingInline: space.xl, // 24px
+    padding: "96px",
     fontSynthesis: "none",
     WebkitFontSmoothing: "antialiased",
     MozOsxFontSmoothing: "grayscale",
   },
 
   todosColumn: {
-    width: "600px",
+    width: "560px",
     display: "flex",
     flexDirection: "column",
-    gap: "56px",
+    gap: "48px",
   },
 
   todosHeader: {
+    height: "19px",
     display: "flex",
-    alignItems: "baseline",
+    alignItems: "center",
     justifyContent: "space-between",
     width: "100%",
   },
 
   wordmark: {
     color: colors.text,
-    fontFamily: '"Instrument Serif", serif',
-    fontSize: fontSize.xl2, // 24px
-    lineHeight: lineHeight.xl2, // 32px
+    fontSize: fontSize.base, // 16px
+    lineHeight: lineHeight.sm, // 20px
+    fontWeight: fontWeight.medium,
   },
 
   headerRight: {
     display: "flex",
-    alignItems: "baseline",
-    gap: space.xl, // 24px
+    alignItems: "center",
+    gap: space.lg, // 16px
   },
 
   count: {
     color: colors.textMuted,
     fontSize: "13px",
-    lineHeight: "20px",
+    lineHeight: "16px",
   },
 
   signOut: {
     padding: 0,
     backgroundColor: "transparent",
     borderWidth: 0,
-    color: colors.textFaint,
+    color: colors.textMuted,
     fontSize: "13px",
-    lineHeight: "20px",
+    lineHeight: "16px",
     appearance: "none",
     cursor: "pointer",
   },
 
   compose: {
+    height: "19px",
     display: "flex",
-    alignItems: "baseline",
-    justifyContent: "space-between",
+    alignItems: "center",
     gap: space.md, // 12px
-    borderBottomWidth: "1px",
-    borderBottomStyle: "solid",
-    borderBottomColor: colors.divider,
-    paddingBottom: "14px",
     width: "100%",
   },
 
   composeField: {
     display: "flex",
-    alignItems: "baseline",
+    alignItems: "center",
     gap: space.md, // 12px
     minWidth: 0,
     flexGrow: 1,
   },
 
   composePlus: {
-    color: colors.accent,
-    fontSize: fontSize.lg, // 18px
-    lineHeight: lineHeight.base, // 24px
+    color: colors.textMuted,
+    fontSize: fontSize.base, // 16px
+    lineHeight: lineHeight.sm, // 20px
     flexShrink: 0,
   },
 
@@ -803,11 +838,11 @@ const styles = stylex.create({
     borderWidth: 0,
     backgroundColor: "transparent",
     color: colors.text,
-    fontSize: fontSize.base,
-    lineHeight: lineHeight.base,
+    fontSize: "15px",
+    lineHeight: "18px",
     padding: 0,
     outlineStyle: "none",
-    "::placeholder": { color: colors.textFaint },
+    "::placeholder": { color: colors.textMuted },
   },
 
   composeSaving: {
@@ -835,29 +870,28 @@ const styles = stylex.create({
     lineHeight: lineHeight.base,
   },
 
-  todoList: {
-    display: "flex",
-    flexDirection: "column",
+  // Passed as VirtualList's containerClassName (a raw className string, not
+  // via `sx`) since it renders its own <ul> — see todoListView. maxHeight
+  // (not height) lets the list size to its content up to that ceiling, only
+  // scrolling internally past it, rather than always reserving empty space.
+  todoListContainer: {
     width: "100%",
+    maxHeight: "600px",
   },
 
   todoRow: {
     display: "flex",
     alignItems: "center",
     gap: space.lg, // 16px
-    paddingBlock: "18px",
     width: "100%",
-  },
-
-  todoRowDivider: {
-    borderBottomWidth: "1px",
-    borderBottomStyle: "solid",
-    borderBottomColor: colors.divider,
+    // Grid's default is stretch/center; this keeps content flush at the
+    // top of VirtualList's fixed-height row cell instead.
+    alignSelf: "start",
   },
 
   todoCheckbox: {
-    width: "18px",
-    height: "18px",
+    width: "16px",
+    height: "16px",
     flexShrink: 0,
     display: "flex",
     alignItems: "center",
@@ -873,28 +907,35 @@ const styles = stylex.create({
   },
 
   todoCheckboxDone: {
-    borderColor: colors.accent,
-    backgroundColor: colors.accent,
+    borderWidth: 0,
+    backgroundColor: colors.text,
+  },
+
+  checkIcon: {
+    color: colors.page,
+    fontSize: "10px",
+    lineHeight: "12px",
+    fontWeight: fontWeight.bold,
   },
 
   todoTitle: {
     minWidth: 0,
     flexGrow: 1,
     color: colors.text,
-    fontSize: fontSize.base,
-    lineHeight: lineHeight.base,
+    fontSize: "15px",
+    lineHeight: "18px",
   },
 
   todoTitleDone: {
-    color: colors.textFaint,
-    textDecorationLine: "line-through",
-    textDecorationThickness: "1px",
-    textUnderlinePosition: "from-font",
+    color: colors.textMuted,
   },
 
   delete: {
     flexShrink: 0,
     cursor: "pointer",
+    color: colors.textFaint,
+    fontSize: "14px",
+    lineHeight: "17px",
   },
 
   notFound: {
@@ -1016,7 +1057,7 @@ const loginView = (model: LoggedOut, h: HtmlBuilder<Message>): Html => {
 };
 
 const loggedInView = (model: LoggedIn, h: HtmlBuilder<Message>): Document => {
-  // The todos route is a self-contained page (per its Paper frame): no shared
+  // The todos route is a self-contained page (per its OpenPencil frame): no shared
   // nav shell. Home and the error/redirect routes keep the nav.
   if (model.route._tag === "Home") {
     return { title: APP_NAME, body: landingView(true, h) };
@@ -1071,37 +1112,20 @@ const landingView = (isLoggedIn: boolean, h: HtmlBuilder<Message>): Html => {
 
 // Inline icons. Stroke colors are the design-token hexes (the SVG stroke
 // attribute can't reference a StyleX var); they stay 1:1 with tokens.stylex.
-const checkIcon = (h: HtmlBuilder<Message>): Html => {
-  return h.svg(
-    [
-      h.Attribute("width", "10"),
-      h.Attribute("height", "10"),
-      h.Attribute("viewBox", "0 0 10 10"),
-    ],
-    [
-      h.path(
-        [
-          h.Attribute("d", "M2 5L4.2 7.2L8 3"),
-          h.Attribute("fill", "none"),
-          h.Attribute("stroke", colors.page),
-          h.Attribute("stroke-width", "1.6"),
-          h.Attribute("stroke-linecap", "round"),
-          h.Attribute("stroke-linejoin", "round"),
-        ],
-        [],
-      ),
-    ],
-  );
-};
+const checkIcon = (h: HtmlBuilder<Message>): Html =>
+  h.span([...sx(h, styles.checkIcon)], ["✓"]);
 
-const todoItemView = (todo: Todo, hasDivider: boolean, h: HtmlBuilder<Message>): Html => {
+// The wrapping <li> (sized to TODO_ROW_HEIGHT_PX, display: grid) is
+// supplied by VirtualList itself; this returns just the row's content.
+// `styles.todoRow`'s `alignSelf: "start"` keeps it flush at the top of
+// that grid cell instead of the grid default (stretch/center).
+const todoItemView = (todo: Todo, h: HtmlBuilder<Message>): Html => {
   const toggleLabel = todo.completed
     ? `Mark "${todo.title}" as not done`
     : `Mark "${todo.title}" as done`;
 
-  return h.keyed("li")(
-    todo.id,
-    [...sx(h, styles.todoRow, hasDivider && styles.todoRowDivider)],
+  return h.div(
+    [...sx(h, styles.todoRow)],
     [
       h.button(
         [
@@ -1118,28 +1142,14 @@ const todoItemView = (todo: Todo, hasDivider: boolean, h: HtmlBuilder<Message>):
         [...sx(h, styles.todoTitle, todo.completed && styles.todoTitleDone)],
         [todo.title],
       ),
-      h.svg(
+      h.span(
         [
-          h.Attribute("width", "14"),
-          h.Attribute("height", "14"),
-          h.Attribute("viewBox", "0 0 14 14"),
           h.Role("button"),
           h.AriaLabel(`Delete "${todo.title}"`),
           h.OnClick(ClickedDelete({ id: todo.id })),
           ...sx(h, styles.delete),
         ],
-        [
-          h.path(
-            [
-              h.Attribute("d", "M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5"),
-              h.Attribute("fill", "none"),
-              h.Attribute("stroke", colors.textFaint),
-              h.Attribute("stroke-width", "1.5"),
-              h.Attribute("stroke-linecap", "round"),
-            ],
-            [],
-          ),
-        ],
+        ["×"],
       ),
     ],
   );
@@ -1164,11 +1174,18 @@ const todoListView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
         if (visible.length === 0) {
           return h.p([...sx(h, styles.status)], ["Nothing to do yet."]);
         }
-        // The design draws a divider under every row except the last.
-        return h.ul(
-          [...sx(h, styles.todoList)],
-          visible.map((todo, i) => todoItemView(todo, i < visible.length - 1, h)),
-        );
+        return h.submodel({
+          slotId: "todo-list",
+          model: model.todoList,
+          view: VirtualList.view<Todo>(),
+          viewInputs: {
+            items: visible,
+            itemToKey: (todo) => todo.id,
+            itemToView: (todo) => todoItemView(todo, h),
+            containerClassName: stylex.props(styles.todoListContainer).className,
+          },
+          toParentMessage: (message) => GotVirtualListMessage({ message }),
+        });
       },
     }),
   );
@@ -1199,11 +1216,10 @@ const todosView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
                 [...sx(h, styles.headerRight)],
                 [
                   h.div([...sx(h, styles.count)], [`${done} of ${total} done`]),
-                  h.div(
+                  h.button(
                     [
-                      h.Role("button"),
+                      h.Type("button"),
                       h.OnClick(ClickedSignOut()),
-                      h.Attribute("tabindex", "0"),
                       ...sx(h, styles.signOut),
                     ],
                     ["Sign out"],

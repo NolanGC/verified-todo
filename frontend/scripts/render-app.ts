@@ -28,9 +28,32 @@ const container = document.createElement("div");
 container.id = "root";
 document.body.appendChild(container);
 
-const { __htmlBuilder } = await import("../node_modules/foldkit/dist/html/index.js");
+const { Context, Effect } = await import("effect");
+const { MountTracker } = await import("foldkit/mount");
+const { __clearRuntime, __htmlBuilder, __setRuntime } = await import(
+  "../node_modules/foldkit/dist/html/index.js"
+);
+const { Dispatch } = await import("../node_modules/foldkit/dist/runtime/runtime.js");
+
+// `view()` only ever runs inside a runtime-pushed frame (Runtime's render
+// loop, or Scene's own renderView) — `h.submodel` (used by the virtualized
+// todo list) reads that frame and throws without one. This script calls
+// `view()` directly, so it pushes a minimal standalone frame itself. No
+// real dispatch is needed: this is a one-shot snapshot render, nothing
+// here fires an event.
+const noOpDispatch = { dispatchAsync: () => Effect.void, dispatchSync: () => {} };
+const runtimeContext = Context.make(Dispatch, noOpDispatch).pipe(
+  Context.add(MountTracker, { started: () => {}, ended: () => {} }),
+);
+
 const h = __htmlBuilder<typeof main.Message.Type>();
-const doc = main.view(makeModel() as never, h);
+__setRuntime(noOpDispatch.dispatchSync, runtimeContext);
+let doc: ReturnType<typeof main.view>;
+try {
+  doc = main.view(makeModel() as never, h);
+} finally {
+  __clearRuntime();
+}
 // Our views always produce a body; `Document.body` is typed as `Html` (nullable).
 patch(container, doc.body as NonNullable<typeof doc.body>);
 

@@ -7,6 +7,7 @@ import { Scene } from "foldkit";
 import { describe, test } from "vitest";
 
 import { TodosLoaded, update, view, type Model } from "./main";
+import { measuredTodoList } from "../tests/support/virtualList";
 import { Login } from "./page";
 import { HomeRoute, LoginRoute, TodosRoute } from "./route";
 
@@ -39,6 +40,7 @@ const loggedInModel: Model = {
   creating: false,
   deleting: [],
   actionError: Option.none(),
+  todoList: measuredTodoList("todo-list"),
 };
 
 const loggedOutModel: Model = {

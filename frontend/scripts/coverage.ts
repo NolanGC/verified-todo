@@ -10,7 +10,7 @@ GlobalRegistrator.register();
 
 const { MACHINES } = await import("../src/machine/registry");
 const { stubKeysOf } = await import("../src/machine/adapter");
-const { generatedFiles } = await import("./gen-core");
+const { generatedFiles, generatedPerfFiles } = await import("./gen-core");
 
 let filled = 0;
 let total = 0;
@@ -31,7 +31,7 @@ for (const entry of MACHINES) {
 }
 
 let stale = 0;
-for (const file of generatedFiles()) {
+for (const file of [...generatedFiles(), ...(await generatedPerfFiles())]) {
   const onDisk = await readFile(file.path, "utf8").catch(() => null);
   if (onDisk !== file.text) {
     stale += 1;

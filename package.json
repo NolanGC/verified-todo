@@ -26,10 +26,13 @@
     "test": "bun run --cwd frontend test",
     "test:integ": "INTEG=1 bun test test/integ.test.ts",
     "test:ui": "bun design/compare.ts",
+    "design:app": "bun --cwd repos/open-pencil dev",
+    "design:export": "bun design/export.ts",
     "gen:tests": "bun frontend/scripts/gen-tests.ts",
     "test:codgen": "bun run gen:tests && bun run --cwd frontend test:generated",
     "test:coverage": "bun frontend/scripts/coverage.ts",
     "test:mutation": "bun frontend/scripts/mutate.ts",
+    "test:perf": "bun run --cwd frontend test:perf",
     "prepare": "effect-tsgo patch --typescript --oxlint"
   },
   "dependencies": {

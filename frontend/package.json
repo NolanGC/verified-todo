@@ -16,8 +16,9 @@
   "scripts": {
     "build": "tsc -b",
     "build:static": "vite build",
-    "test": "vitest run",
-    "test:generated": "vitest run tests/generated"
+    "test": "vitest run --exclude 'tests/generated-perf/**'",
+    "test:generated": "vitest run tests/generated --exclude 'tests/generated-perf/**'",
+    "test:perf": "vitest run tests/generated-perf"
   },
   "devDependencies": {
     "@babel/core": "^7.26.8",

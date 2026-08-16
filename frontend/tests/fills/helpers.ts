@@ -3,6 +3,7 @@ import { DateTime, Option } from "effect";
 
 import { TodosLoaded, type Model } from "../../src/main";
 import { TodosRoute } from "../../src/route";
+import { measuredTodoList } from "../support/virtualList";
 
 const createdAt = DateTime.makeUnsafe(0);
 
@@ -36,4 +37,5 @@ export const loggedIn = (overrides: LoggedInOverrides = {}): Model => ({
   creating: overrides.creating ?? false,
   deleting: (overrides.deleting ?? []).map((id) => TodoId.make(id)),
   actionError: Option.none(),
+  todoList: measuredTodoList("todo-list"),
 });

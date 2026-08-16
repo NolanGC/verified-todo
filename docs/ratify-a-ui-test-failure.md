@@ -1,10 +1,11 @@
 # Ratifying a UI test failure
 
-Use this when `bun run test:ui` reports a frame that does not match its Paper
-spec. "Ratify" means: change the app's view so the pixels match the design.
+Use this when `bun run test:ui` reports a frame that does not match its
+OpenPencil spec. "Ratify" means: change the app's view so the pixels match
+the design.
 
-The Paper frame is the spec. The app's `view()` must reproduce it. We never
-edit the frame to make the test pass.
+The OpenPencil frame is the spec. The app's `view()` must reproduce it. We
+never edit the frame to make the test pass.
 
 ## The loop
 
@@ -23,15 +24,15 @@ edit the frame to make the test pass.
    Also useful: `spec-<key>.png` (the design) and `app-<key>.png` (what we
    render).
 
-3. Read the design's markup. It lives as JSX and is the source of truth for
-   structure, sizes, spacing, and colors:
+3. Read the design's markup. It's an HTML fragment exported from OpenPencil
+   and is the source of truth for structure, sizes, spacing, and colors:
 
    ```
-   design/spec/<key>.jsx
+   design/spec/<key>.html
    ```
 
-   Match your `view()` to that JSX: the same elements, text, spacing, padding,
-   colors, and font sizes.
+   Match your `view()` to that markup: the same elements, text, spacing,
+   padding, colors, and font sizes.
 
 4. Edit the corresponding view in `frontend/src/main.ts` (the `todosView`,
    `todoItemView`, `todoListView`, etc.). Use **pure StyleX**: every visual
@@ -41,13 +42,21 @@ edit the frame to make the test pass.
 5. Rebuild the stylesheet, then re-run:
 
    ```
-   bun run build:static && bun run test:ui
+   VITE_API_URL=http://localhost:8788 bun run --cwd frontend build:static && bun run test:ui
    ```
 
    The build is required because `render-app.ts` inlines the compiled StyleX
    CSS; without a rebuild the screenshot uses stale styles.
 
 6. Repeat until the frame passes. Fix frames one at a time.
+
+   `test:ui` allows a small tolerance (`AE_TOLERANCE_PCT` in
+   `design/compare.ts`) rather than requiring literal 0px. Chromium renders a
+   native `<input>`'s placeholder text with different sub-pixel antialiasing
+   than plain text even given byte-identical CSS — a browser rendering-path
+   quirk, confirmed by isolated repro, not something a style change can fix.
+   If a frame still fails above that tolerance, the diff is real: keep
+   ratifying, don't raise the tolerance to make it pass.
 
 ## Before you change anything
 
@@ -72,8 +81,8 @@ edit the frame to make the test pass.
 - **No branching in the view that changes what a style is.** Same pattern as
   above: pick between whole styles with `cond && styles.x`, do not compute a
   style.
-- **Read the numbers off the JSX.** Padding, gap, font size, line height,
-  border width, color — copy them exactly from `design/spec/<key>.jsx`.
+- **Read the numbers off the markup.** Padding, gap, font size, line height,
+  border width, color — copy them exactly from `design/spec/<key>.html`.
 - **Keep the semantics.** Don't drop the `<label>`, ARIA labels, or roles to
   make pixels match; Scene tests (Tier 1) rely on them.
 

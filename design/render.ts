@@ -1,11 +1,13 @@
-// Renders a Paper spec frame to an HTML document.
+// Renders an OpenPencil spec frame (an HTML fragment exported by
+// `bun design/export.ts`) to a full HTML document.
 //   bun design/render.ts 'todos_in_loaded_many@1440'
-import { renderToHtml, wrapDocument, type Child } from "./html";
+import { wrapDocument } from "./html";
 
 const DIR = new URL(".", import.meta.url).pathname;
 
-// Viewport per frame. The frame key's @suffix is the source of truth; get_jsx
-// does not carry the artboard's dimensions. Shared with compare.ts.
+// Viewport per frame. The frame key's @suffix is the source of truth; the
+// OpenPencil export doesn't carry the artboard's dimensions. Shared with
+// compare.ts and export.ts.
 export const VIEWPORTS: Record<string, { width: number; height: number }> = {
   "todos_in_loaded_many@1440": { width: 1440, height: 900 },
 };
@@ -17,10 +19,10 @@ if (import.meta.main) {
   const viewport = VIEWPORTS[key];
   if (!viewport) throw new Error(`no viewport registered for frame ${key}`);
 
-  const frame: Child = (await import(`${DIR}spec/${key}.jsx`)).default;
+  const fragment = await Bun.file(`${DIR}spec/${key}.html`).text();
   const tokens = await Bun.file(`${DIR}tokens.css`).text();
 
-  const html = wrapDocument(renderToHtml(frame), tokens, viewport.width, viewport.height);
+  const html = wrapDocument(fragment, tokens, viewport.width, viewport.height);
   const out = `${DIR}out/spec/${key}.html`;
   await Bun.write(out, html);
 

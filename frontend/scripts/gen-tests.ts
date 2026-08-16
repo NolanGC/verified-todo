@@ -1,4 +1,4 @@
-// Writes the generated story tests from the machine registry.
+// Writes the generated story and perf tests from the machine registry.
 //   bun frontend/scripts/gen-tests.ts
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
@@ -9,19 +9,24 @@ process.env.VITE_API_URL ??= "http://localhost:8788";
 await import("./stylex-register");
 GlobalRegistrator.register();
 
-const { generatedFiles } = await import("./gen-core");
+const { generatedFiles, generatedPerfFiles } = await import("./gen-core");
 
-const dir = new URL("../tests/generated/", import.meta.url).pathname;
-await mkdir(dir, { recursive: true });
-
-for (const file of await readdir(dir)) {
-  if (file.endsWith(".gen.test.ts")) {
-    await rm(`${dir}${file}`);
+const clean = async (dirUrl: string): Promise<void> => {
+  const dir = new URL(dirUrl, import.meta.url).pathname;
+  await mkdir(dir, { recursive: true });
+  for (const file of await readdir(dir)) {
+    if (file.endsWith(".gen.test.ts")) {
+      await rm(`${dir}${file}`);
+    }
   }
-}
+};
 
-for (const file of generatedFiles()) {
+await clean("../tests/generated/");
+await clean("../tests/generated-perf/");
+
+const files = [...generatedFiles(), ...(await generatedPerfFiles())];
+for (const file of files) {
   await writeFile(file.path, file.text);
 }
 
-console.log(`gen: wrote ${generatedFiles().length} file(s) to frontend/tests/generated`);
+console.log(`gen: wrote ${files.length} file(s) to frontend/tests/generated{,-perf}`);

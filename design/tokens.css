@@ -1,15 +1,13 @@
 :root {
-  --color-page: #12100E;
-  --color-surface: #1B1815;
-  --color-surface-hover: #241F1B;
-  --color-divider: #221E1A;
-  --color-border: #2C2622;
-  --color-border-control: #3A322C;
-  --color-text: #F4EDE3;
-  --color-text-muted: #A2968A;
-  --color-text-faint: #857A6F;
-  --color-accent: #E9A23B;
-  --color-accent-hover: #F2B455;
+  --color-page: #0A0A0A;
+  --color-surface: #161616;
+  --color-surface-hover: #202020;
+  --color-divider: #262626;
+  --color-border: #262626;
+  --color-border-control: #333333;
+  --color-text: #FFFFFF;
+  --color-text-muted: #666666;
+  --color-text-faint: #333333;
   --color-text-danger: #C4614A;
   --color-danger: #8A3A2E;
   --font-sans: Inter;

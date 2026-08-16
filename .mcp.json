@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "open-pencil": {
+      "command": "bun",
+      "args": ["repos/open-pencil/packages/mcp/dist/stdio.mjs"]
+    }
+  }
+}

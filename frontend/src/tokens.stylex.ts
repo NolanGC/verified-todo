@@ -4,24 +4,23 @@ import * as stylex from "@stylexjs/stylex";
 // `defineVars` becomes CSS custom properties (themeable via `createTheme`);
 // `defineConsts` is inlined at build time. Values are Tailwind v4's scales.
 
-// Values are the Paper design tokens (the external spec), not invented here.
+// Values are the OpenPencil design tokens (the external spec), not invented here.
 // Keep the semantic slot names 1:1 with design/tokens.css where they overlap.
 export const colors = stylex.defineVars({
-  page: "#12100E",
-  surface: "#1B1815",
-  surfaceHover: "#241F1B",
-  control: "#1B1815", // alias of surface
-  controlHover: "#241F1B", // alias of surface-hover
-  divider: "#221E1A",
-  border: "#2C2622",
-  borderControl: "#3A322C",
-  borderFocus: "#E9A23B", // accent
-  accent: "#E9A23B",
-  text: "#F4EDE3",
-  textHover: "#F4EDE3", // alias of text
-  textControl: "#A2968A", // alias of text-muted
-  textMuted: "#A2968A",
-  textFaint: "#857A6F",
+  page: "#0A0A0A",
+  surface: "#161616",
+  surfaceHover: "#202020",
+  control: "#161616", // alias of surface
+  controlHover: "#202020", // alias of surface-hover
+  divider: "#262626",
+  border: "#262626",
+  borderControl: "#333333",
+  borderFocus: "#FFFFFF",
+  text: "#FFFFFF",
+  textHover: "#FFFFFF", // alias of text
+  textControl: "#666666", // alias of text-muted
+  textMuted: "#666666",
+  textFaint: "#333333",
   textDanger: "#C4614A",
 });
 

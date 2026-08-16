@@ -1,6 +1,7 @@
-// The map from fixture model to Paper frame. The object key IS the Paper
-// artboard name; the test renders view(model) and asserts it matches that
-// frame pixel-for-pixel in one pinned renderer.
+// The map from fixture model to OpenPencil frame. The object key IS the
+// OpenPencil frame name (design/source/design.fig); the test renders
+// view(model) and asserts it matches that frame pixel-for-pixel in one
+// pinned renderer.
 //
 // The fixture is the source of truth. Agents draw the frame to show this
 // data; the frame must never be the thing the fixture is adjusted to.
@@ -9,6 +10,7 @@ import { DateTime, Option } from "effect";
 
 import { TodosLoaded, type Model } from "../main";
 import { TodosRoute } from "../route";
+import { measuredTodoList } from "../../tests/support/virtualList";
 
 export const SESSION = {
   userId: UserId.make("user-ada"),
@@ -39,6 +41,7 @@ export const FIXTURES = {
     creating: false,
     deleting: [],
     actionError: Option.none(),
+    todoList: measuredTodoList("todo-list"),
   }),
 } as const;
 
