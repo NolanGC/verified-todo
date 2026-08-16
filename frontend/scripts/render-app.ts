@@ -28,7 +28,9 @@ const container = document.createElement("div");
 container.id = "root";
 document.body.appendChild(container);
 
-const doc = main.view(makeModel() as never);
+const { __htmlBuilder } = await import("../node_modules/foldkit/dist/html/index.js");
+const h = __htmlBuilder<typeof main.Message.Type>();
+const doc = main.view(makeModel() as never, h);
 // Our views always produce a body; `Document.body` is typed as `Html` (nullable).
 patch(container, doc.body as NonNullable<typeof doc.body>);
 

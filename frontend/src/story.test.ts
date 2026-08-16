@@ -3,7 +3,7 @@
 // modelled. Rendering lives in scene.test.ts; auth flows aren't covered.
 import { TodoId, UserId, type Todo } from "@foldkit/backend";
 import { DateTime, Option } from "effect";
-import { Story } from "foldkit";
+import { Command, given, message, model, story } from "foldkit/story";
 import { type Url } from "foldkit/url";
 import { describe, expect, test } from "vitest";
 
@@ -104,13 +104,13 @@ describe("update", () => {
   });
 
   test("submitting a new todo trims, creates, and clears the input", () => {
-    Story.story(
+    story(
       update,
-      Story.with<Model>({ ...loadedModel([]), newTitle: "  Buy milk  " }),
-      Story.message(SubmittedNewTodo()),
-      Story.Command.expectExact(CreateTodo({ title: "Buy milk" })),
-      Story.Command.resolve(CreateTodo, CreatedTodo({ todo: milk })),
-      Story.model((model) => {
+      given<Model>({ ...loadedModel([]), newTitle: "  Buy milk  " }),
+      message(SubmittedNewTodo()),
+      Command.expectExact(CreateTodo({ title: "Buy milk" })),
+      Command.resolve(CreateTodo, CreatedTodo({ todo: milk })),
+      model((model) => {
         const loggedIn = asLoggedIn(model);
         expect(loggedIn.todos).toEqual(TodosLoaded({ todos: [milk] }));
         expect(loggedIn.newTitle).toBe("");
@@ -120,25 +120,25 @@ describe("update", () => {
   });
 
   test("empty submissions are ignored", () => {
-    Story.story(
+    story(
       update,
-      Story.with<Model>({ ...loadedModel([]), newTitle: "   " }),
-      Story.message(SubmittedNewTodo()),
-      Story.Command.expectNone(),
+      given<Model>({ ...loadedModel([]), newTitle: "   " }),
+      message(SubmittedNewTodo()),
+      Command.expectNone(),
     );
   });
 
   test("toggling a todo applies the server's updated row", () => {
-    Story.story(
+    story(
       update,
-      Story.with<Model>(loadedModel([milk])),
-      Story.message(ClickedToggle({ id: milk.id, completed: true })),
-      Story.Command.expectExact(ToggleTodo({ id: milk.id, completed: true })),
-      Story.Command.resolve(
+      given<Model>(loadedModel([milk])),
+      message(ClickedToggle({ id: milk.id, completed: true })),
+      Command.expectExact(ToggleTodo({ id: milk.id, completed: true })),
+      Command.resolve(
         ToggleTodo,
         UpdatedTodo({ todo: { ...milk, completed: true } }),
       ),
-      Story.model((model) => {
+      model((model) => {
         expect(asLoggedIn(model).todos).toEqual(
           TodosLoaded({ todos: [{ ...milk, completed: true }] }),
         );
@@ -147,20 +147,20 @@ describe("update", () => {
   });
 
   test("deleting a todo removes it from the list", () => {
-    Story.story(
+    story(
       update,
-      Story.with<Model>(loadedModel([milk, bread])),
-      Story.message(ClickedDelete({ id: milk.id })),
-      Story.Command.expectExact(DeleteTodo({ id: milk.id })),
+      given<Model>(loadedModel([milk, bread])),
+      message(ClickedDelete({ id: milk.id })),
+      Command.expectExact(DeleteTodo({ id: milk.id })),
       // Optimistic: hidden from the view immediately, but still in `todos`
       // until the server confirms, so a failure can put it back.
-      Story.model((model) => {
+      model((model) => {
         const loggedIn = asLoggedIn(model);
         expect(loggedIn.deleting).toEqual([milk.id]);
         expect(loggedIn.todos).toEqual(TodosLoaded({ todos: [milk, bread] }));
       }),
-      Story.Command.resolve(DeleteTodo, DeletedTodo({ id: milk.id })),
-      Story.model((model) => {
+      Command.resolve(DeleteTodo, DeletedTodo({ id: milk.id })),
+      model((model) => {
         const loggedIn = asLoggedIn(model);
         expect(loggedIn.todos).toEqual(TodosLoaded({ todos: [bread] }));
         expect(loggedIn.deleting).toEqual([]);
@@ -169,16 +169,16 @@ describe("update", () => {
   });
 
   test("a failed delete restores the todo and reports the error", () => {
-    Story.story(
+    story(
       update,
-      Story.with<Model>(loadedModel([milk, bread])),
-      Story.message(ClickedDelete({ id: milk.id })),
-      Story.Command.expectExact(DeleteTodo({ id: milk.id })),
-      Story.Command.resolve(
+      given<Model>(loadedModel([milk, bread])),
+      message(ClickedDelete({ id: milk.id })),
+      Command.expectExact(DeleteTodo({ id: milk.id })),
+      Command.resolve(
         DeleteTodo,
         FailedDeleteTodo({ id: milk.id, error: "Todo not found" }),
       ),
-      Story.model((model) => {
+      model((model) => {
         const loggedIn = asLoggedIn(model);
         // Back in place, and in its original position — the todo never left
         // `todos`, only the `deleting` set hid it.
@@ -190,29 +190,29 @@ describe("update", () => {
   });
 
   test("a repeat delete for an in-flight id issues no second command", () => {
-    Story.story(
+    story(
       update,
-      Story.with<Model>({
+      given<Model>({
         ...loadedModel([milk, bread]),
         deleting: [milk.id],
       }),
-      Story.message(ClickedDelete({ id: milk.id })),
-      Story.Command.expectNone(),
+      message(ClickedDelete({ id: milk.id })),
+      Command.expectNone(),
     );
   });
 
   test("a failed mutation surfaces an error that clears on the next edit", () => {
-    Story.story(
+    story(
       update,
-      Story.with<Model>(loadedModel([milk])),
-      Story.message(FailedMutateTodo({ error: "Failed to add the todo." })),
-      Story.model((model) => {
+      given<Model>(loadedModel([milk])),
+      message(FailedMutateTodo({ error: "Failed to add the todo." })),
+      model((model) => {
         expect(asLoggedIn(model).actionError).toEqual(
           Option.some("Failed to add the todo."),
         );
       }),
-      Story.message(UpdatedNewTitle({ value: "B" })),
-      Story.model((model) => {
+      message(UpdatedNewTitle({ value: "B" })),
+      model((model) => {
         expect(asLoggedIn(model).actionError).toEqual(Option.none());
       }),
     );

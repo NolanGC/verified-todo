@@ -26,6 +26,10 @@
     "test": "bun run --cwd frontend test",
     "test:integ": "INTEG=1 bun test test/integ.test.ts",
     "test:ui": "bun design/compare.ts",
+    "gen:tests": "bun frontend/scripts/gen-tests.ts",
+    "test:codgen": "bun run gen:tests && bun run --cwd frontend test:generated",
+    "test:coverage": "bun frontend/scripts/coverage.ts",
+    "test:mutation": "bun frontend/scripts/mutate.ts",
     "prepare": "effect-tsgo patch --typescript --oxlint"
   },
   "dependencies": {

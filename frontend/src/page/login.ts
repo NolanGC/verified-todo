@@ -2,7 +2,7 @@ import { Input } from "@foldkit/ui";
 import * as stylex from "@stylexjs/stylex";
 import { Match as M, Option, Schema as S } from "effect";
 import { Command, Submodel } from "foldkit";
-import { html, type Html } from "foldkit/html";
+import { type Html, type HtmlBuilder } from "foldkit/html";
 import { m } from "foldkit/message";
 import { ts } from "foldkit/schema";
 import { evo } from "foldkit/struct";
@@ -147,8 +147,8 @@ const styles = stylex.create({
   },
 });
 
-export const view = Submodel.defineView<Model, Message>((model): Html => {
-  const h = html<Message>();
+export const view = Submodel.defineView<Model, Message>(
+  (model, h: HtmlBuilder<Message>): Html => {
   const isSignIn = model.mode._tag === "SignInMode";
 
   const field = (options: {
@@ -180,7 +180,7 @@ export const view = Submodel.defineView<Model, Message>((model): Html => {
             ]),
           ],
         ),
-    });
+    }, h);
 
   return h.main(
     [...sx(h, shared.screen, shared.centered)],

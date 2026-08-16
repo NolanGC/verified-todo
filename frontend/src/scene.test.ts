@@ -51,7 +51,7 @@ describe("view", () => {
   test("logged out, the login route renders the sign-in form", () => {
     Scene.scene(
       { update, view },
-      Scene.with(loggedOutModel),
+      Scene.given(loggedOutModel),
       Scene.expect(Scene.role("heading", { name: "Sign in" })).toExist(),
       Scene.expect(Scene.label("Email")).toExist(),
       Scene.expect(Scene.label("Password")).toExist(),
@@ -62,7 +62,7 @@ describe("view", () => {
   test("logged out, the landing page links to sign in", () => {
     Scene.scene(
       { update, view },
-      Scene.with({ ...loggedOutModel, route: HomeRoute() }),
+      Scene.given({ ...loggedOutModel, route: HomeRoute() }),
       Scene.expect(
         Scene.role("link", { name: "Sign in to your todos →" }),
       ).toExist(),
@@ -72,7 +72,7 @@ describe("view", () => {
   test("logged in, the todos page shows the sign out control", () => {
     Scene.scene(
       { update, view },
-      Scene.with(loggedInModel),
+      Scene.given(loggedInModel),
       Scene.expect(Scene.role("button", { name: "Sign out" })).toExist(),
       Scene.expect(Scene.text("verified-todo")).toExist(),
       Scene.expect(Scene.text("1 DONE")).toExist(),
@@ -83,7 +83,7 @@ describe("view", () => {
   test("the todo list renders items, controls, and the header count", () => {
     Scene.scene(
       { update, view },
-      Scene.with(loggedInModel),
+      Scene.given(loggedInModel),
       Scene.expect(Scene.text("Buy milk")).toExist(),
       Scene.expect(Scene.text("Bake bread")).toExist(),
       Scene.expect(Scene.label("New todo")).toExist(),
@@ -100,7 +100,7 @@ describe("view", () => {
   test("a todo with a delete in flight is hidden from the list", () => {
     Scene.scene(
       { update, view },
-      Scene.with({ ...loggedInModel, deleting: [milk.id] }),
+      Scene.given({ ...loggedInModel, deleting: [milk.id] }),
       Scene.expect(Scene.text("Buy milk")).not.toExist(),
       Scene.expect(
         Scene.role("button", { name: 'Delete "Buy milk"' }),
@@ -116,7 +116,7 @@ describe("view", () => {
   test("an empty list renders the empty state", () => {
     Scene.scene(
       { update, view },
-      Scene.with({ ...loggedInModel, todos: TodosLoaded({ todos: [] }) }),
+      Scene.given({ ...loggedInModel, todos: TodosLoaded({ todos: [] }) }),
       Scene.expect(Scene.text("Nothing to do yet.")).toExist(),
     );
   });
@@ -124,7 +124,7 @@ describe("view", () => {
   test("a mutation error renders as an alert", () => {
     Scene.scene(
       { update, view },
-      Scene.with({
+      Scene.given({
         ...loggedInModel,
         actionError: Option.some("Failed to add the todo."),
       }),

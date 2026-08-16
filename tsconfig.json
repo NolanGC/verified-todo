@@ -4,6 +4,7 @@
     "alchemy.run.ts",
     "backend/src/**/*.ts",
     "frontend/src/**/*.ts",
+    "frontend/tests/**/*.ts",
     "frontend/scripts/**/*.ts",
     "frontend/vite.config.ts",
     "frontend/vitest.config.ts",
@@ -23,6 +24,9 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "strict": true,
+    "noUnusedLocals": true,
+    "noImplicitOverride": true,
+    "incremental": true,
     "skipLibCheck": true,
     "noEmit": true,
     "plugins": [

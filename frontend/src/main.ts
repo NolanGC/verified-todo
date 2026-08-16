@@ -2,7 +2,7 @@ import { MAX_TODO_TITLE_LENGTH, Todo, TodoId } from "@foldkit/backend";
 import * as stylex from "@stylexjs/stylex";
 import { Array, Effect, Match as M, Option, Schema as S } from "effect";
 import { Command, Runtime } from "foldkit";
-import { html, type Document, type Html } from "foldkit/html";
+import { type Document, type Html, type HtmlBuilder } from "foldkit/html";
 import { m } from "foldkit/message";
 import { UrlRequest, load, pushUrl, replaceUrl } from "foldkit/navigation";
 import { ts } from "foldkit/schema";
@@ -202,32 +202,32 @@ const HomeRouteValue: AppRoute = { _tag: "Home" };
 
 // COMMAND
 
-const NavigateInternal = Command.define(
-  "NavigateInternal",
-  { url: S.String },
-  CompletedNavigateInternal,
-)(({ url }) => pushUrl(url).pipe(Effect.as(CompletedNavigateInternal())));
+const NavigateInternal = Command.define("NavigateInternal", {
+  args: { url: S.String },
+  messages: [CompletedNavigateInternal],
+  execute: ({ url }) => pushUrl(url).pipe(Effect.as(CompletedNavigateInternal())),
+});
 
-const LoadExternal = Command.define(
-  "LoadExternal",
-  { href: S.String },
-  CompletedLoadExternal,
-)(({ href }) => load(href).pipe(Effect.as(CompletedLoadExternal())));
+const LoadExternal = Command.define("LoadExternal", {
+  args: { href: S.String },
+  messages: [CompletedLoadExternal],
+  execute: ({ href }) => load(href).pipe(Effect.as(CompletedLoadExternal())),
+});
 
-const RedirectToLogin = Command.define(
-  "RedirectToLogin",
-  CompletedNavigateInternal,
-)(replaceUrl(loginRouter()).pipe(Effect.as(CompletedNavigateInternal())));
+const RedirectToLogin = Command.define("RedirectToLogin", {
+  messages: [CompletedNavigateInternal],
+  execute: replaceUrl(loginRouter()).pipe(Effect.as(CompletedNavigateInternal())),
+});
 
-const RedirectToTodos = Command.define(
-  "RedirectToTodos",
-  CompletedNavigateInternal,
-)(replaceUrl(todosRouter()).pipe(Effect.as(CompletedNavigateInternal())));
+const RedirectToTodos = Command.define("RedirectToTodos", {
+  messages: [CompletedNavigateInternal],
+  execute: replaceUrl(todosRouter()).pipe(Effect.as(CompletedNavigateInternal())),
+});
 
-const RedirectToHome = Command.define(
-  "RedirectToHome",
-  CompletedNavigateInternal,
-)(replaceUrl(homeRouter()).pipe(Effect.as(CompletedNavigateInternal())));
+const RedirectToHome = Command.define("RedirectToHome", {
+  messages: [CompletedNavigateInternal],
+  execute: replaceUrl(homeRouter()).pipe(Effect.as(CompletedNavigateInternal())),
+});
 
 // Cookie-authenticated across an origin split, so every call is credentialed.
 // Error bodies are plain text and double as the user-facing message.
@@ -267,12 +267,10 @@ const jsonInit = (method: string, payload: unknown): RequestInit => ({
 const decodeTodos = S.decodeUnknownOption(S.Array(Todo));
 const decodeTodo = S.decodeUnknownOption(Todo);
 
-export const FetchTodos = Command.define(
-  "FetchTodos",
-  GotTodos,
-  FailedFetchTodos,
-)(
-  apiFetch("/api/todos").pipe(
+export const FetchTodos = Command.define("FetchTodos", {
+  messages: [GotTodos, FailedFetchTodos],
+  execute:
+    apiFetch("/api/todos").pipe(
     Effect.map(({ response, text }) =>
       Option.match(response.ok ? decodeTodos(parseJson(text)) : Option.none(), {
         onNone: () =>
@@ -286,15 +284,13 @@ export const FetchTodos = Command.define(
       Effect.succeed(FailedFetchTodos({ error: String(error) })),
     ),
   ),
-);
+});
 
-export const CreateTodo = Command.define(
-  "CreateTodo",
-  { title: S.String },
-  CreatedTodo,
-  FailedMutateTodo,
-)(({ title }) =>
-  apiFetch("/api/todos", jsonInit("POST", { title })).pipe(
+export const CreateTodo = Command.define("CreateTodo", {
+  args: { title: S.String },
+  messages: [CreatedTodo, FailedMutateTodo],
+  execute: ({ title }) =>
+    apiFetch("/api/todos", jsonInit("POST", { title })).pipe(
     Effect.map(({ response, text }) =>
       Option.match(response.ok ? decodeTodo(parseJson(text)) : Option.none(), {
         onNone: () =>
@@ -308,15 +304,13 @@ export const CreateTodo = Command.define(
       Effect.succeed(FailedMutateTodo({ error: String(error) })),
     ),
   ),
-);
+});
 
-export const ToggleTodo = Command.define(
-  "ToggleTodo",
-  { id: TodoId, completed: S.Boolean },
-  UpdatedTodo,
-  FailedMutateTodo,
-)(({ completed, id }) =>
-  apiFetch(`/api/todos/${id}`, jsonInit("PATCH", { completed })).pipe(
+export const ToggleTodo = Command.define("ToggleTodo", {
+  args: { id: TodoId, completed: S.Boolean },
+  messages: [UpdatedTodo, FailedMutateTodo],
+  execute: ({ completed, id }) =>
+    apiFetch(`/api/todos/${id}`, jsonInit("PATCH", { completed })).pipe(
     Effect.map(({ response, text }) =>
       Option.match(response.ok ? decodeTodo(parseJson(text)) : Option.none(), {
         onNone: () =>
@@ -330,15 +324,13 @@ export const ToggleTodo = Command.define(
       Effect.succeed(FailedMutateTodo({ error: String(error) })),
     ),
   ),
-);
+});
 
-export const DeleteTodo = Command.define(
-  "DeleteTodo",
-  { id: TodoId },
-  DeletedTodo,
-  FailedDeleteTodo,
-)(({ id }) =>
-  apiFetch(`/api/todos/${id}`, { method: "DELETE" }).pipe(
+export const DeleteTodo = Command.define("DeleteTodo", {
+  args: { id: TodoId },
+  messages: [DeletedTodo, FailedDeleteTodo],
+  execute: ({ id }) =>
+    apiFetch(`/api/todos/${id}`, { method: "DELETE" }).pipe(
     Effect.map(({ response, text }) =>
       response.ok
         ? DeletedTodo({ id })
@@ -351,11 +343,11 @@ export const DeleteTodo = Command.define(
       Effect.succeed(FailedDeleteTodo({ id, error: String(error) })),
     ),
   ),
-);
+});
 
 // UPDATE
 
-type UpdateReturn = readonly [Model, ReadonlyArray<Command.Command<Message>>];
+type UpdateReturn = readonly [Model, ReadonlyArray<Command.Command<Message, never, never>>];
 const withUpdateReturn = M.withReturnType<UpdateReturn>();
 
 // Entering the logged-in world from anywhere: land on the todo list,
@@ -951,9 +943,7 @@ const styles = stylex.create({
   },
 });
 
-const navigationView = (model: LoggedIn): Html => {
-  const h = html<Message>();
-
+const navigationView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
   return h.nav(
     [...sx(h, styles.nav)],
     [
@@ -1007,39 +997,35 @@ const navigationView = (model: LoggedIn): Html => {
   );
 };
 
-export const view = (model: Model): Document =>
-  model._tag === "LoggedOut" ? loggedOutView(model) : loggedInView(model);
+export const view = (model: Model, h: HtmlBuilder<Message>): Document =>
+  model._tag === "LoggedOut" ? loggedOutView(model, h) : loggedInView(model, h);
 
-const loggedOutView = (model: LoggedOut): Document => {
-  const h = html<Message>();
-
+const loggedOutView = (model: LoggedOut, h: HtmlBuilder<Message>): Document => {
   return M.value(model.route).pipe(
     M.withReturnType<Document>(),
     M.tagsExhaustive({
-      Home: () => ({ title: APP_NAME, body: landingView(false) }),
+      Home: () => ({ title: APP_NAME, body: landingView(false, h) }),
       // Redirect in flight; render the landing rather than a flash of form.
-      Todos: () => ({ title: APP_NAME, body: landingView(false) }),
+      Todos: () => ({ title: APP_NAME, body: landingView(false, h) }),
       Login: () => ({
         title:
           model.loginPage.mode._tag === "SignInMode"
             ? `Sign in — ${APP_NAME}`
             : `Sign up — ${APP_NAME}`,
-        body: loginView(model),
+        body: loginView(model, h),
       }),
       NotFound: ({ path }) => ({
         title: "Not Found",
         body: h.div(
           [...sx(h, shared.screen)],
-          [notFoundView("Page not found", `No route for ${path}.`)],
+          [notFoundView("Page not found", `No route for ${path}.`, h)],
         ),
       }),
     }),
   );
 };
 
-const loginView = (model: LoggedOut): Html => {
-  const h = html<Message>();
-
+const loginView = (model: LoggedOut, h: HtmlBuilder<Message>): Html => {
   return h.submodel({
     slotId: "login",
     model: model.loginPage,
@@ -1048,22 +1034,20 @@ const loginView = (model: LoggedOut): Html => {
   });
 };
 
-const loggedInView = (model: LoggedIn): Document => {
-  const h = html<Message>();
-
+const loggedInView = (model: LoggedIn, h: HtmlBuilder<Message>): Document => {
   // The todos route is a self-contained page (per its Paper frame): no shared
   // nav shell. Home and the error/redirect routes keep the nav.
   if (model.route._tag === "Home") {
-    return { title: APP_NAME, body: landingView(true) };
+    return { title: APP_NAME, body: landingView(true, h) };
   }
   if (model.route._tag === "Todos") {
-    return { title: `Todos — ${APP_NAME}`, body: todosView(model) };
+    return { title: `Todos — ${APP_NAME}`, body: todosView(model, h) };
   }
 
   const routeContent = M.value(model.route).pipe(
     M.tagsExhaustive({
       NotFound: ({ path }) =>
-        notFoundView("Page not found", `No route for ${path}.`),
+        notFoundView("Page not found", `No route for ${path}.`, h),
       Login: () => h.empty,
     }),
   );
@@ -1072,14 +1056,12 @@ const loggedInView = (model: LoggedIn): Document => {
     title: model.route._tag === "NotFound" ? "Not Found" : `Todos — ${APP_NAME}`,
     body: h.div(
       [...sx(h, shared.screen)],
-      [navigationView(model), routeContent],
+      [navigationView(model, h), routeContent],
     ),
   };
 };
 
-const landingView = (isLoggedIn: boolean): Html => {
-  const h = html<Message>();
-
+const landingView = (isLoggedIn: boolean, h: HtmlBuilder<Message>): Html => {
   return h.main(
     [...sx(h, shared.screen, shared.centered)],
     [
@@ -1108,8 +1090,7 @@ const landingView = (isLoggedIn: boolean): Html => {
 
 // Inline icons. Stroke colors are the design-token hexes (the SVG stroke
 // attribute can't reference a StyleX var); they stay 1:1 with tokens.stylex.
-const plusIcon = (): Html => {
-  const h = html<Message>();
+const plusIcon = (h: HtmlBuilder<Message>): Html => {
   return h.svg(
     [
       h.Attribute("width", "18"),
@@ -1131,8 +1112,7 @@ const plusIcon = (): Html => {
   );
 };
 
-const checkIcon = (): Html => {
-  const h = html<Message>();
+const checkIcon = (h: HtmlBuilder<Message>): Html => {
   return h.svg(
     [
       h.Attribute("width", "12"),
@@ -1155,9 +1135,7 @@ const checkIcon = (): Html => {
   );
 };
 
-const todoItemView = (todo: Todo, hasDivider: boolean): Html => {
-  const h = html<Message>();
-
+const todoItemView = (todo: Todo, hasDivider: boolean, h: HtmlBuilder<Message>): Html => {
   const toggleLabel = todo.completed
     ? `Mark "${todo.title}" as not done`
     : `Mark "${todo.title}" as done`;
@@ -1175,7 +1153,7 @@ const todoItemView = (todo: Todo, hasDivider: boolean): Html => {
           h.AriaLabel(toggleLabel),
           ...sx(h, styles.todoCheckbox, todo.completed && styles.todoCheckboxDone),
         ],
-        todo.completed ? [checkIcon()] : [],
+        todo.completed ? [checkIcon(h)] : [],
       ),
       h.span(
         [...sx(h, styles.todoTitle, todo.completed && styles.todoTitleDone)],
@@ -1208,9 +1186,7 @@ const todoItemView = (todo: Todo, hasDivider: boolean): Html => {
   );
 };
 
-const todoListView = (model: LoggedIn): Html => {
-  const h = html<Message>();
-
+const todoListView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
   return M.value(model.todos).pipe(
     M.withReturnType<Html>(),
     M.tagsExhaustive({
@@ -1232,7 +1208,7 @@ const todoListView = (model: LoggedIn): Html => {
         // The design draws a divider under every row except the last.
         return h.ul(
           [...sx(h, styles.todoList)],
-          visible.map((todo, i) => todoItemView(todo, i < visible.length - 1)),
+          visible.map((todo, i) => todoItemView(todo, i < visible.length - 1, h)),
         );
       },
     }),
@@ -1247,9 +1223,7 @@ const todoCount = (model: LoggedIn): { done: number; total: number } =>
       }
     : { done: 0, total: 0 };
 
-const todosView = (model: LoggedIn): Html => {
-  const h = html<Message>();
-  const canSubmit =
+const todosView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {  const canSubmit =
     !model.creating &&
     model.newTitle.trim().length > 0 &&
     model.newTitle.trim().length <= MAX_TODO_TITLE_LENGTH;
@@ -1297,7 +1271,7 @@ const todosView = (model: LoggedIn): Html => {
           h.form(
             [...sx(h, styles.composeBar), h.OnSubmit(SubmittedNewTodo())],
             [
-              h.div([...sx(h, styles.composeIcon)], [plusIcon()]),
+              h.div([...sx(h, styles.composeIcon)], [plusIcon(h)]),
               h.label(
                 [
                   h.Attribute("htmlFor", "new-todo"),
@@ -1332,16 +1306,14 @@ const todosView = (model: LoggedIn): Html => {
                 [error],
               ),
           }),
-          todoListView(model),
+          todoListView(model, h),
         ],
       ),
     ],
   );
 };
 
-const notFoundView = (heading: string, detail: string): Html => {
-  const h = html<Message>();
-
+const notFoundView = (heading: string, detail: string, h: HtmlBuilder<Message>): Html => {
   return h.section(
     [...sx(h, styles.notFound)],
     [

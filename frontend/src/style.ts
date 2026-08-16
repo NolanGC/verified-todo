@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { html } from "foldkit/html";
+import type { HtmlBuilder } from "foldkit/html";
 
 import {
   colors,
@@ -12,7 +12,7 @@ import {
 // Spreads `stylex.props` output into a foldkit attribute list:
 //   h.button([...sx(h, styles.button, isBusy && styles.busy)], ["Add"])
 export const sx = <Msg>(
-  h: ReturnType<typeof html<Msg>>,
+  h: HtmlBuilder<Msg>,
   ...styles: ReadonlyArray<stylex.StyleXStyles>
 ) => {
   const { className, style } = stylex.props(...styles);

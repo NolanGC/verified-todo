@@ -46,12 +46,12 @@
       "version": "0.0.0",
       "dependencies": {
         "@foldkit/backend": "workspace:*",
-        "@foldkit/devtools": "0.122.1",
-        "@foldkit/ui": "^0.122.0",
+        "@foldkit/devtools": "^0.145.0",
+        "@foldkit/ui": "^0.145.0",
         "@stylexjs/stylex": "0.19.0",
         "alchemy": "2.0.0-beta.59",
         "effect": "4.0.0-beta.88",
-        "foldkit": "^0.122.0",
+        "foldkit": "^0.145.0",
         "vite": "8.0.10",
       },
       "devDependencies": {
@@ -318,11 +318,11 @@
 
     "@foldkit/desktop": ["@foldkit/desktop@workspace:packages/desktop"],
 
-    "@foldkit/devtools": ["@foldkit/devtools@0.122.1", "", { "dependencies": { "clsx": "^2.1.1" }, "peerDependencies": { "@foldkit/ui": "^0", "effect": "4.0.0-beta.88", "foldkit": "^0" } }, "sha512-o7bqwJEcOyKGH6ZJVzU84MDJthTfnGOyVHpvK2GpMFHhd4m6w+TQnkaBiI32n7oqQ7In4Y0Nfs6gNyuBzjp76A=="],
+    "@foldkit/devtools": ["@foldkit/devtools@0.145.0", "", { "dependencies": { "clsx": "^2.1.1" }, "peerDependencies": { "@effect/platform-browser": "4.0.0-rc.108", "@foldkit/ui": "^0", "effect": "4.0.0-rc.108", "foldkit": "^0" } }, "sha512-lC4vx5Ts16u0laGTxdJkkrjy3X5KHcfh/kTDCOkw1wOAPy9qQQPpfBa811NEBr1/w+MEUMQB2xIThLHT2JcCEg=="],
 
     "@foldkit/frontend": ["@foldkit/frontend@workspace:frontend"],
 
-    "@foldkit/ui": ["@foldkit/ui@0.122.1", "", { "dependencies": { "@floating-ui/dom": "^1.7.6" }, "peerDependencies": { "effect": "4.0.0-beta.88", "foldkit": "^0" } }, "sha512-D8jQCp6LwGg2Pq3gCaXfGWIHyhbe0yzWBTkRYA/0DZXFY6cLLBQz+YvaFdeTVPw/NL0JKFyUKP79dSEkx0JgWg=="],
+    "@foldkit/ui": ["@foldkit/ui@0.145.0", "", { "dependencies": { "@floating-ui/dom": "^1.7.6" }, "peerDependencies": { "effect": "4.0.0-rc.108", "foldkit": "^0" } }, "sha512-FOOwQrpuAsVBcD97S/KSgtSB85pS4yWPoQR0fgEpd0tGG6v6BIPxgZH4SS+s8fmQpw9gTnkXyz3eEuphU63uig=="],
 
     "@happy-dom/global-registrator": ["@happy-dom/global-registrator@20.11.2", "", { "dependencies": { "@types/node": ">=20.0.0", "happy-dom": "^20.11.2" } }, "sha512-7fkpoXZWzyxaBkzRtlD0wRU5ckxbNT4j6BywzpSYh+SFPsGxEVmNR9KHaMwM2xkHB0pADQLl4Z8DSrztECJ7Ww=="],
 
@@ -808,7 +808,7 @@
 
     "find-my-way-ts": ["find-my-way-ts@0.1.6", "", {}, "sha512-a85L9ZoXtNAey3Y6Z+eBWW658kO/MwR7zIafkIUPUMf3isZG0NCs2pjW2wtjxAKuJPxMAsHUIP4ZPGv0o5gyTA=="],
 
-    "foldkit": ["foldkit@0.122.1", "", { "dependencies": { "snabbdom": "^3.6.3" }, "peerDependencies": { "@effect/platform-browser": "4.0.0-beta.88", "effect": "4.0.0-beta.88" } }, "sha512-k5vFJf460ES9qQLSUrTudx1Vxfh16shQXb1/Bpxw2cEk/uGa2ZrijH2AFSe5jXOYqr4xD1S7atNuvCCWdx19XQ=="],
+    "foldkit": ["foldkit@0.145.0", "", { "peerDependencies": { "effect": "4.0.0-rc.108" } }, "sha512-gAWg5UMtdGhPPp55EOCDE2p/B02YUMRzT0XENb7cQx21akUYcnbgs0SsjC5L5NLiL0BGp7873BoJqRy2jsvYFQ=="],
 
     "fsevents": ["fsevents@2.3.3", "", { "os": "darwin" }, "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw=="],
 
@@ -1055,8 +1055,6 @@
     "sisteransi": ["sisteransi@1.0.5", "", {}, "sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg=="],
 
     "slice-ansi": ["slice-ansi@8.0.0", "", { "dependencies": { "ansi-styles": "^6.2.3", "is-fullwidth-code-point": "^5.1.0" } }, "sha512-stxByr12oeeOyY2BlviTNQlYV5xOj47GirPr4yA1hE9JCtxfQN0+tVbkxwCtYDQWhEKWFHsEK48ORg5jrouCAg=="],
-
-    "snabbdom": ["snabbdom@3.6.4", "", {}, "sha512-VmxEfuw1/Y/eFj5VtMhYnukExpYiPkNzoo3+N3qwAOUDMl8wXgbli5ebR+j0knE3lZ/0eYskLxNcX64uy10N9w=="],
 
     "source-map-js": ["source-map-js@1.2.1", "", {}, "sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA=="],
 
