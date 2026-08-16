@@ -75,8 +75,7 @@ describe("view", () => {
       Scene.given(loggedInModel),
       Scene.expect(Scene.role("button", { name: "Sign out" })).toExist(),
       Scene.expect(Scene.text("verified-todo")).toExist(),
-      Scene.expect(Scene.text("1 DONE")).toExist(),
-      Scene.expect(Scene.text("/ 2 TOTAL")).toExist(),
+      Scene.expect(Scene.text("1 of 2 done")).toExist(),
     );
   });
 
@@ -87,7 +86,7 @@ describe("view", () => {
       Scene.expect(Scene.text("Buy milk")).toExist(),
       Scene.expect(Scene.text("Bake bread")).toExist(),
       Scene.expect(Scene.label("New todo")).toExist(),
-      Scene.expect(Scene.role("button", { name: "Add" })).toBeDisabled(),
+      Scene.expect(Scene.placeholder("What needs doing?")).toExist(),
       Scene.expect(
         Scene.role("checkbox", { name: 'Mark "Buy milk" as done' }),
       ).toExist(),
@@ -108,8 +107,7 @@ describe("view", () => {
       // Bake bread is completed; the count covers the full list (milk still
       // in the model), so the header shows 1 of 2 done.
       Scene.expect(Scene.text("Bake bread")).toExist(),
-      Scene.expect(Scene.text("1 DONE")).toExist(),
-      Scene.expect(Scene.text("/ 2 TOTAL")).toExist(),
+      Scene.expect(Scene.text("1 of 2 done")).toExist(),
     );
   });
 

@@ -1,4 +1,4 @@
-import { MAX_TODO_TITLE_LENGTH, Todo, TodoId } from "@foldkit/backend";
+import { Todo, TodoId } from "@foldkit/backend";
 import * as stylex from "@stylexjs/stylex";
 import { Array, Effect, Match as M, Option, Schema as S } from "effect";
 import { Command, Runtime } from "foldkit";
@@ -37,7 +37,6 @@ import {
   fontSize,
   fontWeight,
   layout,
-  letterSpacing,
   lineHeight,
   radius,
   space,
@@ -719,7 +718,7 @@ const styles = stylex.create({
     alignItems: "center",
     backgroundColor: colors.page,
     color: colors.text,
-    paddingTop: space.huge, // 96px
+    paddingTop: "128px",
     paddingBottom: "64px",
     paddingInline: space.xl, // 24px
     fontSynthesis: "none",
@@ -731,88 +730,71 @@ const styles = stylex.create({
     width: "600px",
     display: "flex",
     flexDirection: "column",
-    gap: space.xxxl, // 40px
+    gap: "56px",
   },
 
   todosHeader: {
     display: "flex",
-    alignItems: "flex-start",
+    alignItems: "baseline",
     justifyContent: "space-between",
     width: "100%",
-  },
-
-  todosHeaderLeft: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "10px",
   },
 
   wordmark: {
     color: colors.text,
     fontFamily: '"Instrument Serif", serif',
-    fontSize: fontSize.xl4, // 40px
-    letterSpacing: letterSpacing.tight, // -0.02em
-    lineHeight: lineHeight.xl4, // 44px
+    fontSize: fontSize.xl2, // 24px
+    lineHeight: lineHeight.xl2, // 32px
   },
 
-  countRow: {
+  headerRight: {
     display: "flex",
-    alignItems: "center",
-    gap: "5px",
+    alignItems: "baseline",
+    gap: space.xl, // 24px
   },
 
-  countDone: {
-    color: colors.accent,
-    fontSize: fontSize.xs, // 12px
-    fontWeight: fontWeight.medium,
-    letterSpacing: letterSpacing.wide, // 0.08em
-    lineHeight: "16px",
-  },
-
-  countTotal: {
-    color: colors.textFaint,
-    fontSize: fontSize.xs,
-    letterSpacing: letterSpacing.wide,
-    lineHeight: "16px",
-  },
-
-  signOutWrap: {
-    paddingTop: "12px",
+  count: {
+    color: colors.textMuted,
+    fontSize: "13px",
+    lineHeight: "20px",
   },
 
   signOut: {
     padding: 0,
     backgroundColor: "transparent",
     borderWidth: 0,
-    color: colors.textMuted,
-    fontSize: fontSize.sm,
-    lineHeight: lineHeight.sm,
+    color: colors.textFaint,
+    fontSize: "13px",
+    lineHeight: "20px",
     appearance: "none",
     cursor: "pointer",
   },
 
-  composeBar: {
+  compose: {
     display: "flex",
-    alignItems: "center",
-    gap: "12px",
-    backgroundColor: colors.surface,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: colors.borderControl,
-    borderRadius: radius.lg, // 14px
-    paddingBlock: "14px",
-    paddingLeft: "16px",
-    paddingRight: "14px",
+    alignItems: "baseline",
+    justifyContent: "space-between",
+    gap: space.md, // 12px
+    borderBottomWidth: "1px",
+    borderBottomStyle: "solid",
+    borderBottomColor: colors.divider,
+    paddingBottom: "14px",
     width: "100%",
   },
 
-  composeIcon: {
+  composeField: {
     display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: "baseline",
+    gap: space.md, // 12px
+    minWidth: 0,
+    flexGrow: 1,
+  },
+
+  composePlus: {
+    color: colors.accent,
+    fontSize: fontSize.lg, // 18px
+    lineHeight: lineHeight.base, // 24px
     flexShrink: 0,
-    width: "22px",
-    height: "22px",
   },
 
   composeInput: {
@@ -828,28 +810,29 @@ const styles = stylex.create({
     "::placeholder": { color: colors.textFaint },
   },
 
-  composeAdd: {
+  composeSaving: {
+    color: colors.textFaint,
+    fontSize: "13px",
+    lineHeight: "20px",
     flexShrink: 0,
-    borderWidth: 0,
-    backgroundColor: colors.accent,
-    borderRadius: radius.sm, // 6px
-    paddingBlock: "8px",
-    paddingInline: "16px",
-    color: colors.page,
-    fontSize: fontSize.sm,
-    fontWeight: fontWeight.semibold,
-    lineHeight: lineHeight.sm,
-    appearance: "none",
-    cursor: "pointer",
   },
 
   actionError: {
-    marginTop: space.md,
+    color: colors.textDanger,
+    fontSize: "14px",
+    lineHeight: "20px",
   },
 
   status: {
-    marginTop: space.xxl,
     color: colors.textFaint,
+    fontSize: fontSize.base,
+    lineHeight: lineHeight.base,
+  },
+
+  listError: {
+    color: colors.textDanger,
+    fontSize: fontSize.base,
+    lineHeight: lineHeight.base,
   },
 
   todoList: {
@@ -861,10 +844,8 @@ const styles = stylex.create({
   todoRow: {
     display: "flex",
     alignItems: "center",
-    gap: "14px",
-    paddingBlock: "15px",
-    paddingLeft: "16px",
-    paddingRight: "14px",
+    gap: space.lg, // 16px
+    paddingBlock: "18px",
     width: "100%",
   },
 
@@ -875,8 +856,8 @@ const styles = stylex.create({
   },
 
   todoCheckbox: {
-    width: "22px",
-    height: "22px",
+    width: "18px",
+    height: "18px",
     flexShrink: 0,
     display: "flex",
     alignItems: "center",
@@ -1090,42 +1071,20 @@ const landingView = (isLoggedIn: boolean, h: HtmlBuilder<Message>): Html => {
 
 // Inline icons. Stroke colors are the design-token hexes (the SVG stroke
 // attribute can't reference a StyleX var); they stay 1:1 with tokens.stylex.
-const plusIcon = (h: HtmlBuilder<Message>): Html => {
-  return h.svg(
-    [
-      h.Attribute("width", "18"),
-      h.Attribute("height", "18"),
-      h.Attribute("viewBox", "0 0 18 18"),
-    ],
-    [
-      h.path(
-        [
-          h.Attribute("d", "M9 3.75V14.25M3.75 9H14.25"),
-          h.Attribute("fill", "none"),
-          h.Attribute("stroke", colors.textFaint),
-          h.Attribute("stroke-width", "1.5"),
-          h.Attribute("stroke-linecap", "round"),
-        ],
-        [],
-      ),
-    ],
-  );
-};
-
 const checkIcon = (h: HtmlBuilder<Message>): Html => {
   return h.svg(
     [
-      h.Attribute("width", "12"),
-      h.Attribute("height", "12"),
-      h.Attribute("viewBox", "0 0 12 12"),
+      h.Attribute("width", "10"),
+      h.Attribute("height", "10"),
+      h.Attribute("viewBox", "0 0 10 10"),
     ],
     [
       h.path(
         [
-          h.Attribute("d", "M2.5 6.25L4.9 8.5L9.5 3.75"),
+          h.Attribute("d", "M2 5L4.2 7.2L8 3"),
           h.Attribute("fill", "none"),
           h.Attribute("stroke", colors.page),
-          h.Attribute("stroke-width", "1.8"),
+          h.Attribute("stroke-width", "1.6"),
           h.Attribute("stroke-linecap", "round"),
           h.Attribute("stroke-linejoin", "round"),
         ],
@@ -1161,9 +1120,9 @@ const todoItemView = (todo: Todo, hasDivider: boolean, h: HtmlBuilder<Message>):
       ),
       h.svg(
         [
-          h.Attribute("width", "18"),
-          h.Attribute("height", "18"),
-          h.Attribute("viewBox", "0 0 18 18"),
+          h.Attribute("width", "14"),
+          h.Attribute("height", "14"),
+          h.Attribute("viewBox", "0 0 14 14"),
           h.Role("button"),
           h.AriaLabel(`Delete "${todo.title}"`),
           h.OnClick(ClickedDelete({ id: todo.id })),
@@ -1172,7 +1131,7 @@ const todoItemView = (todo: Todo, hasDivider: boolean, h: HtmlBuilder<Message>):
         [
           h.path(
             [
-              h.Attribute("d", "M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5"),
+              h.Attribute("d", "M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5"),
               h.Attribute("fill", "none"),
               h.Attribute("stroke", colors.textFaint),
               h.Attribute("stroke-width", "1.5"),
@@ -1190,10 +1149,10 @@ const todoListView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
   return M.value(model.todos).pipe(
     M.withReturnType<Html>(),
     M.tagsExhaustive({
-      TodosLoading: () => h.p([...sx(h, styles.status)], ["Loading todos…"]),
+      TodosLoading: () => h.p([...sx(h, styles.status)], ["Loading…"]),
       TodosFailed: ({ error }) =>
         h.p(
-          [...sx(h, styles.todoList, shared.errorText), h.Role("alert")],
+          [...sx(h, styles.listError), h.Role("alert")],
           [error],
         ),
       TodosLoaded: ({ todos }) => {
@@ -1223,11 +1182,7 @@ const todoCount = (model: LoggedIn): { done: number; total: number } =>
       }
     : { done: 0, total: 0 };
 
-const todosView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {  const canSubmit =
-    !model.creating &&
-    model.newTitle.trim().length > 0 &&
-    model.newTitle.trim().length <= MAX_TODO_TITLE_LENGTH;
-
+const todosView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
   const { done, total } = todoCount(model);
 
   return h.main(
@@ -1239,22 +1194,11 @@ const todosView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {  const c
           h.div(
             [...sx(h, styles.todosHeader)],
             [
+              h.div([...sx(h, styles.wordmark)], [APP_NAME]),
               h.div(
-                [...sx(h, styles.todosHeaderLeft)],
+                [...sx(h, styles.headerRight)],
                 [
-                  h.div([...sx(h, styles.wordmark)], [APP_NAME]),
-                  h.div(
-                    [...sx(h, styles.countRow)],
-                    [
-                      h.div([...sx(h, styles.countDone)], [`${done} DONE`]),
-                      h.div([...sx(h, styles.countTotal)], [`/ ${total} TOTAL`]),
-                    ],
-                  ),
-                ],
-              ),
-              h.div(
-                [...sx(h, styles.signOutWrap)],
-                [
+                  h.div([...sx(h, styles.count)], [`${done} of ${total} done`]),
                   h.div(
                     [
                       h.Role("button"),
@@ -1269,42 +1213,38 @@ const todosView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {  const c
             ],
           ),
           h.form(
-            [...sx(h, styles.composeBar), h.OnSubmit(SubmittedNewTodo())],
+            [...sx(h, styles.compose), h.OnSubmit(SubmittedNewTodo())],
             [
-              h.div([...sx(h, styles.composeIcon)], [plusIcon(h)]),
-              h.label(
+              h.div(
+                [...sx(h, styles.composeField)],
                 [
-                  h.Attribute("htmlFor", "new-todo"),
-                  ...sx(h, shared.srOnly),
+                  h.span([...sx(h, styles.composePlus)], ["+"]),
+                  h.label(
+                    [
+                      h.Attribute("htmlFor", "new-todo"),
+                      ...sx(h, shared.srOnly),
+                    ],
+                    ["New todo"],
+                  ),
+                  h.input([
+                    h.Id("new-todo"),
+                    h.Type("text"),
+                    h.Placeholder("What needs doing?"),
+                    h.Value(model.newTitle),
+                    h.OnInput((value) => UpdatedNewTitle({ value })),
+                    ...sx(h, styles.composeInput),
+                  ]),
                 ],
-                ["New todo"],
               ),
-              h.input([
-                h.Id("new-todo"),
-                h.Type("text"),
-                h.Placeholder("What needs doing?"),
-                h.Value(model.newTitle),
-                h.OnInput((value) => UpdatedNewTitle({ value })),
-                h.Disabled(model.creating),
-                ...sx(h, styles.composeInput),
-              ]),
-              h.button(
-                [
-                  h.Type("submit"),
-                  h.Disabled(!canSubmit),
-                  ...sx(h, styles.composeAdd),
-                ],
-                [model.creating ? "Adding…" : "Add"],
-              ),
+              model.creating
+                ? h.span([...sx(h, styles.composeSaving)], ["Saving…"])
+                : h.empty,
             ],
           ),
           Option.match(model.actionError, {
             onNone: () => h.empty,
             onSome: (error) =>
-              h.p(
-                [...sx(h, styles.actionError, shared.errorText), h.Role("alert")],
-                [error],
-              ),
+              h.p([...sx(h, styles.actionError), h.Role("alert")], [error]),
           }),
           todoListView(model, h),
         ],
