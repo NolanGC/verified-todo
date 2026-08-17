@@ -41,7 +41,7 @@ export interface ModelOverrides {
   readonly todos?: ReadonlyArray<Todo>;
   readonly loading?: boolean;
   readonly newTitle?: string;
-  readonly creating?: boolean;
+  readonly pending?: string;
   readonly deleting?: ReadonlyArray<TodoId>;
 }
 
@@ -53,7 +53,10 @@ const buildModel = (overrides: ModelOverrides): Model => ({
     ? TodosLoading()
     : TodosLoaded({ todos: overrides.todos ?? [] }),
   newTitle: overrides.newTitle ?? "",
-  creating: overrides.creating ?? false,
+  pending:
+    overrides.pending === undefined
+      ? Option.none()
+      : Option.some(overrides.pending),
   deleting: overrides.deleting ?? [],
   actionError: Option.none(),
   todoList: measuredTodoList("todo-list"),

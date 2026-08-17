@@ -15,7 +15,7 @@ import {
   DeletedTodo,
   CreatedTodo,
   FailedDeleteTodo,
-  FailedMutateTodo,
+  FailedCreateTodo,
   GotTodos,
   SubmittedNewTodo,
   ToggleTodo,
@@ -114,7 +114,7 @@ describe("update", () => {
         const loggedIn = asLoggedIn(model);
         expect(loggedIn.todos).toEqual(TodosLoaded({ todos: [milk] }));
         expect(loggedIn.newTitle).toBe("");
-        expect(loggedIn.creating).toBe(false);
+        expect(loggedIn.pending).toEqual(Option.none());
       }),
     );
   });
@@ -205,7 +205,12 @@ describe("update", () => {
     story(
       update,
       given<Model>(loadedModel([milk])),
-      message(FailedMutateTodo({ error: "Failed to add the todo." })),
+      message(
+        FailedCreateTodo({
+          title: "Buy milk",
+          error: "Failed to add the todo.",
+        }),
+      ),
       model((model) => {
         expect(asLoggedIn(model).actionError).toEqual(
           Option.some("Failed to add the todo."),

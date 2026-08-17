@@ -76,9 +76,12 @@ export const LoggedIn = ts("LoggedIn", {
   session: Session,
   todos: TodosState,
   newTitle: S.String,
-  // True while a create request is in flight; the form is disabled so a
-  // double submit can't insert twice.
-  creating: S.Boolean,
+  // Title of a create that's in flight. It renders immediately as an
+  // optimistic row and goes back into the input if the server rejects it.
+  // Its presence also disables the form, so a double submit can't insert
+  // twice. A single slot suffices because a submit is refused while one is
+  // already pending.
+  pending: S.Option(S.String),
   // Ids whose delete is in flight; hidden by the list view. The todo stays
   // in `todos`, so a failure restores the row in place.
   deleting: S.Array(TodoId),
@@ -111,10 +114,23 @@ export const ClickedToggle = m("ClickedToggle", {
 export const UpdatedTodo = m("UpdatedTodo", { todo: Todo });
 export const ClickedDelete = m("ClickedDelete", { id: TodoId });
 export const DeletedTodo = m("DeletedTodo", { id: TodoId });
-export const FailedMutateTodo = m("FailedMutateTodo", { error: S.String });
+// Create carries the title so the optimistic row can be dropped and the text
+// handed back to the input the user typed it into.
+export const FailedCreateTodo = m("FailedCreateTodo", {
+  title: S.String,
+  error: S.String,
+});
 // Delete carries the id so the optimistically hidden row can be restored.
 export const FailedDeleteTodo = m("FailedDeleteTodo", {
   id: TodoId,
+  error: S.String,
+});
+// Toggle carries the id and the value to put back, so the optimistically
+// flipped checkbox can be restored. `completed` here is the PRE-click value,
+// not the one that was attempted.
+export const FailedToggleTodo = m("FailedToggleTodo", {
+  id: TodoId,
+  completed: S.Boolean,
   error: S.String,
 });
 export const GotLoginMessage = m("GotLoginMessage", {
@@ -139,8 +155,9 @@ export const Message = S.Union([
   UpdatedTodo,
   ClickedDelete,
   DeletedTodo,
-  FailedMutateTodo,
+  FailedCreateTodo,
   FailedDeleteTodo,
+  FailedToggleTodo,
   GotLoginMessage,
   ClickedSignOut,
   GotVirtualListMessage,
@@ -178,7 +195,7 @@ const initLoggedIn = (route: AppRoute, session: Session): LoggedIn =>
     session,
     todos: TodosLoading(),
     newTitle: "",
-    creating: false,
+    pending: Option.none(),
     deleting: [],
     actionError: Option.none(),
     todoList: VirtualList.init({
@@ -312,7 +329,7 @@ export const FetchTodos = Command.define("FetchTodos", {
 
 export const CreateTodo = Command.define("CreateTodo", {
   args: { title: S.String },
-  messages: [CreatedTodo, FailedMutateTodo],
+  messages: [CreatedTodo, FailedCreateTodo],
   execute: ({ title }) =>
     apiFetch("/api/todos", jsonInit("POST", { title })).pipe(
       Effect.map(({ response, text }) =>
@@ -320,7 +337,8 @@ export const CreateTodo = Command.define("CreateTodo", {
           response.ok ? decodeTodo(parseJson(text)) : Option.none(),
           {
             onNone: () =>
-              FailedMutateTodo({
+              FailedCreateTodo({
+                title,
                 error: errorMessage(response, text, "Failed to add the todo."),
               }),
             onSome: (todo) => CreatedTodo({ todo }),
@@ -328,14 +346,16 @@ export const CreateTodo = Command.define("CreateTodo", {
         ),
       ),
       Effect.catch((error) =>
-        Effect.succeed(FailedMutateTodo({ error: String(error) })),
+        Effect.succeed(FailedCreateTodo({ title, error: String(error) })),
       ),
     ),
 });
 
+// `completed` is the value the click is asking for, so the value to restore on
+// failure is its negation — the row is only ever flipped from one to the other.
 export const ToggleTodo = Command.define("ToggleTodo", {
   args: { id: TodoId, completed: S.Boolean },
-  messages: [UpdatedTodo, FailedMutateTodo],
+  messages: [UpdatedTodo, FailedToggleTodo],
   execute: ({ completed, id }) =>
     apiFetch(`/api/todos/${id}`, jsonInit("PATCH", { completed })).pipe(
       Effect.map(({ response, text }) =>
@@ -343,7 +363,9 @@ export const ToggleTodo = Command.define("ToggleTodo", {
           response.ok ? decodeTodo(parseJson(text)) : Option.none(),
           {
             onNone: () =>
-              FailedMutateTodo({
+              FailedToggleTodo({
+                id,
+                completed: !completed,
                 error: errorMessage(
                   response,
                   text,
@@ -355,7 +377,9 @@ export const ToggleTodo = Command.define("ToggleTodo", {
         ),
       ),
       Effect.catch((error) =>
-        Effect.succeed(FailedMutateTodo({ error: String(error) })),
+        Effect.succeed(
+          FailedToggleTodo({ id, completed: !completed, error: String(error) }),
+        ),
       ),
     ),
 });
@@ -398,6 +422,21 @@ const leaveLoggedIn = (): UpdateReturn => [
   initLoggedOut(HomeRouteValue, false),
   [ClearSession(), RedirectToHome()],
 ];
+
+// Used by both halves of an optimistic toggle: the click writes the intended
+// value straight into the model, and a rejection writes the old one back.
+const setCompleted = (
+  state: TodosState,
+  id: TodoId,
+  completed: boolean,
+): TodosState =>
+  state._tag === "TodosLoaded"
+    ? TodosLoaded({
+        todos: Array.map(state.todos, (existing) =>
+          existing.id === id ? { ...existing, completed } : existing,
+        ),
+      })
+    : state;
 
 const replaceTodo = (state: TodosState, todo: Todo): TodosState =>
   state._tag === "TodosLoaded"
@@ -540,13 +579,19 @@ export const update = (model: Model, message: Message): UpdateReturn =>
             ]
           : [model, []],
 
+      // Show the row now, ask the server after. The input clears in the same
+      // tick so the compose box is ready for the next todo instead of holding
+      // text that has already been submitted.
       SubmittedNewTodo: () => {
-        if (model._tag !== "LoggedIn" || model.creating) return [model, []];
+        if (model._tag !== "LoggedIn" || Option.isSome(model.pending)) {
+          return [model, []];
+        }
         const title = model.newTitle.trim();
         if (title.length === 0) return [model, []];
         return [
           evo(model, {
-            creating: () => true,
+            pending: () => Option.some(title),
+            newTitle: () => "",
             actionError: () => Option.none(),
           }),
           [CreateTodo({ title })],
@@ -561,16 +606,24 @@ export const update = (model: Model, message: Message): UpdateReturn =>
                   todos._tag === "TodosLoaded"
                     ? TodosLoaded({ todos: [...todos.todos, todo] })
                     : todos,
-                newTitle: () => "",
-                creating: () => false,
+                pending: () => Option.none(),
               }),
               [],
             ]
           : [model, []],
 
+      // Flip the checkbox now, ask the server after. Without this the row
+      // doesn't move until the response lands, which reads as a dead click —
+      // see docs/responsiveness-testing.md.
       ClickedToggle: ({ completed, id }) =>
         model._tag === "LoggedIn"
-          ? [model, [ToggleTodo({ id, completed })]]
+          ? [
+              evo(model, {
+                todos: (todos) => setCompleted(todos, id, completed),
+                actionError: () => Option.none(),
+              }),
+              [ToggleTodo({ id, completed })],
+            ]
           : [model, []],
 
       UpdatedTodo: ({ todo }) =>
@@ -627,11 +680,26 @@ export const update = (model: Model, message: Message): UpdateReturn =>
             ]
           : [model, []],
 
-      FailedMutateTodo: ({ error }) =>
+      // Rejected: put the checkbox back the way the user found it, and say why.
+      FailedToggleTodo: ({ completed, error, id }) =>
         model._tag === "LoggedIn"
           ? [
               evo(model, {
-                creating: () => false,
+                todos: (todos) => setCompleted(todos, id, completed),
+                actionError: () => Option.some(error),
+              }),
+              [],
+            ]
+          : [model, []],
+
+      // Rejected: drop the optimistic row and hand the text back, unless the
+      // user has already started typing the next one.
+      FailedCreateTodo: ({ error, title }) =>
+        model._tag === "LoggedIn"
+          ? [
+              evo(model, {
+                pending: () => Option.none(),
+                newTitle: (current) => (current.length === 0 ? title : current),
                 actionError: () => Option.some(error),
               }),
               [],
@@ -903,6 +971,17 @@ const styles = stylex.create({
   todoListContainer: {
     width: "100%",
     maxHeight: "600px",
+  },
+  todoRowPending: {
+    // Matches the fixed row pitch VirtualList gives committed rows
+    // (TODO_ROW_HEIGHT_PX), so the optimistic row doesn't jump when the
+    // server's version replaces it.
+    height: "42px",
+    // Super subtle: a faint wash and slightly dimmed text read as "not
+    // committed yet" without announcing itself as a warning.
+    backgroundColor: colors.surface,
+    borderRadius: radius.sm,
+    opacity: 0.6,
   },
 
   todoRow: {
@@ -1186,6 +1265,18 @@ const todoItemView = (todo: Todo, h: HtmlBuilder<Message>): Html => {
   );
 };
 
+// The optimistic row for a create the server hasn't confirmed yet. It lives
+// outside the VirtualList because it has no id to key on, and it's inert —
+// there is nothing to toggle or delete until the row actually exists.
+const pendingTodoView = (title: string, h: HtmlBuilder<Message>): Html =>
+  h.div(
+    [...sx(h, styles.todoRow, styles.todoRowPending)],
+    [
+      h.span([...sx(h, styles.todoCheckbox)], []),
+      h.span([...sx(h, styles.todoTitle)], [title]),
+    ],
+  );
+
 const todoListView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
   return M.value(model.todos).pipe(
     M.withReturnType<Html>(),
@@ -1199,22 +1290,30 @@ const todoListView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
           todos,
           (todo) => !model.deleting.includes(todo.id),
         );
+        const list = (): Html =>
+          h.submodel({
+            slotId: "todo-list",
+            model: model.todoList,
+            view: VirtualList.view<Todo>(),
+            viewInputs: {
+              items: visible,
+              itemToKey: (todo) => todo.id,
+              itemToView: (todo) => todoItemView(todo, h),
+              containerClassName: stylex.props(styles.todoListContainer)
+                .className,
+            },
+            toParentMessage: (message) => GotVirtualListMessage({ message }),
+          });
+
         if (visible.length === 0) {
-          return h.div([...sx(h, styles.status)], ["Nothing to do yet."]);
+          // A pending create is never "nothing to do" — the optimistic row
+          // renders as this element's sibling, so the empty state stands down
+          // rather than contradicting it.
+          return Option.isSome(model.pending)
+            ? h.empty
+            : h.div([...sx(h, styles.status)], ["Nothing to do yet."]);
         }
-        return h.submodel({
-          slotId: "todo-list",
-          model: model.todoList,
-          view: VirtualList.view<Todo>(),
-          viewInputs: {
-            items: visible,
-            itemToKey: (todo) => todo.id,
-            itemToView: (todo) => todoItemView(todo, h),
-            containerClassName: stylex.props(styles.todoListContainer)
-              .className,
-          },
-          toParentMessage: (message) => GotVirtualListMessage({ message }),
-        });
+        return list();
       },
     }),
   );
@@ -1281,7 +1380,7 @@ const todosView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
                   ]),
                 ],
               ),
-              model.creating
+              Option.isSome(model.pending)
                 ? h.span([...sx(h, styles.composeSaving)], ["Saving…"])
                 : h.empty,
             ],
@@ -1292,6 +1391,15 @@ const todosView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
               h.p([...sx(h, styles.actionError), h.Role("alert")], [error]),
           }),
           todoListView(model, h),
+          // Sibling of the list rather than a wrapper around it: introducing
+          // a container only while a create is in flight changes the element
+          // at the list's position, which makes the differ tear down and
+          // rebuild the whole VirtualList. As a sibling that alternates with
+          // h.empty, the list's own subtree is untouched.
+          Option.match(model.pending, {
+            onNone: () => h.empty,
+            onSome: (title) => pendingTodoView(title, h),
+          }),
         ],
       ),
     ],

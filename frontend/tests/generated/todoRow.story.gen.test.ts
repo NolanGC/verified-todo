@@ -15,6 +15,6 @@ const edge = (key: string): void => {
 edge("TodoRow: Viewing --ClickedToggle--> Toggling");
 edge("TodoRow: Viewing --ClickedDelete--> Deleting");
 edge("TodoRow: Toggling --UpdatedTodo--> Viewing");
-edge("TodoRow: Toggling --FailedMutateTodo--> Viewing");
+edge("TodoRow: Toggling --FailedToggleTodo--> Viewing");
 edge("TodoRow: Deleting --DeletedTodo--> Gone");
 edge("TodoRow: Deleting --FailedDeleteTodo--> Viewing");

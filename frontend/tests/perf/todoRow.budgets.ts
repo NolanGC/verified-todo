@@ -16,6 +16,15 @@ const target =
     Math.floor(dataClasses.manyMounted.todos.length / 2)
   ];
 
+// A responsiveness floor has to act on a row the user can actually see. Under
+// VirtualList only the window near the top is rendered, so a gesture aimed at
+// the mid-list `target` can change the model and still produce zero DOM
+// mutations — the floor would then be measuring nothing and would fail (or
+// pass) for reasons that have nothing to do with responsiveness. Ceilings are
+// the opposite: they want an off-screen row, to prove a far-away change stays
+// far away. Hence two targets.
+const visibleTarget = dataClasses.manyMounted.todos[0];
+
 export const budgets: PerfBudgets = {
   // Toggling one item among 2,000 must only patch that row's own subtree —
   // measured 21 mutations today. A keying mistake that forces a full-list
@@ -36,7 +45,10 @@ export const budgets: PerfBudgets = {
     budget: { kind: "patchSize", dataClass: "manyMounted", max: 40, min: 1 },
     before: () => dataClasses.manyMounted.build(),
     message: () =>
-      ClickedToggle({ id: target.id, completed: !target.completed }),
+      ClickedToggle({
+        id: visibleTarget.id,
+        completed: !visibleTarget.completed,
+      }),
   },
 
   // Optimistic hide: the row disappears from `visible` immediately. Under

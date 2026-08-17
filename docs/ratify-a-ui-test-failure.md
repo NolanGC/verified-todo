@@ -4,8 +4,37 @@ Use this when `bun run test:ui` reports a frame that does not match its
 OpenPencil spec. "Ratify" means: change the app's view so the pixels match
 the design.
 
+## The frame is always the source of truth
+
 The OpenPencil frame is the spec. The app's `view()` must reproduce it. We
 never edit the frame to make the test pass.
+
+This rule is not a repair-only convention — it is the workflow direction for
+**every** UI change, new state included:
+
+- **The frame comes first.** To add or change a UI state (a loading state, a
+  pending row, a failure path), model that state as a frame in
+  `design/source/design.fig` *before* touching the app's view. Draw the
+  frame the way the design should look; that drawing *is* the design
+  decision.
+- **The fixture is derived from the frame.** The model in
+  `frontend/src/design/fixtures.ts` exists to feed the same data the frame
+  shows into `view()`. When a fixture and a frame disagree, fix the fixture
+  to match the frame — never adjust the frame to the app or the fixture.
+- **The app reproduces the frame.** After the frame exists, implement (or
+  ratify) `view()` so the rendered pixels match the exported spec. If
+  `bun run test:ui` fails, the app is wrong, not the frame.
+
+So the order of operations for a new UI state is:
+
+1. Model the state as a frame in the OpenPencil document (via the MCP or the
+   editor), and save `design/source/design.fig`.
+2. Register the frame in `design/render.ts` (`VIEWPORTS`) and export the spec
+   with `bun design/export.ts`.
+3. Add the matching fixture to `frontend/src/design/fixtures.ts` — the model
+   data the frame shows.
+4. Implement or ratify `view()` until `bun run test:ui` passes for that
+   frame.
 
 ## The loop
 

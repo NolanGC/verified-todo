@@ -3,8 +3,10 @@
 // view(model) and asserts it matches that frame pixel-for-pixel in one
 // pinned renderer.
 //
-// The fixture is the source of truth. Agents draw the frame to show this
-// data; the frame must never be the thing the fixture is adjusted to.
+// The FRAME is the source of truth. A fixture is the model data the frame
+// shows, so `view(model)` can reproduce the design. When a fixture and a
+// frame disagree, fix the fixture to match the frame — never adjust the
+// frame to the app. To add a UI state, model it as a frame first.
 import { TodoId, UserId, type Todo } from "@foldkit/backend";
 import { DateTime, Option } from "effect";
 
@@ -71,7 +73,7 @@ const baseModel = (): Omit<Extract<Model, { _tag: "LoggedIn" }>, "todos"> => ({
   route: TodosRoute(),
   session: SESSION,
   newTitle: "",
-  creating: false,
+  pending: Option.none(),
   deleting: [],
   actionError: Option.none(),
   todoList: measuredTodoList("todo-list"),

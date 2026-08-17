@@ -37,7 +37,7 @@ const loggedInModel: Model = {
   },
   todos: TodosLoaded({ todos: [milk, bread] }),
   newTitle: "",
-  creating: false,
+  pending: Option.none(),
   deleting: [],
   actionError: Option.none(),
   todoList: measuredTodoList("todo-list"),

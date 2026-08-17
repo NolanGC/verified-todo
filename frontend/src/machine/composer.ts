@@ -1,7 +1,7 @@
 import { Schema as S } from "effect";
 import { ts } from "foldkit/schema";
 
-import { CreatedTodo, FailedMutateTodo, SubmittedNewTodo } from "../main";
+import { CreatedTodo, FailedCreateTodo, SubmittedNewTodo } from "../main";
 import { Machine } from "foldkit/experimental";
 import { to, when } from "foldkit/experimental/machine";
 
@@ -17,7 +17,7 @@ const titleIsPresent = (state: { readonly draftTitle: string }): boolean =>
 
 export const composerMachine = Machine.define({
   state: S.Union([Idle, Saving, Failed]),
-  message: S.Union([SubmittedNewTodo, CreatedTodo, FailedMutateTodo]),
+  message: S.Union([SubmittedNewTodo, CreatedTodo, FailedCreateTodo]),
 })({
   initial: Idle({ draftTitle: "" }),
   states: {
@@ -31,7 +31,7 @@ export const composerMachine = Machine.define({
     Saving: {
       on: {
         CreatedTodo: to("Idle", () => Idle({ draftTitle: "" })),
-        FailedMutateTodo: to("Failed", ({ message }) =>
+        FailedCreateTodo: to("Failed", ({ message }) =>
           Failed({ draftTitle: "", error: message.error }),
         ),
       },

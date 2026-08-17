@@ -15,6 +15,6 @@ const edge = (key: string): void => {
 edge("Composer: Idle --SubmittedNewTodo--> Saving [guard Some]");
 edge("Composer: Idle --SubmittedNewTodo--> Saving [guard None]");
 edge("Composer: Saving --CreatedTodo--> Idle");
-edge("Composer: Saving --FailedMutateTodo--> Failed");
+edge("Composer: Saving --FailedCreateTodo--> Failed");
 edge("Composer: Failed --SubmittedNewTodo--> Saving [guard Some]");
 edge("Composer: Failed --SubmittedNewTodo--> Saving [guard None]");

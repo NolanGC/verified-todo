@@ -18,7 +18,7 @@ export interface LoggedInOverrides {
   readonly todos?: ReadonlyArray<Todo>;
   readonly isLoading?: boolean;
   readonly newTitle?: string;
-  readonly creating?: boolean;
+  readonly pending?: string;
   readonly deleting?: ReadonlyArray<string>;
 }
 
@@ -34,7 +34,10 @@ export const loggedIn = (overrides: LoggedInOverrides = {}): Model => ({
     ? { _tag: "TodosLoading" }
     : TodosLoaded({ todos: [...(overrides.todos ?? [])] }),
   newTitle: overrides.newTitle ?? "",
-  creating: overrides.creating ?? false,
+  pending:
+    overrides.pending === undefined
+      ? Option.none()
+      : Option.some(overrides.pending),
   deleting: (overrides.deleting ?? []).map((id) => TodoId.make(id)),
   actionError: Option.none(),
   todoList: measuredTodoList("todo-list"),

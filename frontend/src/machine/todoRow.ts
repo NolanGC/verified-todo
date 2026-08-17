@@ -6,7 +6,7 @@ import {
   ClickedToggle,
   DeletedTodo,
   FailedDeleteTodo,
-  FailedMutateTodo,
+  FailedToggleTodo,
   UpdatedTodo,
 } from "../main";
 import { Machine } from "foldkit/experimental";
@@ -25,7 +25,7 @@ export const todoRowMachine = Machine.define({
   message: S.Union([
     ClickedToggle,
     UpdatedTodo,
-    FailedMutateTodo,
+    FailedToggleTodo,
     ClickedDelete,
     DeletedTodo,
     FailedDeleteTodo,
@@ -42,7 +42,7 @@ export const todoRowMachine = Machine.define({
     Toggling: {
       on: {
         UpdatedTodo: to("Viewing", () => Viewing()),
-        FailedMutateTodo: to("Viewing", () => Viewing()),
+        FailedToggleTodo: to("Viewing", () => Viewing()),
       },
     },
     Deleting: {

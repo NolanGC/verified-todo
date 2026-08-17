@@ -70,16 +70,41 @@ The distinction is a judgment call, so it's declared by hand, consistent with
 the rest of the perf system: **codegen decides which cases exist, a human
 supplies the number.**
 
+### Floors must act on a row the user can see
+
+This one cost a debugging round and is easy to get wrong. Ceilings and floors
+want *opposite* targets, so a virtualized list needs two:
+
+- A **ceiling** wants an off-screen row (mid-list), to prove that a change far
+  from the viewport stays far from the viewport.
+- A **floor** wants an on-screen row, because it is modelling a gesture, and a
+  user can only click what's rendered.
+
+Point a floor at a mid-list row under `VirtualList` and it measures zero
+mutations no matter how optimistic the handler is — the model changed, the
+window didn't. The test then passes or fails for reasons unrelated to
+responsiveness. `todoRow.budgets.ts` keeps both `target` and `visibleTarget`
+for exactly this reason.
+
 ## What the floor cannot lock in
 
 `mutations > 0` is necessary, not sufficient. Four gaps, in rough order of how
 often they bite:
 
-**1. Feedback that isn't the feedback you wanted.** `SubmittedNewTodo` scores
-10 mutations — but all ten are the "Saving…" spinner appearing. The text you
-typed stays in the input for the entire round trip, because `newTitle` is
-cleared in `CreatedTodo`. The floor is satisfied; the interaction still feels
-laggy. Asserting *what* changed is a story fill's job, not a counter's.
+**1. Feedback that isn't the feedback you wanted.** This one was real, and the
+floor sailed straight past it. Create used to score 10 mutations on submit —
+all ten of them the "Saving…" spinner appearing. The list still read
+
+```
+after SubmittedNewTodo("Buy milk"):
+  newTitle:  "Buy milk"                        ← still sitting in the input
+  onScreen:  ["Saving…", "Nothing to do yet."] ← you just added one
+```
+
+A count of 10 is indistinguishable from a count of 10 that inserted the row.
+Creation is optimistic now, and the assertion that pins it is a story fill
+checking *content* — the submitted title is present and the input is clear —
+not a number. Counters can't do this; stop trying to make them.
 
 **2. Rollback.** Optimistic updates are a promise that can be broken. Every
 optimistic path needs a failure path that restores the old state and says why —
@@ -93,6 +118,26 @@ pixels. Correctness of the optimistic value is a story-fill assertion.
 **4. Real-world jank.** Layout shift, dropped frames during scroll, input
 latency under load, animation stutter. None of this is visible to a VNode diff.
 That's Tier 3 — wall-clock, real browser, never gates a build.
+
+## Optimism is not free — keep the ceiling
+
+Adding an optimistic row is a change to the view, and view changes can be
+structural. The first implementation of the pending create row rendered it by
+wrapping the list in a new container element:
+
+```
+list()   →   div([ list(), pendingRow ])
+```
+
+That changes the element sitting at the list's position, so the differ tore
+down and rebuilt the entire `VirtualList`: **1,705 mutations**, up from a
+handful. Rendering the row as a *sibling* that alternates with `h.empty`
+leaves the list's subtree untouched: **70**.
+
+Nothing about that regression is visible to a floor — feedback was produced
+either way, and plenty of it. The ceiling on the very same measurement is what
+caught it, which is the argument for keeping budgets two-sided rather than
+replacing ceilings with floors.
 
 ## How to supplement
 
