@@ -16,14 +16,14 @@ Appuyez sur <kbd>⌘</kbd><kbd>J</kbd> (<kbd>Ctrl</kbd> + <kbd>J</kbd>) pour ouv
 
 ### Fournisseurs pris en charge
 
-| Fournisseur | Modèles | Configuration |
-|-------------|---------|---------------|
-| **OpenRouter** | Claude, GPT-4, Gemini, DeepSeek et autres | Clé API de [openrouter.ai](https://openrouter.ai) |
-| **Anthropic** | Claude 3.5 Sonnet, Claude 3 Opus, etc. | Clé API de [console.anthropic.com](https://console.anthropic.com) |
-| **OpenAI** | GPT-4o, GPT-4, etc. | Clé API de [platform.openai.com](https://platform.openai.com) |
-| **Google AI** | Gemini 2.0, Gemini 1.5, etc. | Clé API de [aistudio.google.dev](https://aistudio.google.dev) |
-| **Compatible OpenAI** | Tout endpoint au format API OpenAI | URL de base personnalisée + clé. Supporte le basculement entre API Completions et Responses. |
-| **Compatible Anthropic** | Tout endpoint au format API Anthropic | URL de base personnalisée + clé |
+| Fournisseur              | Modèles                                   | Configuration                                                                                |
+| ------------------------ | ----------------------------------------- | -------------------------------------------------------------------------------------------- |
+| **OpenRouter**           | Claude, GPT-4, Gemini, DeepSeek et autres | Clé API de [openrouter.ai](https://openrouter.ai)                                            |
+| **Anthropic**            | Claude 3.5 Sonnet, Claude 3 Opus, etc.    | Clé API de [console.anthropic.com](https://console.anthropic.com)                            |
+| **OpenAI**               | GPT-4o, GPT-4, etc.                       | Clé API de [platform.openai.com](https://platform.openai.com)                                |
+| **Google AI**            | Gemini 2.0, Gemini 1.5, etc.              | Clé API de [aistudio.google.dev](https://aistudio.google.dev)                                |
+| **Compatible OpenAI**    | Tout endpoint au format API OpenAI        | URL de base personnalisée + clé. Supporte le basculement entre API Completions et Responses. |
+| **Compatible Anthropic** | Tout endpoint au format API Anthropic     | URL de base personnalisée + clé                                                              |
 
 Pas de backend ni d’abonnement : votre clé communique directement avec le fournisseur. Les requêtes du navigateur sont soumises à la politique CORS du fournisseur, et la fiabilité des appels d’outils en streaming varie selon les déploiements. Consultez la référence en anglais sur la [compatibilité des fournisseurs et modèles BYOK](/programmable/byok-provider-compatibility) pour les résultats mesurés et les tests reproductibles.
 

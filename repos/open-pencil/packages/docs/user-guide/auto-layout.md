@@ -6,6 +6,7 @@ description: Flex and grid layout in OpenPencil — direction, gap, padding, ali
 # Auto Layout
 
 Auto layout positions children automatically within a frame. It supports two modes: **flex** (horizontal/vertical flow) and **grid** (rows and columns with track sizing).
+
 ## Enabling Auto Layout
 
 - Select a frame and press <kbd>⇧</kbd><kbd>A</kbd> (<kbd>Shift</kbd> + <kbd>A</kbd>) to toggle auto layout on or off
@@ -69,8 +70,8 @@ When an auto-layout frame is selected, the Layout section in the properties pane
 
 ## Keyboard Shortcuts
 
-| Action | Mac | Windows / Linux |
-|--------|-----|-----------------|
+| Action             | Mac                      | Windows / Linux                 |
+| ------------------ | ------------------------ | ------------------------------- |
 | Toggle auto layout | <kbd>⇧</kbd><kbd>A</kbd> | <kbd>Shift</kbd> + <kbd>A</kbd> |
 
 ## CSS Grid

@@ -23,13 +23,7 @@ description: Подключение ввода указателя, перета�
 Этот компосабл обычно используется вместе с `useCanvas()` и хелперами хит-тестирования от рендерера.
 
 ```ts
-useCanvasInput(
-  canvasRef,
-  editor,
-  hitTestSectionTitle,
-  hitTestComponentLabel,
-  hitTestFrameTitle,
-)
+useCanvasInput(canvasRef, editor, hitTestSectionTitle, hitTestComponentLabel, hitTestFrameTitle)
 ```
 
 ## Базовый пример
@@ -42,7 +36,7 @@ useCanvasInput(
   editor,
   canvas.hitTestSectionTitle,
   canvas.hitTestComponentLabel,
-  canvas.hitTestFrameTitle,
+  canvas.hitTestFrameTitle
 )
 ```
 
@@ -59,7 +53,7 @@ useCanvasInput(
   hitTestFrameTitle,
   (cx, cy) => {
     console.log(cx, cy)
-  },
+  }
 )
 ```
 

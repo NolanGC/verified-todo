@@ -40,11 +40,11 @@ bun run docs:dev     # Dokumentacja na localhost:5173
 
 ### Narzędzia
 
-| Narzędzie | Polecenie | Cel |
-|-----------|-----------|-----|
-| oxlint | `bun run lint` | Linting (oparty na Rust, szybki) |
-| oxfmt | `bun run format` | Formatowanie kodu |
-| tsgo | `bun run typecheck` | Sprawdzanie typów (checker TypeScript oparty na Go) |
+| Narzędzie | Polecenie           | Cel                                                 |
+| --------- | ------------------- | --------------------------------------------------- |
+| oxlint    | `bun run lint`      | Linting (oparty na Rust, szybki)                    |
+| oxfmt     | `bun run format`    | Formatowanie kodu                                   |
+| tsgo      | `bun run typecheck` | Sprawdzanie typów (checker TypeScript oparty na Go) |
 
 Uruchom wszystkie sprawdzenia:
 
@@ -74,23 +74,23 @@ Deweloperzy i agenci AI powinni przeczytać `AGENTS.md` w katalogu głównym rep
 
 Kod źródłowy silnika core znajduje się w `packages/core/src/`. Kod aplikacyjny edytora, dokumentów, AI, współpracy, shella, demo i automatyzacji znajduje się w `src/app/*`; SDK Vue zawiera wielokrotnego użytku kod canvasu i composable w `packages/vue/src/`.
 
-| Plik | Cel |
-|------|-----|
-| `packages/scene-graph/src/` | Graf sceny: węzły, zmienne, instancje, hit testing i cofanie |
-| `packages/core/src/canvas/renderer.ts` | Pipeline renderowania CanvasKit |
-| `packages/core/src/layout/` | Adapter layoutu Yoga |
-| `packages/core/src/clipboard.ts` | Schowek kompatybilny z Figmą |
-| `packages/core/src/vector/` | Model sieci wektorowej |
-| `packages/core/src/io/formats/raster/render.ts` | Eksport obrazu offscreen (PNG/JPG/WEBP) |
-| `packages/kiwi/src/schema-runtime/` | Runtime schematu i kodek binarny Kiwi |
-| `packages/fig/src/node-change/` | Konwersja między SceneGraph i Figma NodeChange |
-| `packages/core/src/io/formats/fig/` | Orkiestracja odczytu/zapisu .fig dla aplikacji |
-| `packages/cli/src/index.ts` | Punkt wejścia CLI |
-| `packages/core/src/tools/` | Ujednolicone definicje narzędzi (AI, MCP, CLI) |
-| `packages/core/src/figma-api/` | Implementacja Figma Plugin API |
-| `packages/mcp/src/server.ts` | Fabryka serwera MCP |
-| `packages/cli/src/commands/` | Polecenia CLI (info, tree, find, export, eval, analyze) |
-| `src/app/editor/session/create.ts` | Editor session assembly |
-| `packages/vue/src/canvas/CanvasRoot.vue` | Composable renderowania canvasu |
-| `packages/vue/src/canvas/useCanvasInput.ts` | Obsługa wejścia mysz/dotyk |
-| `src/app/shell/keyboard/use.ts` | Obsługa skrótów klawiszowych |
+| Plik                                            | Cel                                                          |
+| ----------------------------------------------- | ------------------------------------------------------------ |
+| `packages/scene-graph/src/`                     | Graf sceny: węzły, zmienne, instancje, hit testing i cofanie |
+| `packages/core/src/canvas/renderer.ts`          | Pipeline renderowania CanvasKit                              |
+| `packages/core/src/layout/`                     | Adapter layoutu Yoga                                         |
+| `packages/core/src/clipboard.ts`                | Schowek kompatybilny z Figmą                                 |
+| `packages/core/src/vector/`                     | Model sieci wektorowej                                       |
+| `packages/core/src/io/formats/raster/render.ts` | Eksport obrazu offscreen (PNG/JPG/WEBP)                      |
+| `packages/kiwi/src/schema-runtime/`             | Runtime schematu i kodek binarny Kiwi                        |
+| `packages/fig/src/node-change/`                 | Konwersja między SceneGraph i Figma NodeChange               |
+| `packages/core/src/io/formats/fig/`             | Orkiestracja odczytu/zapisu .fig dla aplikacji               |
+| `packages/cli/src/index.ts`                     | Punkt wejścia CLI                                            |
+| `packages/core/src/tools/`                      | Ujednolicone definicje narzędzi (AI, MCP, CLI)               |
+| `packages/core/src/figma-api/`                  | Implementacja Figma Plugin API                               |
+| `packages/mcp/src/server.ts`                    | Fabryka serwera MCP                                          |
+| `packages/cli/src/commands/`                    | Polecenia CLI (info, tree, find, export, eval, analyze)      |
+| `src/app/editor/session/create.ts`              | Editor session assembly                                      |
+| `packages/vue/src/canvas/CanvasRoot.vue`        | Composable renderowania canvasu                              |
+| `packages/vue/src/canvas/useCanvasInput.ts`     | Obsługa wejścia mysz/dotyk                                   |
+| `src/app/shell/keyboard/use.ts`                 | Obsługa skrótów klawiszowych                                 |

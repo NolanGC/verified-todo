@@ -22,10 +22,10 @@ Naciśnij <kbd>H</kbd>, aby aktywować narzędzie rączka. Przełącz na inne na
 - <kbd>Ctrl</kbd> + scroll (lub <kbd>⌘</kbd> + scroll na Mac) — powiększanie/pomniejszanie
 - **Gest szczypania** — szczyp na trackpadzie
 
-| Akcja | Mac | Windows / Linux |
-|-------|-----|-----------------|
-| Przesuwanie | <kbd>Spacja</kbd> + przeciąganie | Spacja + przeciąganie |
-| Narzędzie rączka | <kbd>H</kbd> | <kbd>H</kbd> |
-| Powiększ | <kbd>⌘</kbd><kbd>+</kbd> | <kbd>Ctrl</kbd> + <kbd>+</kbd> |
-| Pomniejsz | <kbd>⌘</kbd><kbd>−</kbd> | <kbd>Ctrl</kbd> + <kbd>−</kbd> |
-| Zoom 100% | <kbd>⌘</kbd><kbd>0</kbd> | <kbd>Ctrl</kbd> + <kbd>0</kbd> |
+| Akcja            | Mac                              | Windows / Linux                |
+| ---------------- | -------------------------------- | ------------------------------ |
+| Przesuwanie      | <kbd>Spacja</kbd> + przeciąganie | Spacja + przeciąganie          |
+| Narzędzie rączka | <kbd>H</kbd>                     | <kbd>H</kbd>                   |
+| Powiększ         | <kbd>⌘</kbd><kbd>+</kbd>         | <kbd>Ctrl</kbd> + <kbd>+</kbd> |
+| Pomniejsz        | <kbd>⌘</kbd><kbd>−</kbd>         | <kbd>Ctrl</kbd> + <kbd>−</kbd> |
+| Zoom 100%        | <kbd>⌘</kbd><kbd>0</kbd>         | <kbd>Ctrl</kbd> + <kbd>0</kbd> |

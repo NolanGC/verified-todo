@@ -1,6 +1,6 @@
 ---
 title: useCanvasInput
-description: "Câble les interactions pointeur du canvas : glisser, sélectionner, redimensionner, rotation et comportement des outils."
+description: 'Câble les interactions pointeur du canvas : glisser, sélectionner, redimensionner, rotation et comportement des outils.'
 ---
 
 # useCanvasInput
@@ -23,13 +23,7 @@ Il gère les préoccupations d'interaction comme :
 Ce composable est généralement associé à `useCanvas()` et aux helpers de test de collision du renderer.
 
 ```ts
-useCanvasInput(
-  canvasRef,
-  editor,
-  hitTestSectionTitle,
-  hitTestComponentLabel,
-  hitTestFrameTitle,
-)
+useCanvasInput(canvasRef, editor, hitTestSectionTitle, hitTestComponentLabel, hitTestFrameTitle)
 ```
 
 ## Exemple de base
@@ -42,7 +36,7 @@ useCanvasInput(
   editor,
   canvas.hitTestSectionTitle,
   canvas.hitTestComponentLabel,
-  canvas.hitTestFrameTitle,
+  canvas.hitTestFrameTitle
 )
 ```
 
@@ -59,7 +53,7 @@ useCanvasInput(
   hitTestFrameTitle,
   (cx, cy) => {
     console.log(cx, cy)
-  },
+  }
 )
 ```
 

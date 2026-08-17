@@ -40,7 +40,7 @@ import {
   CanvasSurface,
   ToolbarRoot,
   PageListRoot,
-  LayerTreeRoot,
+  LayerTreeRoot
 } from '@open-pencil/vue'
 
 const editor = createEditor({ width: 1440, height: 900 })
@@ -83,9 +83,7 @@ provideEditor(editor)
       </CanvasRoot>
     </main>
 
-    <aside class="border-l">
-      Панель свойств
-    </aside>
+    <aside class="border-l">Панель свойств</aside>
   </div>
 </template>
 ```

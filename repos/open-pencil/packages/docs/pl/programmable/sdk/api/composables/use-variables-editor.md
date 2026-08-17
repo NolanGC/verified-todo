@@ -21,7 +21,7 @@ const variables = useVariablesEditor({
   colorInput: ColorInput,
   icons,
   fallbackIcon,
-  deleteIcon,
+  deleteIcon
 })
 ```
 

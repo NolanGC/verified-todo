@@ -29,4 +29,6 @@ for (const file of files) {
   await writeFile(file.path, file.text);
 }
 
-console.log(`gen: wrote ${files.length} file(s) to frontend/tests/generated{,-perf}`);
+console.log(
+  `gen: wrote ${files.length} file(s) to frontend/tests/generated{,-perf}`,
+);

@@ -2,6 +2,7 @@
 title: Auto-layout
 description: Layout flex i grid w OpenPencil — kierunek, odstępy, padding, wyrównanie, rozmiary i ścieżki CSS Grid.
 ---
+
 # Auto-layout
 
 Auto-layout automatycznie pozycjonuje dzieci wewnątrz ramki. Obsługuje dwa tryby: **flex** (przepływ poziomy/pionowy) i **grid** (wiersze i kolumny z wymiarowaniem ścieżek).
@@ -9,18 +10,22 @@ Auto-layout automatycznie pozycjonuje dzieci wewnątrz ramki. Obsługuje dwa try
 <kbd>⇧</kbd><kbd>A</kbd> aby włączyć/wyłączyć lub opakować zaznaczenie.
 
 ## Kierunek
+
 - **Poziomy** — od lewej do prawej
 - **Pionowy** — z góry na dół
 - **Zawijanie** — zawija gdy brakuje miejsca
 
 ## Odstępy
+
 **Gap** między sąsiednimi dziećmi. **Padding** między krawędzią ramki a dziećmi.
 
 ## Wyrównanie
+
 - **Oś główna (Justify):** początek, środek, koniec, rozłóż
 - **Oś poprzeczna (Align):** początek, środek, koniec, rozciągnij
 
 ## Rozmiar dzieci
+
 - **Stały** — jawna szerokość/wysokość
 - **Wypełnij** — rozciąga się w dostępnej przestrzeni
 - **Dopasuj** — kurczy się do zawartości

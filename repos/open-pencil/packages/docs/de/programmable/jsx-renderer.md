@@ -15,8 +15,12 @@ Das `render`-Werkzeug (verfügbar im KI-Chat, MCP und CLI eval) akzeptiert JSX:
 
 ```jsx
 <Frame name="Card" w={320} h="hug" flex="col" gap={16} p={24} bg="#FFF" rounded={16}>
-  <Text size={18} weight="bold">Card Title</Text>
-  <Text size={14} color="#666">Description text</Text>
+  <Text size={18} weight="bold">
+    Card Title
+  </Text>
+  <Text size={14} color="#666">
+    Description text
+  </Text>
 </Frame>
 ```
 
@@ -26,18 +30,18 @@ Im MCP-Server und KI-Chat akzeptiert das `render`-Werkzeug JSX-Strings direkt. I
 
 Alle Knotentypen sind als JSX-Elemente verfügbar:
 
-| Element | Erstellt | Aliasse |
-|---------|----------|---------|
-| `<Frame>` | Frame (Container, unterstützt Auto-Layout) | `<View>` |
-| `<Rectangle>` | Rechteck | `<Rect>` |
-| `<Ellipse>` | Ellipse / Kreis | |
-| `<Text>` | Textknoten (Kinder werden zum Textinhalt) | |
-| `<Line>` | Linie | |
-| `<Star>` | Stern | |
-| `<Polygon>` | Polygon | |
-| `<Vector>` | Vektorpfad | |
-| `<Group>` | Gruppe | |
-| `<Section>` | Abschnitt | |
+| Element       | Erstellt                                   | Aliasse  |
+| ------------- | ------------------------------------------ | -------- |
+| `<Frame>`     | Frame (Container, unterstützt Auto-Layout) | `<View>` |
+| `<Rectangle>` | Rechteck                                   | `<Rect>` |
+| `<Ellipse>`   | Ellipse / Kreis                            |          |
+| `<Text>`      | Textknoten (Kinder werden zum Textinhalt)  |          |
+| `<Line>`      | Linie                                      |          |
+| `<Star>`      | Stern                                      |          |
+| `<Polygon>`   | Polygon                                    |          |
+| `<Vector>`    | Vektorpfad                                 |          |
+| `<Group>`     | Gruppe                                     |          |
+| `<Section>`   | Abschnitt                                  |          |
 
 ## Stil-Props
 
@@ -45,50 +49,50 @@ Kompakte Kurzschreibweisen, inspiriert von Tailwinds Benennung.
 
 ### Layout
 
-| Prop | Beschreibung |
-|------|--------------|
-| `flex` | `"row"` oder `"col"` — aktiviert Auto-Layout |
-| `gap` | Abstand zwischen Kindern |
-| `wrap` | Kinder in nächste Zeile umbrechen |
-| `rowGap` | Gegenachsen-Abstand beim Umbrechen |
-| `justify` | `"start"`, `"end"`, `"center"`, `"between"` |
-| `items` | `"start"`, `"end"`, `"center"`, `"stretch"` |
-| `p`, `px`, `py`, `pt`, `pr`, `pb`, `pl` | Innenabstand |
+| Prop                                    | Beschreibung                                 |
+| --------------------------------------- | -------------------------------------------- |
+| `flex`                                  | `"row"` oder `"col"` — aktiviert Auto-Layout |
+| `gap`                                   | Abstand zwischen Kindern                     |
+| `wrap`                                  | Kinder in nächste Zeile umbrechen            |
+| `rowGap`                                | Gegenachsen-Abstand beim Umbrechen           |
+| `justify`                               | `"start"`, `"end"`, `"center"`, `"between"`  |
+| `items`                                 | `"start"`, `"end"`, `"center"`, `"stretch"`  |
+| `p`, `px`, `py`, `pt`, `pr`, `pb`, `pl` | Innenabstand                                 |
 
 ### Größe & Position
 
-| Prop | Beschreibung |
-|------|--------------|
-| `w`, `h` | Breite/Höhe — Zahl, `"fill"` oder `"hug"` |
-| `minW`, `maxW`, `minH`, `maxH` | Größenbeschränkungen |
-| `x`, `y` | Position |
+| Prop                           | Beschreibung                              |
+| ------------------------------ | ----------------------------------------- |
+| `w`, `h`                       | Breite/Höhe — Zahl, `"fill"` oder `"hug"` |
+| `minW`, `maxW`, `minH`, `maxH` | Größenbeschränkungen                      |
+| `x`, `y`                       | Position                                  |
 
 ### Erscheinungsbild
 
-| Prop | Beschreibung |
-|------|--------------|
-| `bg` | Hintergrundfüllung (Hex-Farbe) |
-| `fill` | Alias für `bg` |
-| `stroke` | Konturfarbe |
-| `strokeWidth` | Konturbreite (Standard: 1) |
-| `rounded` | Eckenradius (oder `roundedTL`, `roundedTR`, `roundedBL`, `roundedBR`) |
-| `cornerSmoothing` | iOS-artig abgerundete Ecken (0–1) |
-| `opacity` | 0–1 |
-| `shadow` | Schlagschatten (z.B. `"0 4 8 #00000040"`) |
-| `blur` | Ebenen-Unschärferadius |
-| `rotate` | Rotation in Grad |
-| `blendMode` | Mischmodus |
-| `overflow` | `"hidden"` oder `"visible"` |
+| Prop              | Beschreibung                                                          |
+| ----------------- | --------------------------------------------------------------------- |
+| `bg`              | Hintergrundfüllung (Hex-Farbe)                                        |
+| `fill`            | Alias für `bg`                                                        |
+| `stroke`          | Konturfarbe                                                           |
+| `strokeWidth`     | Konturbreite (Standard: 1)                                            |
+| `rounded`         | Eckenradius (oder `roundedTL`, `roundedTR`, `roundedBL`, `roundedBR`) |
+| `cornerSmoothing` | iOS-artig abgerundete Ecken (0–1)                                     |
+| `opacity`         | 0–1                                                                   |
+| `shadow`          | Schlagschatten (z.B. `"0 4 8 #00000040"`)                             |
+| `blur`            | Ebenen-Unschärferadius                                                |
+| `rotate`          | Rotation in Grad                                                      |
+| `blendMode`       | Mischmodus                                                            |
+| `overflow`        | `"hidden"` oder `"visible"`                                           |
 
 ### Typografie
 
-| Prop | Beschreibung |
-|------|--------------|
-| `size` / `fontSize` | Schriftgröße |
-| `font` / `fontFamily` | Schriftfamilie |
-| `weight` / `fontWeight` | `"bold"`, `"medium"`, `"normal"` oder Zahl |
-| `color` | Textfarbe |
-| `textAlign` | `"left"`, `"center"`, `"right"`, `"justified"` |
+| Prop                    | Beschreibung                                   |
+| ----------------------- | ---------------------------------------------- |
+| `size` / `fontSize`     | Schriftgröße                                   |
+| `font` / `fontFamily`   | Schriftfamilie                                 |
+| `weight` / `fontWeight` | `"bold"`, `"medium"`, `"normal"` oder Zahl     |
+| `color`                 | Textfarbe                                      |
+| `textAlign`             | `"left"`, `"center"`, `"right"`, `"justified"` |
 
 ## Als JSX exportieren
 

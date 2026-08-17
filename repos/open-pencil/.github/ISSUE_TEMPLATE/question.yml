@@ -1,6 +1,6 @@
 name: Question or support
 description: Ask how to use OpenPencil or clarify expected behavior
-title: "question: "
+title: 'question: '
 labels: [question]
 body:
   - type: markdown

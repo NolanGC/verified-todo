@@ -8,14 +8,13 @@ OpenPencil работает в браузере — установка не тр
 
 Собранные бинарные файлы для macOS, Windows и Linux доступны на [странице релизов](https://github.com/open-pencil/open-pencil/releases/latest).
 
-| Платформа | Загрузка |
-|----------|----------|
-| macOS (Apple Silicon) | `.dmg` (aarch64) |
-| macOS (Intel) | `.dmg` (x64) |
-| Windows (x64) | `.msi` / `.exe` |
-| Windows (ARM) | `.msi` / `.exe` |
-| Linux (x64) | `.AppImage` / `.deb` |
-
+| Платформа             | Загрузка             |
+| --------------------- | -------------------- |
+| macOS (Apple Silicon) | `.dmg` (aarch64)     |
+| macOS (Intel)         | `.dmg` (x64)         |
+| Windows (x64)         | `.msi` / `.exe`      |
+| Windows (ARM)         | `.msi` / `.exe`      |
+| Linux (x64)           | `.AppImage` / `.deb` |
 
 ## macOS через Homebrew
 
@@ -50,16 +49,16 @@ bun run dev
 
 ## Доступные скрипты
 
-| Команда | Описание |
-|---------|-------------|
-| `bun run dev` | Сервер разработки с HMR |
-| `bun run build` | Продакшн-сборка |
-| `bun run check` | Линтинг (oxlint) + проверка типов (tsgo) |
-| `bun run test` | E2E визуальная регрессия (Playwright) |
-| `bun run test:update` | Перегенерация эталонных скриншотов |
-| `bun run test:unit` | Модульные тесты (bun:test) |
-| `bun run docs:dev` | Сервер документации |
-| `bun run docs:build` | Сборка сайта документации |
+| Команда               | Описание                                 |
+| --------------------- | ---------------------------------------- |
+| `bun run dev`         | Сервер разработки с HMR                  |
+| `bun run build`       | Продакшн-сборка                          |
+| `bun run check`       | Линтинг (oxlint) + проверка типов (tsgo) |
+| `bun run test`        | E2E визуальная регрессия (Playwright)    |
+| `bun run test:update` | Перегенерация эталонных скриншотов       |
+| `bun run test:unit`   | Модульные тесты (bun:test)               |
+| `bun run docs:dev`    | Сервер документации                      |
+| `bun run docs:build`  | Сборка сайта документации                |
 
 ## Десктоп-приложение (Tauri)
 

@@ -29,13 +29,13 @@ Hinein- und Herauszoomen, zentriert auf Ihre Cursorposition.
 
 ## Tastenkürzel
 
-| Aktion | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Schwenken | <kbd>Leertaste</kbd> + Ziehen | Leertaste + Ziehen |
-| Handwerkzeug | <kbd>H</kbd> | <kbd>H</kbd> |
-| Hineinzoomen | <kbd>⌘</kbd><kbd>+</kbd> | <kbd>Strg</kbd> + <kbd>+</kbd> |
-| Herauszoomen | <kbd>⌘</kbd><kbd>−</kbd> | <kbd>Strg</kbd> + <kbd>−</kbd> |
-| Zoom auf 100% | <kbd>⌘</kbd><kbd>0</kbd> | Strg + 0 |
+| Aktion        | Mac                           | Windows / Linux                |
+| ------------- | ----------------------------- | ------------------------------ |
+| Schwenken     | <kbd>Leertaste</kbd> + Ziehen | Leertaste + Ziehen             |
+| Handwerkzeug  | <kbd>H</kbd>                  | <kbd>H</kbd>                   |
+| Hineinzoomen  | <kbd>⌘</kbd><kbd>+</kbd>      | <kbd>Strg</kbd> + <kbd>+</kbd> |
+| Herauszoomen  | <kbd>⌘</kbd><kbd>−</kbd>      | <kbd>Strg</kbd> + <kbd>−</kbd> |
+| Zoom auf 100% | <kbd>⌘</kbd><kbd>0</kbd>      | Strg + 0                       |
 
 ## Tipps
 

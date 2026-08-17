@@ -44,7 +44,7 @@ useCanvas(canvasRef, editor, {
   showRulers: true,
   onReady: () => {
     console.log('Renderer prêt')
-  },
+  }
 })
 </script>
 
@@ -59,7 +59,7 @@ useCanvas(canvasRef, editor, {
 
 ```ts
 useCanvas(canvasRef, editor, {
-  showRulers: false,
+  showRulers: false
 })
 ```
 
@@ -67,7 +67,7 @@ useCanvas(canvasRef, editor, {
 
 ```ts
 useCanvas(canvasRef, editor, {
-  preserveDrawingBuffer: true,
+  preserveDrawingBuffer: true
 })
 ```
 
@@ -95,6 +95,6 @@ interface UseCanvasOptions {
 function useCanvas(
   canvasRef: Ref<HTMLCanvasElement | null>,
   editor: Editor,
-  options?: UseCanvasOptions,
+  options?: UseCanvasOptions
 ): void
 ```

@@ -1,6 +1,6 @@
 ---
 title: Edición de objetos vectoriales
-description: "Cómo editar la geometría de trazados vectoriales: anclas, manejadores de Bézier, modificadores y acciones de la herramienta pluma en el modo de edición."
+description: 'Cómo editar la geometría de trazados vectoriales: anclas, manejadores de Bézier, modificadores y acciones de la herramienta pluma en el modo de edición.'
 ---
 
 # Edición de objetos vectoriales
@@ -40,11 +40,11 @@ Esto activa la edición de geometría para el vector seleccionado.
 
 ## Modificadores al arrastrar manejadores
 
-| Acción | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Continuo (Suave / Continuo) | <kbd>Cmd</kbd> + arrastrar | <kbd>Ctrl</kbd> + arrastrar |
-| Esquina (manejadores independientes) | <kbd>Option</kbd> + arrastrar | <kbd>Alt</kbd> + arrastrar |
-| Bloqueo de dirección (solo longitud) | <kbd>Shift</kbd> + arrastrar | <kbd>Shift</kbd> + arrastrar |
+| Acción                               | Mac                           | Windows / Linux              |
+| ------------------------------------ | ----------------------------- | ---------------------------- |
+| Continuo (Suave / Continuo)          | <kbd>Cmd</kbd> + arrastrar    | <kbd>Ctrl</kbd> + arrastrar  |
+| Esquina (manejadores independientes) | <kbd>Option</kbd> + arrastrar | <kbd>Alt</kbd> + arrastrar   |
+| Bloqueo de dirección (solo longitud) | <kbd>Shift</kbd> + arrastrar  | <kbd>Shift</kbd> + arrastrar |
 
 ### Continuo: <kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + arrastrar
 

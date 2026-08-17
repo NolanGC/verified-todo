@@ -2,6 +2,7 @@
 title: Esportazione
 description: Esportare immagini (PNG, JPG, WEBP, SVG) e gestire file .fig in OpenPencil.
 ---
+
 # Esportazione
 
 ## Esportazione immagini
@@ -15,29 +16,29 @@ Seleziona un nodo e usa la sezione Export nel pannello proprietà.
 
 ### Metodi di esportazione
 
-| Metodo | Mac | Windows / Linux |
-|--------|-----|-----------------|
+| Metodo               | Mac                                  | Windows / Linux                                   |
+| -------------------- | ------------------------------------ | ------------------------------------------------- |
 | Scorciatoia tastiera | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>E</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>E</kbd> |
-| Menu contestuale | Tasto destro <kbd>→</kbd> Esporta… | Tasto destro <kbd>→</kbd> Esporta… |
-| Pannello proprietà | Pulsante "Esporta" | Pulsante "Esporta" |
+| Menu contestuale     | Tasto destro <kbd>→</kbd> Esporta…   | Tasto destro <kbd>→</kbd> Esporta…                |
+| Pannello proprietà   | Pulsante "Esporta"                   | Pulsante "Esporta"                                |
 
 ## Copia come
 
 Il menu contestuale **Copia come** offre formati aggiuntivi:
 
-| Action | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Copia come testo | — | — |
-| Copia come SVG | — | — |
-| Copia come PNG | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>C</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>C</kbd> |
-| Copia come JSX | — | — |
+| Action           | Mac                                  | Windows / Linux                                   |
+| ---------------- | ------------------------------------ | ------------------------------------------------- |
+| Copia come testo | —                                    | —                                                 |
+| Copia come SVG   | —                                    | —                                                 |
+| Copia come PNG   | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>C</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>C</kbd> |
+| Copia come JSX   | —                                    | —                                                 |
 
 ## Operazioni file .fig
 
-| Action | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Apri | <kbd>⌘</kbd><kbd>O</kbd> | <kbd>Ctrl</kbd> + <kbd>O</kbd> |
-| Salva | <kbd>⌘</kbd><kbd>S</kbd> | <kbd>Ctrl</kbd> + <kbd>S</kbd> |
+| Action     | Mac                                  | Windows / Linux                                   |
+| ---------- | ------------------------------------ | ------------------------------------------------- |
+| Apri       | <kbd>⌘</kbd><kbd>O</kbd>             | <kbd>Ctrl</kbd> + <kbd>O</kbd>                    |
+| Salva      | <kbd>⌘</kbd><kbd>S</kbd>             | <kbd>Ctrl</kbd> + <kbd>S</kbd>                    |
 | Salva come | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>S</kbd> |
 
 I file salvati sono compressi e includono una miniatura per l'anteprima nel file manager.

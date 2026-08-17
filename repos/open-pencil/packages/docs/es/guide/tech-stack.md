@@ -2,27 +2,27 @@
 
 ## Tecnologías principales
 
-| Capa | Tecnología | Por qué |
-|------|-----------|---------|
-| **Renderizado** | Skia CanvasKit WASM | Mismo motor que Figma — rendimiento probado, acelerado por GPU, píxel-perfecto |
-| **Framework UI** | Vue 3 + VueUse | API de composición reactiva, excelente soporte TypeScript |
-| **Componentes** | Reka UI | Primitivas UI headless y accesibles (tree, slider, etc.) |
-| **Estilado** | Tailwind CSS 4 | Utility-first, iteración rápida, tema oscuro |
-| **Layout** | Yoga WASM | Motor CSS flexbox de Meta, probado en React Native |
-| **Formato de archivo** | Kiwi binario + Zstd | Formato propio de Figma — compacto, parseo rápido, compatible con .fig |
-| **Colaboración** | Trystero + Yjs | P2P WebRTC vía señalización MQTT, sync CRDT, persistencia y-indexeddb |
-| **Color** | culori | Conversiones de espacio de color (HSV, RGB, hex) |
-| **IA/MCP** | MCP SDK + Hono | 90+ herramientas para codificación IA, transportes stdio + HTTP |
-| **JSX Transform** | Sucrase | 201 KB JSX → JS, síncrono, compatible con navegador |
-| **Eventos** | nanoevents | 108 bytes, emisor de eventos tipado para mutaciones de SceneGraph |
-| **JSX Transform** | Sucrase | 201 KB JSX → JS, síncrono, compatible con navegador |
-| **Eventos** | nanoevents | 108 bytes, emisor de eventos tipado para mutaciones de SceneGraph |
-| **Desktop** | Tauri v2 | ~5 MB app nativa (vs ~100 MB de Electron), backend Rust |
-| **Build** | Vite 7 | HMR rápido, módulos ES nativos |
-| **Testing** | Playwright + bun:test | Regresión visual (E2E) + tests unitarios rápidos |
-| **Linting** | oxlint | Basado en Rust, órdenes de magnitud más rápido que ESLint |
-| **Formateo** | oxfmt | Formateador basado en Rust |
-| **Verificación de tipos** | typescript-go (tsgo) | Implementación nativa en Go del verificador de tipos TypeScript |
+| Capa                      | Tecnología            | Por qué                                                                        |
+| ------------------------- | --------------------- | ------------------------------------------------------------------------------ |
+| **Renderizado**           | Skia CanvasKit WASM   | Mismo motor que Figma — rendimiento probado, acelerado por GPU, píxel-perfecto |
+| **Framework UI**          | Vue 3 + VueUse        | API de composición reactiva, excelente soporte TypeScript                      |
+| **Componentes**           | Reka UI               | Primitivas UI headless y accesibles (tree, slider, etc.)                       |
+| **Estilado**              | Tailwind CSS 4        | Utility-first, iteración rápida, tema oscuro                                   |
+| **Layout**                | Yoga WASM             | Motor CSS flexbox de Meta, probado en React Native                             |
+| **Formato de archivo**    | Kiwi binario + Zstd   | Formato propio de Figma — compacto, parseo rápido, compatible con .fig         |
+| **Colaboración**          | Trystero + Yjs        | P2P WebRTC vía señalización MQTT, sync CRDT, persistencia y-indexeddb          |
+| **Color**                 | culori                | Conversiones de espacio de color (HSV, RGB, hex)                               |
+| **IA/MCP**                | MCP SDK + Hono        | 90+ herramientas para codificación IA, transportes stdio + HTTP                |
+| **JSX Transform**         | Sucrase               | 201 KB JSX → JS, síncrono, compatible con navegador                            |
+| **Eventos**               | nanoevents            | 108 bytes, emisor de eventos tipado para mutaciones de SceneGraph              |
+| **JSX Transform**         | Sucrase               | 201 KB JSX → JS, síncrono, compatible con navegador                            |
+| **Eventos**               | nanoevents            | 108 bytes, emisor de eventos tipado para mutaciones de SceneGraph              |
+| **Desktop**               | Tauri v2              | ~5 MB app nativa (vs ~100 MB de Electron), backend Rust                        |
+| **Build**                 | Vite 7                | HMR rápido, módulos ES nativos                                                 |
+| **Testing**               | Playwright + bun:test | Regresión visual (E2E) + tests unitarios rápidos                               |
+| **Linting**               | oxlint                | Basado en Rust, órdenes de magnitud más rápido que ESLint                      |
+| **Formateo**              | oxfmt                 | Formateador basado en Rust                                                     |
+| **Verificación de tipos** | typescript-go (tsgo)  | Implementación nativa en Go del verificador de tipos TypeScript                |
 
 ## Dependencias principales
 
@@ -64,6 +64,6 @@ Yoga es mantenido por Meta, probado en miles de millones de dispositivos React N
 
 ## Tecnologías planificadas
 
-| Tecnología | Propósito | Fase |
-|-----------|---------|-------|
+| Tecnología       | Propósito                  | Fase                                                                                                       |
+| ---------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | CSS Grid en Yoga | Auto layout basado en grid | ✅ Incluido vía [fork de Yoga](https://github.com/open-pencil/yoga/tree/grid) (`@open-pencil/yoga-layout`) |

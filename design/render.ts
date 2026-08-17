@@ -16,18 +16,27 @@ export const VIEWPORTS: Record<string, { width: number; height: number }> = {
 };
 
 if (import.meta.main) {
-  const key = process.argv[2];
-  if (!key) throw new Error("usage: bun design/render.ts <frame-key>");
+  const keys = process.argv.slice(2);
+  if (!keys.length)
+    throw new Error("usage: bun design/render.ts <frame-key> [frame-key...]");
 
-  const viewport = VIEWPORTS[key];
-  if (!viewport) throw new Error(`no viewport registered for frame ${key}`);
-
-  const fragment = await Bun.file(`${DIR}spec/${key}.html`).text();
+  // Read once, not per key — every frame shares the same token sheet.
   const tokens = await Bun.file(`${DIR}tokens.css`).text();
 
-  const html = wrapDocument(fragment, tokens, viewport.width, viewport.height);
-  const out = `${DIR}out/spec/${key}.html`;
-  await Bun.write(out, html);
+  for (const key of keys) {
+    const viewport = VIEWPORTS[key];
+    if (!viewport) throw new Error(`no viewport registered for frame ${key}`);
 
-  console.log(`${out} (${html.length} bytes)`);
+    const fragment = await Bun.file(`${DIR}spec/${key}.html`).text();
+    const html = wrapDocument(
+      fragment,
+      tokens,
+      viewport.width,
+      viewport.height,
+    );
+    const out = `${DIR}out/spec/${key}.html`;
+    await Bun.write(out, html);
+
+    console.log(`${out} (${html.length} bytes)`);
+  }
 }

@@ -5,4 +5,5 @@ import { test } from "vitest";
 import { budgets } from "../perf/composer.budgets";
 import { runPerfCase } from "../perf/runPerfCase";
 
+test("Composer: Idle --SubmittedNewTodo--> Saving [guard Some] [manyMounted]", () => runPerfCase(budgets["Composer: Idle --SubmittedNewTodo--> Saving [guard Some] [manyMounted]"]));
 test("Composer: Saving --CreatedTodo--> Idle [manyMounted]", () => runPerfCase(budgets["Composer: Saving --CreatedTodo--> Idle [manyMounted]"]));

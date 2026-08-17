@@ -26,8 +26,13 @@ const countMutationsDuring = (run: () => void): number => {
   const elementProto = Element.prototype;
   // DOMTokenList isn't a registered global under happy-dom; get its
   // prototype off a throwaway element's classList instead.
-  const tokenListProto: DOMTokenList = Object.getPrototypeOf(document.createElement("div").classList);
-  const textContentDescriptor = Object.getOwnPropertyDescriptor(Node.prototype, "textContent");
+  const tokenListProto: DOMTokenList = Object.getPrototypeOf(
+    document.createElement("div").classList,
+  );
+  const textContentDescriptor = Object.getOwnPropertyDescriptor(
+    Node.prototype,
+    "textContent",
+  );
   if (textContentDescriptor?.set === undefined) {
     throw new Error("expected Node.prototype.textContent to have a setter");
   }
@@ -97,7 +102,10 @@ const countMutationsDuring = (run: () => void): number => {
  * returns the number of DOM mutations the SECOND patch performed. The
  * initial mount is deliberately not counted — only the transition is.
  */
-export const countPatchMutations = (beforeVNode: unknown, afterVNode: unknown): number => {
+export const countPatchMutations = (
+  beforeVNode: unknown,
+  afterVNode: unknown,
+): number => {
   const container = document.createElement("div");
   const mounted = patchFn(container, beforeVNode);
   return countMutationsDuring(() => {

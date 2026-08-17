@@ -8,13 +8,13 @@ OpenPencil funziona nel browser — nessuna installazione richiesta. Apri [app.o
 
 Binari precompilati per macOS, Windows e Linux sono disponibili nella [pagina dei rilasci](https://github.com/open-pencil/open-pencil/releases/latest).
 
-| Piattaforma | Download |
-|-------------|----------|
-| macOS (Apple Silicon) | `.dmg` (aarch64) |
-| macOS (Intel) | `.dmg` (x64) |
-| Windows (x64) | `.msi` / `.exe` |
-| Windows (ARM) | `.msi` / `.exe` |
-| Linux (x64) | `.AppImage` / `.deb` |
+| Piattaforma           | Download             |
+| --------------------- | -------------------- |
+| macOS (Apple Silicon) | `.dmg` (aarch64)     |
+| macOS (Intel)         | `.dmg` (x64)         |
+| Windows (x64)         | `.msi` / `.exe`      |
+| Windows (ARM)         | `.msi` / `.exe`      |
+| Linux (x64)           | `.AppImage` / `.deb` |
 
 ## Compilare dal sorgente
 
@@ -41,15 +41,15 @@ Apre l'editor su `http://localhost:1420`.
 
 ## Comandi disponibili
 
-| Comando | Descrizione |
-|---------|-------------|
-| `bun run dev` | Server di sviluppo con HMR |
-| `bun run build` | Build di produzione |
-| `bun run check` | Lint (oxlint) + controllo tipi (tsgo) |
-| `bun run test` | E2E regressione visuale (Playwright) |
-| `bun run test:unit` | Test unitari (bun:test) |
-| `bun run docs:dev` | Server documentazione |
-| `bun run docs:build` | Build sito documentazione |
+| Comando              | Descrizione                           |
+| -------------------- | ------------------------------------- |
+| `bun run dev`        | Server di sviluppo con HMR            |
+| `bun run build`      | Build di produzione                   |
+| `bun run check`      | Lint (oxlint) + controllo tipi (tsgo) |
+| `bun run test`       | E2E regressione visuale (Playwright)  |
+| `bun run test:unit`  | Test unitari (bun:test)               |
+| `bun run docs:dev`   | Server documentazione                 |
+| `bun run docs:build` | Build sito documentazione             |
 
 ## App desktop (Tauri)
 

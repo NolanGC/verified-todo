@@ -2,6 +2,7 @@
 title: Componentes
 description: Componentes reutilizables, instancias, overrides y sincronización en OpenPencil.
 ---
+
 # Componentes
 
 Los componentes son elementos de diseño reutilizables. Edita el componente principal y todas sus instancias se actualizan automáticamente.
@@ -43,16 +44,16 @@ Clic selecciona el componente. **Doble clic** para entrar y seleccionar hijos.
 
 ## Tratamiento visual
 
-| Elemento | Apariencia |
-|----------|------------|
+| Elemento               | Apariencia                                    |
+| ---------------------- | --------------------------------------------- |
 | Etiqueta de componente | Morada con icono de diamante, siempre visible |
-| Etiqueta de instancia | Morada con icono de diamante, siempre visible |
-| Borde de conjunto | Contorno morado punteado |
+| Etiqueta de instancia  | Morada con icono de diamante, siempre visible |
+| Borde de conjunto      | Contorno morado punteado                      |
 
 ## Atajos de teclado
 
-| Acción | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Crear componente | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd> | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>K</kbd> |
-| Crear conjunto | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>K</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>K</kbd> |
-| Desenlazar instancia | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd> | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd> |
+| Acción               | Mac                                  | Windows / Linux                                   |
+| -------------------- | ------------------------------------ | ------------------------------------------------- |
+| Crear componente     | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd> | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>K</kbd>   |
+| Crear conjunto       | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>K</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>K</kbd> |
+| Desenlazar instancia | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd> | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd>   |

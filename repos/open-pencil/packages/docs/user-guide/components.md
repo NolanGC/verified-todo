@@ -6,6 +6,7 @@ description: Creating reusable components, instances, component sets, overrides,
 # Components
 
 Components are reusable design elements. Edit the main component and all its instances update automatically.
+
 ## Creating a Component
 
 Select a frame or group and press <kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd> (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>K</kbd>). The selection becomes a reusable component.
@@ -62,19 +63,19 @@ Components and instances are opaque containers — clicking on a child selects t
 
 ## Visual Treatment
 
-| Element | Appearance |
-|---------|------------|
-| Component label | Purple with diamond icon, always visible |
-| Instance label | Purple with diamond icon, always visible |
-| Component set border | Dashed purple outline |
+| Element              | Appearance                               |
+| -------------------- | ---------------------------------------- |
+| Component label      | Purple with diamond icon, always visible |
+| Instance label       | Purple with diamond icon, always visible |
+| Component set border | Dashed purple outline                    |
 
 ## Keyboard Shortcuts
 
-| Action | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Create component | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd> | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>K</kbd> |
+| Action               | Mac                                  | Windows / Linux                                   |
+| -------------------- | ------------------------------------ | ------------------------------------------------- |
+| Create component     | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd> | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>K</kbd>   |
 | Create component set | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>K</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>K</kbd> |
-| Detach instance | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd> | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd> |
+| Detach instance      | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd> | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd>   |
 
 ## Tips
 

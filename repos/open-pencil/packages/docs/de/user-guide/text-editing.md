@@ -17,12 +17,12 @@ Doppelklicken Sie auf einen vorhandenen Textknoten, um den Inline-Bearbeitungsmo
 
 ## Cursor-Navigation
 
-| Aktion | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Links/rechts | <kbd>←</kbd> / <kbd>→</kbd> | <kbd>←</kbd> / <kbd>→</kbd> |
-| Hoch/runter | <kbd>↑</kbd> / <kbd>↓</kbd> | <kbd>↑</kbd> / <kbd>↓</kbd> |
-| Wortweise | <kbd>⌥</kbd><kbd>←</kbd> / <kbd>⌥</kbd><kbd>→</kbd> | Strg + <kbd>←</kbd> / Strg + <kbd>→</kbd> |
-| Zeilenanfang/-ende | <kbd>⌘</kbd><kbd>←</kbd> / <kbd>⌘</kbd><kbd>→</kbd> | Pos1 / Ende |
+| Aktion             | Mac                                                 | Windows / Linux                           |
+| ------------------ | --------------------------------------------------- | ----------------------------------------- |
+| Links/rechts       | <kbd>←</kbd> / <kbd>→</kbd>                         | <kbd>←</kbd> / <kbd>→</kbd>               |
+| Hoch/runter        | <kbd>↑</kbd> / <kbd>↓</kbd>                         | <kbd>↑</kbd> / <kbd>↓</kbd>               |
+| Wortweise          | <kbd>⌥</kbd><kbd>←</kbd> / <kbd>⌥</kbd><kbd>→</kbd> | Strg + <kbd>←</kbd> / Strg + <kbd>→</kbd> |
+| Zeilenanfang/-ende | <kbd>⌘</kbd><kbd>←</kbd> / <kbd>⌘</kbd><kbd>→</kbd> | Pos1 / Ende                               |
 
 Halten Sie <kbd>Shift</kbd> mit jeder Bewegungstaste, um die Auswahl zu erweitern.
 
@@ -35,23 +35,23 @@ Halten Sie <kbd>Shift</kbd> mit jeder Bewegungstaste, um die Auswahl zu erweiter
 
 ## Rich-Text-Formatierung
 
-| Aktion | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Fett | <kbd>⌘</kbd><kbd>B</kbd> | Strg + B |
-| Kursiv | <kbd>⌘</kbd><kbd>I</kbd> | Strg + I |
-| Unterstrichen | <kbd>⌘</kbd><kbd>U</kbd> | Strg + U |
+| Aktion        | Mac                      | Windows / Linux |
+| ------------- | ------------------------ | --------------- |
+| Fett          | <kbd>⌘</kbd><kbd>B</kbd> | Strg + B        |
+| Kursiv        | <kbd>⌘</kbd><kbd>I</kbd> | Strg + I        |
+| Unterstrichen | <kbd>⌘</kbd><kbd>U</kbd> | Strg + U        |
 
 Durchgestrichen ist über den **S**-Schalter im Typografie-Bereich verfügbar.
 
 ## Bearbeitungsoperationen
 
-| Aktion | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Wort vor Cursor löschen | <kbd>⌥</kbd><kbd>⌫</kbd> | Strg + Rücktaste |
-| Bis Zeilenanfang löschen | <kbd>⌘</kbd><kbd>⌫</kbd> | — |
-| Ausschneiden | <kbd>⌘</kbd><kbd>X</kbd> | Strg + X |
-| Kopieren | <kbd>⌘</kbd><kbd>C</kbd> | Strg + C |
-| Einfügen | <kbd>⌘</kbd><kbd>V</kbd> | Strg + V |
+| Aktion                   | Mac                      | Windows / Linux  |
+| ------------------------ | ------------------------ | ---------------- |
+| Wort vor Cursor löschen  | <kbd>⌥</kbd><kbd>⌫</kbd> | Strg + Rücktaste |
+| Bis Zeilenanfang löschen | <kbd>⌘</kbd><kbd>⌫</kbd> | —                |
+| Ausschneiden             | <kbd>⌘</kbd><kbd>X</kbd> | Strg + X         |
+| Kopieren                 | <kbd>⌘</kbd><kbd>C</kbd> | Strg + C         |
+| Einfügen                 | <kbd>⌘</kbd><kbd>V</kbd> | Strg + V         |
 
 ## Schriftauswahl
 

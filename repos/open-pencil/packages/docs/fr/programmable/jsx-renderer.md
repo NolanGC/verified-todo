@@ -15,8 +15,12 @@ L'outil `render` (disponible dans le chat IA, MCP et l'eval du CLI) accepte du J
 
 ```jsx
 <Frame name="Card" w={320} h="hug" flex="col" gap={16} p={24} bg="#FFF" rounded={16}>
-  <Text size={18} weight="bold">Card Title</Text>
-  <Text size={14} color="#666">Description text</Text>
+  <Text size={18} weight="bold">
+    Card Title
+  </Text>
+  <Text size={14} color="#666">
+    Description text
+  </Text>
 </Frame>
 ```
 
@@ -26,18 +30,18 @@ Dans le serveur MCP et le chat IA, l'outil `render` accepte des chaînes JSX dir
 
 Tous les types de nœuds sont disponibles en tant qu'éléments JSX :
 
-| Élément | Crée | Alias |
-|---------|------|-------|
-| `<Frame>` | Frame (conteneur, supporte l'auto-layout) | `<View>` |
-| `<Rectangle>` | Rectangle | `<Rect>` |
-| `<Ellipse>` | Ellipse / cercle | |
-| `<Text>` | Nœud texte (les enfants deviennent le contenu textuel) | |
-| `<Line>` | Ligne | |
-| `<Star>` | Étoile | |
-| `<Polygon>` | Polygone | |
-| `<Vector>` | Chemin vectoriel | |
-| `<Group>` | Groupe | |
-| `<Section>` | Section | |
+| Élément       | Crée                                                   | Alias    |
+| ------------- | ------------------------------------------------------ | -------- |
+| `<Frame>`     | Frame (conteneur, supporte l'auto-layout)              | `<View>` |
+| `<Rectangle>` | Rectangle                                              | `<Rect>` |
+| `<Ellipse>`   | Ellipse / cercle                                       |          |
+| `<Text>`      | Nœud texte (les enfants deviennent le contenu textuel) |          |
+| `<Line>`      | Ligne                                                  |          |
+| `<Star>`      | Étoile                                                 |          |
+| `<Polygon>`   | Polygone                                               |          |
+| `<Vector>`    | Chemin vectoriel                                       |          |
+| `<Group>`     | Groupe                                                 |          |
+| `<Section>`   | Section                                                |          |
 
 ## Props de style
 
@@ -45,50 +49,50 @@ Props raccourcies compactes inspirées des conventions de nommage de Tailwind.
 
 ### Mise en page
 
-| Prop | Description |
-|------|-------------|
-| `flex` | `"row"` ou `"col"` — active l'auto-layout |
-| `gap` | Espace entre les enfants |
-| `wrap` | Retour à la ligne des enfants |
-| `rowGap` | Espacement sur l'axe transversal lors du retour à la ligne |
-| `justify` | `"start"`, `"end"`, `"center"`, `"between"` |
-| `items` | `"start"`, `"end"`, `"center"`, `"stretch"` |
-| `p`, `px`, `py`, `pt`, `pr`, `pb`, `pl` | Marges internes (padding) |
+| Prop                                    | Description                                                |
+| --------------------------------------- | ---------------------------------------------------------- |
+| `flex`                                  | `"row"` ou `"col"` — active l'auto-layout                  |
+| `gap`                                   | Espace entre les enfants                                   |
+| `wrap`                                  | Retour à la ligne des enfants                              |
+| `rowGap`                                | Espacement sur l'axe transversal lors du retour à la ligne |
+| `justify`                               | `"start"`, `"end"`, `"center"`, `"between"`                |
+| `items`                                 | `"start"`, `"end"`, `"center"`, `"stretch"`                |
+| `p`, `px`, `py`, `pt`, `pr`, `pb`, `pl` | Marges internes (padding)                                  |
 
 ### Taille et position
 
-| Prop | Description |
-|------|-------------|
-| `w`, `h` | Largeur/hauteur — nombre, `"fill"` ou `"hug"` |
-| `minW`, `maxW`, `minH`, `maxH` | Contraintes de taille |
-| `x`, `y` | Position |
+| Prop                           | Description                                   |
+| ------------------------------ | --------------------------------------------- |
+| `w`, `h`                       | Largeur/hauteur — nombre, `"fill"` ou `"hug"` |
+| `minW`, `maxW`, `minH`, `maxH` | Contraintes de taille                         |
+| `x`, `y`                       | Position                                      |
 
 ### Apparence
 
-| Prop | Description |
-|------|-------------|
-| `bg` | Remplissage d'arrière-plan (couleur hexadécimale) |
-| `fill` | Alias pour `bg` |
-| `stroke` | Couleur de contour |
-| `strokeWidth` | Épaisseur du contour (par défaut : 1) |
-| `rounded` | Rayon d'arrondi (ou `roundedTL`, `roundedTR`, `roundedBL`, `roundedBR`) |
-| `cornerSmoothing` | Coins lisses style iOS (0–1) |
-| `opacity` | 0–1 |
-| `shadow` | Ombre portée (ex. `"0 4 8 #00000040"`) |
-| `blur` | Rayon de flou du calque |
-| `rotate` | Rotation en degrés |
-| `blendMode` | Mode de fusion |
-| `overflow` | `"hidden"` ou `"visible"` |
+| Prop              | Description                                                             |
+| ----------------- | ----------------------------------------------------------------------- |
+| `bg`              | Remplissage d'arrière-plan (couleur hexadécimale)                       |
+| `fill`            | Alias pour `bg`                                                         |
+| `stroke`          | Couleur de contour                                                      |
+| `strokeWidth`     | Épaisseur du contour (par défaut : 1)                                   |
+| `rounded`         | Rayon d'arrondi (ou `roundedTL`, `roundedTR`, `roundedBL`, `roundedBR`) |
+| `cornerSmoothing` | Coins lisses style iOS (0–1)                                            |
+| `opacity`         | 0–1                                                                     |
+| `shadow`          | Ombre portée (ex. `"0 4 8 #00000040"`)                                  |
+| `blur`            | Rayon de flou du calque                                                 |
+| `rotate`          | Rotation en degrés                                                      |
+| `blendMode`       | Mode de fusion                                                          |
+| `overflow`        | `"hidden"` ou `"visible"`                                               |
 
 ### Typographie
 
-| Prop | Description |
-|------|-------------|
-| `size` / `fontSize` | Taille de police |
-| `font` / `fontFamily` | Famille de polices |
-| `weight` / `fontWeight` | `"bold"`, `"medium"`, `"normal"` ou nombre |
-| `color` | Couleur du texte |
-| `textAlign` | `"left"`, `"center"`, `"right"`, `"justified"` |
+| Prop                    | Description                                    |
+| ----------------------- | ---------------------------------------------- |
+| `size` / `fontSize`     | Taille de police                               |
+| `font` / `fontFamily`   | Famille de polices                             |
+| `weight` / `fontWeight` | `"bold"`, `"medium"`, `"normal"` ou nombre     |
+| `color`                 | Couleur du texte                               |
+| `textAlign`             | `"left"`, `"center"`, `"right"`, `"justified"` |
 
 ## Exporter en JSX
 

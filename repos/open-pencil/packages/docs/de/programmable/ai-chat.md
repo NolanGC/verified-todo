@@ -16,14 +16,14 @@ Drücken Sie <kbd>⌘</kbd><kbd>J</kbd> (<kbd>Ctrl</kbd> + <kbd>J</kbd>), um den
 
 ### Unterstützte Anbieter
 
-| Anbieter | Modelle | Einrichtung |
-|----------|---------|-------------|
-| **OpenRouter** | Claude, GPT-4, Gemini, DeepSeek u. a. | API-Schlüssel von [openrouter.ai](https://openrouter.ai) |
-| **Anthropic** | Claude 3.5 Sonnet, Claude 3 Opus usw. | API-Schlüssel von [console.anthropic.com](https://console.anthropic.com) |
-| **OpenAI** | GPT-4o, GPT-4 usw. | API-Schlüssel von [platform.openai.com](https://platform.openai.com) |
-| **Google AI** | Gemini 2.0, Gemini 1.5 usw. | API-Schlüssel von [aistudio.google.dev](https://aistudio.google.dev) |
-| **OpenAI-kompatibel** | Jeder Endpunkt mit OpenAI-API-Format | Eigene Basis-URL + Schlüssel. Unterstützt Completions- und Responses-API-Umschaltung. |
-| **Anthropic-kompatibel** | Jeder Endpunkt mit Anthropic-API-Format | Eigene Basis-URL + Schlüssel |
+| Anbieter                 | Modelle                                 | Einrichtung                                                                           |
+| ------------------------ | --------------------------------------- | ------------------------------------------------------------------------------------- |
+| **OpenRouter**           | Claude, GPT-4, Gemini, DeepSeek u. a.   | API-Schlüssel von [openrouter.ai](https://openrouter.ai)                              |
+| **Anthropic**            | Claude 3.5 Sonnet, Claude 3 Opus usw.   | API-Schlüssel von [console.anthropic.com](https://console.anthropic.com)              |
+| **OpenAI**               | GPT-4o, GPT-4 usw.                      | API-Schlüssel von [platform.openai.com](https://platform.openai.com)                  |
+| **Google AI**            | Gemini 2.0, Gemini 1.5 usw.             | API-Schlüssel von [aistudio.google.dev](https://aistudio.google.dev)                  |
+| **OpenAI-kompatibel**    | Jeder Endpunkt mit OpenAI-API-Format    | Eigene Basis-URL + Schlüssel. Unterstützt Completions- und Responses-API-Umschaltung. |
+| **Anthropic-kompatibel** | Jeder Endpunkt mit Anthropic-API-Format | Eigene Basis-URL + Schlüssel                                                          |
 
 Kein Backend, kein Abonnement — Ihr Schlüssel kommuniziert direkt mit dem Anbieter. Browser-Anfragen unterliegen den CORS-Richtlinien des Anbieters, und Modelldeployments unterscheiden sich bei der Zuverlässigkeit gestreamter Tool-Aufrufe. Messwerte und reproduzierbare Tests finden Sie in der englischen Referenz zur [BYOK-Anbieter- und Modellkompatibilität](/programmable/byok-provider-compatibility).
 

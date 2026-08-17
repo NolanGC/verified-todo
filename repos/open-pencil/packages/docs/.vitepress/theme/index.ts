@@ -3,7 +3,6 @@ import DefaultTheme from 'vitepress/theme'
 
 import '@shikijs/vitepress-twoslash/style.css'
 
-import HomeLayout from './HomeLayout.vue'
 import SdkCard from './components/SdkCard.vue'
 import SdkCardGroup from './components/SdkCardGroup.vue'
 import SdkComponentAPI from './components/SdkComponentAPI.vue'
@@ -14,6 +13,7 @@ import SdkFieldGroup from './components/SdkFieldGroup.vue'
 import SdkPropsTable from './components/SdkPropsTable.vue'
 import SdkRelatedLinks from './components/SdkRelatedLinks.vue'
 import SdkSlotsTable from './components/SdkSlotsTable.vue'
+import HomeLayout from './HomeLayout.vue'
 
 import './tailwind.css'
 
@@ -32,5 +32,5 @@ export default {
     app.component('SdkPropsTable', SdkPropsTable)
     app.component('SdkRelatedLinks', SdkRelatedLinks)
     app.component('SdkSlotsTable', SdkSlotsTable)
-  },
+  }
 }

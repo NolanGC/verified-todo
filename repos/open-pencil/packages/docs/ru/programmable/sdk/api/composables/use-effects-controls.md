@@ -27,7 +27,8 @@ const effects = useEffectsControls()
 ## Базовый пример
 
 ```ts
-const { effectOptions, createDefaultEffect, toggleExpand, scrubEffect, commitEffect } = useEffectsControls()
+const { effectOptions, createDefaultEffect, toggleExpand, scrubEffect, commitEffect } =
+  useEffectsControls()
 ```
 
 ## Практические примеры

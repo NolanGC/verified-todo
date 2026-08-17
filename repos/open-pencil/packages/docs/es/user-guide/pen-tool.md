@@ -2,6 +2,7 @@
 title: Herramienta pluma
 description: Trazados vectoriales con curvas de Bézier en OpenPencil.
 ---
+
 # Herramienta pluma
 
 La herramienta pluma crea trazados vectoriales usando un modelo de redes vectoriales, compatible con el formato .fig de Figma.
@@ -30,7 +31,7 @@ Los trazados en OpenPencil usan redes vectoriales — un modelo más flexible qu
 
 ## Atajos de teclado
 
-| Acción | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Herramienta pluma | <kbd>P</kbd> | <kbd>P</kbd> |
-| Confirmar trazado abierto | <kbd>Escape</kbd> | Escape |
+| Acción                    | Mac               | Windows / Linux |
+| ------------------------- | ----------------- | --------------- |
+| Herramienta pluma         | <kbd>P</kbd>      | <kbd>P</kbd>    |
+| Confirmar trazado abierto | <kbd>Escape</kbd> | Escape          |

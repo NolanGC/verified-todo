@@ -23,13 +23,7 @@ It handles interaction concerns like:
 This composable is typically paired with `useCanvas()` and hit-test helpers from the renderer.
 
 ```ts
-useCanvasInput(
-  canvasRef,
-  editor,
-  hitTestSectionTitle,
-  hitTestComponentLabel,
-  hitTestFrameTitle,
-)
+useCanvasInput(canvasRef, editor, hitTestSectionTitle, hitTestComponentLabel, hitTestFrameTitle)
 ```
 
 ## Basic example
@@ -42,7 +36,7 @@ useCanvasInput(
   editor,
   canvas.hitTestSectionTitle,
   canvas.hitTestComponentLabel,
-  canvas.hitTestFrameTitle,
+  canvas.hitTestFrameTitle
 )
 ```
 
@@ -59,7 +53,7 @@ useCanvasInput(
   hitTestFrameTitle,
   (cx, cy) => {
     console.log(cx, cy)
-  },
+  }
 )
 ```
 

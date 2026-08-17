@@ -48,7 +48,7 @@ const provider: BindingProvider<number> = {
   filterVariables: () => [],
   getBound: () => undefined,
   getState: () => 'unbound',
-  resolve: id => values.get(id),
+  resolve: (id) => values.get(id),
   bind: (target: BindingTarget, variableId) => {
     bindings.set(`${target.nodeId}:${target.path}`, variableId)
   },

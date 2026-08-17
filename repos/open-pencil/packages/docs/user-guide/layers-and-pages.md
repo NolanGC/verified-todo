@@ -6,6 +6,7 @@ description: Managing layers, pages, and the properties panel in OpenPencil.
 # Layers & Pages
 
 The editor interface has three main panels: layers (left), canvas (center), and properties (right). All panels are resizable by dragging the dividers.
+
 ## Layers Panel
 
 The layers panel on the left displays the document hierarchy as a tree.
@@ -72,8 +73,8 @@ An AI chat interface (also toggled with <kbd>⌘</kbd><kbd>J</kbd>) that can cre
 
 ## Keyboard Shortcuts
 
-| Action | Mac | Windows / Linux |
-|--------|-----|-----------------|
+| Action         | Mac                      | Windows / Linux                |
+| -------------- | ------------------------ | ------------------------------ |
 | Toggle AI chat | <kbd>⌘</kbd><kbd>J</kbd> | <kbd>Ctrl</kbd> + <kbd>J</kbd> |
 
 ## Mobile Layout

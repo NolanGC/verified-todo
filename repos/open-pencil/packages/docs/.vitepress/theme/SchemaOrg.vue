@@ -14,7 +14,7 @@ const schema = JSON.stringify({
   offers: {
     '@type': 'Offer',
     price: '0',
-    priceCurrency: 'USD',
+    priceCurrency: 'USD'
   },
   url: 'https://app.openpencil.dev',
   description:
@@ -29,8 +29,8 @@ const schema = JSON.stringify({
     'MCP server for AI coding tools',
     'P2P real-time collaboration',
     'Headless CLI for automation',
-    'Desktop app via Tauri',
-  ],
+    'Desktop app via Tauri'
+  ]
 })
 </script>
 

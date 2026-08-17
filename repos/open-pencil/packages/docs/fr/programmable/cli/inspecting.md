@@ -8,11 +8,13 @@ description: Parcourez les arborescences de nœuds, recherchez par nom ou type, 
 Le CLI vous permet d'explorer des fichiers `.fig` sans ouvrir l'éditeur. Chaque commande fonctionne aussi sur l'application en cours d'exécution — il suffit d'omettre l'argument fichier.
 
 ::: tip Installation
+
 ```sh
 npm install -g @open-pencil/cli
 # ou
 brew install open-pencil/tap/open-pencil
 ```
+
 :::
 
 ## Informations sur le document

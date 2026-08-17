@@ -4,15 +4,15 @@
 
 A `.fig` file is a ZIP archive containing a Kiwi-encoded binary message:
 
-| Offset | Content |
-|--------|---------|
-| 0 | Magic header `fig-kiwi` (8 bytes) |
-| 8 | Version (4 bytes, uint32 LE) |
-| 12 | Schema length (4 bytes, uint32 LE) |
-| 16 | Compressed Kiwi schema |
-| … | Message length (4 bytes, uint32 LE) |
-| … | Compressed Kiwi message — `NodeChange[]` (entire document) |
-| … | Blob data — images, vector networks, fonts |
+| Offset | Content                                                    |
+| ------ | ---------------------------------------------------------- |
+| 0      | Magic header `fig-kiwi` (8 bytes)                          |
+| 8      | Version (4 bytes, uint32 LE)                               |
+| 12     | Schema length (4 bytes, uint32 LE)                         |
+| 16     | Compressed Kiwi schema                                     |
+| …      | Message length (4 bytes, uint32 LE)                        |
+| …      | Compressed Kiwi message — `NodeChange[]` (entire document) |
+| …      | Blob data — images, vector networks, fonts                 |
 
 ## Import Pipeline
 
@@ -38,12 +38,12 @@ Compression uses Zstd via Tauri Rust command on desktop, with deflate fallback i
 
 The codec handles Figma's 194-definition Kiwi schema with `NodeChange` as the central type (~390 fields). Key components:
 
-| Module | Purpose |
-|--------|---------|
+| Module        | Purpose                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------- |
 | `kiwi-schema` | Kiwi parser (from [evanw/kiwi](https://github.com/nicolo-ribaudo/kiwi)), patched for ESM and sparse field IDs |
-| `codec.ts` | Encode/decode messages using the Kiwi schema |
-| `protocol.ts` | Wire format parsing and message type detection |
-| `schema.ts` | 194 message/enum/struct definitions |
+| `codec.ts`    | Encode/decode messages using the Kiwi schema                                                                  |
+| `protocol.ts` | Wire format parsing and message type detection                                                                |
+| `schema.ts`   | 194 message/enum/struct definitions                                                                           |
 
 ### Sparse Field IDs
 
@@ -55,12 +55,12 @@ Figma's schema uses non-contiguous field IDs (e.g. 1, 2, 5, 10 with gaps). The k
 
 ## Supported Formats
 
-| Format | Import | Export |
-|--------|--------|--------|
-| `.fig` (Figma) | ✅ | ✅ |
-| `.svg` | Planned | Planned |
-| `.png` | Planned | Planned |
-| `.pdf` | — | Planned |
+| Format         | Import  | Export  |
+| -------------- | ------- | ------- |
+| `.fig` (Figma) | ✅      | ✅      |
+| `.svg`         | Planned | Planned |
+| `.png`         | Planned | Planned |
+| `.pdf`         | —       | Planned |
 
 ## Clipboard Format
 

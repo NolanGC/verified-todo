@@ -2,8 +2,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { createChecker } from 'vue-component-meta'
 import type { Loader } from 'vitepress'
+import { createChecker } from 'vue-component-meta'
 
 export interface SdkComponentPropMeta {
   name: string
@@ -73,7 +73,13 @@ export function readComponentMeta(source: string): SdkComponentMeta {
   const meta = checker.getComponentMeta(absoluteSource)
 
   return {
-    name: meta.name ?? source.split('/').at(-1)?.replace(/\.vue$/, '') ?? source,
+    name:
+      meta.name ??
+      source
+        .split('/')
+        .at(-1)
+        ?.replace(/\.vue$/, '') ??
+      source,
     source,
     props: meta.props
       .filter((prop) => !prop.global)

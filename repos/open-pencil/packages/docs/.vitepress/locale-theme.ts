@@ -1,20 +1,20 @@
+import type { DefaultTheme } from 'vitepress'
+
+import type { NavLabels, ProgrammableLabels, SidebarLabels } from './labels'
 import { sdkSidebar } from './sdk-sidebar'
 import {
   developmentSidebar,
   guideSidebar,
   programmableSidebar,
   referenceSidebar,
-  userGuideSidebar,
+  userGuideSidebar
 } from './sidebars'
-
-import type { NavLabels, ProgrammableLabels, SidebarLabels } from './labels'
-import type { DefaultTheme } from 'vitepress'
 
 export const localeThemeConfig = (
   prefix: string,
   nav: NavLabels,
   sidebar: SidebarLabels,
-  prog: ProgrammableLabels,
+  prog: ProgrammableLabels
 ): DefaultTheme.Config => ({
   nav: [
     { text: nav.guide, link: `${prefix}/guide/getting-started` },
@@ -23,7 +23,7 @@ export const localeThemeConfig = (
     { text: nav.sdk, link: `${prefix}/programmable/sdk/` },
     { text: nav.reference, link: `${prefix}/reference/keyboard-shortcuts` },
     { text: nav.development, link: `${prefix}/development/contributing` },
-    { text: nav.openApp, link: 'https://app.openpencil.dev' },
+    { text: nav.openApp, link: 'https://app.openpencil.dev' }
   ],
   sidebar: {
     [`${prefix}/user-guide/`]: userGuideSidebar(prefix, sidebar),
@@ -32,7 +32,7 @@ export const localeThemeConfig = (
     [`${prefix}/reference/`]: referenceSidebar(prefix, nav.reference),
     [`${prefix}/`]: [
       ...guideSidebar(prefix, sidebar),
-      ...developmentSidebar(prefix, nav.development),
-    ],
-  },
+      ...developmentSidebar(prefix, nav.development)
+    ]
+  }
 })

@@ -58,8 +58,8 @@ Innerhalb eines Auto-Layout-Frames können Sie ein Kind ziehen, um es unter Gesc
 
 ## Tastenkürzel
 
-| Aktion | Mac | Windows / Linux |
-|--------|-----|-----------------|
+| Aktion                 | Mac                      | Windows / Linux                 |
+| ---------------------- | ------------------------ | ------------------------------- |
 | Auto-Layout umschalten | <kbd>⇧</kbd><kbd>A</kbd> | <kbd>Shift</kbd> + <kbd>A</kbd> |
 
 ## CSS Grid

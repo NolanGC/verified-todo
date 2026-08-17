@@ -12,11 +12,14 @@ const SOURCE = `${DIR}source/design.fig`;
 const CLI = `${DIR}../repos/open-pencil/packages/cli/dist/index.mjs`;
 
 const requested = process.argv.slice(2);
-const targets = requested.length ? requested.filter((k) => k in VIEWPORTS) : Object.keys(VIEWPORTS);
+const targets = requested.length
+  ? requested.filter((k) => k in VIEWPORTS)
+  : Object.keys(VIEWPORTS);
 if (!targets.length) throw new Error("no fixtures found (VIEWPORTS is empty)");
 
 for (const key of targets) {
-  const found = await $`bun ${CLI} find ${SOURCE} --name ${key} --type FRAME --json`.text();
+  const found =
+    await $`bun ${CLI} find ${SOURCE} --name ${key} --type FRAME --json`.text();
   const matches = JSON.parse(found) as Array<{ id: string; name: string }>;
   const match = matches.find((m) => m.name === key);
   if (!match) throw new Error(`no frame named "${key}" in ${SOURCE}`);

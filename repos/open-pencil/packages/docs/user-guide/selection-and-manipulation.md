@@ -6,6 +6,7 @@ description: Selecting, moving, resizing, rotating, duplicating, and organizing 
 # Selection & Manipulation
 
 Select objects to move, resize, rotate, duplicate, and organize them on the canvas.
+
 ## Selecting
 
 - **Click** a node to select it (deselects everything else)
@@ -63,18 +64,18 @@ Drawing a section on the canvas automatically adopts overlapping sibling nodes a
 
 ## Keyboard Shortcuts
 
-| Action | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Select all | <kbd>⌘</kbd><kbd>A</kbd> | <kbd>Ctrl</kbd> + <kbd>A</kbd> |
-| Duplicate | <kbd>⌘</kbd><kbd>D</kbd> | <kbd>Ctrl</kbd> + <kbd>D</kbd> |
-| Duplicate + move | <kbd>⌥</kbd> + drag | <kbd>Alt</kbd> + drag |
-| Delete | <kbd>⌫</kbd> / Delete | <kbd>Backspace</kbd> / Delete |
-| Nudge 1 px | <kbd>Arrow keys</kbd> | Arrow keys |
-| Nudge 10 px | <kbd>⇧</kbd> + Arrow keys | <kbd>Shift</kbd> + <kbd>Arrow</kbd> keys |
-| Bring to front | ] | ] |
-| Send to back | [ | [ |
+| Action            | Mac                                  | Windows / Linux                                   |
+| ----------------- | ------------------------------------ | ------------------------------------------------- |
+| Select all        | <kbd>⌘</kbd><kbd>A</kbd>             | <kbd>Ctrl</kbd> + <kbd>A</kbd>                    |
+| Duplicate         | <kbd>⌘</kbd><kbd>D</kbd>             | <kbd>Ctrl</kbd> + <kbd>D</kbd>                    |
+| Duplicate + move  | <kbd>⌥</kbd> + drag                  | <kbd>Alt</kbd> + drag                             |
+| Delete            | <kbd>⌫</kbd> / Delete                | <kbd>Backspace</kbd> / Delete                     |
+| Nudge 1 px        | <kbd>Arrow keys</kbd>                | Arrow keys                                        |
+| Nudge 10 px       | <kbd>⇧</kbd> + Arrow keys            | <kbd>Shift</kbd> + <kbd>Arrow</kbd> keys          |
+| Bring to front    | ]                                    | ]                                                 |
+| Send to back      | [                                    | [                                                 |
 | Toggle visibility | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>H</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>H</kbd> |
-| Toggle lock | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>L</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>L</kbd> |
+| Toggle lock       | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>L</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>L</kbd> |
 
 ## Tips
 

@@ -1,6 +1,6 @@
 ---
 title: Edycja obiektów wektorowych
-description: "Jak edytować geometrię ścieżki wektorowej: punkty kontrolne, uchwyty Béziera, modyfikatory i akcje narzędzia Pióro w trybie edycji."
+description: 'Jak edytować geometrię ścieżki wektorowej: punkty kontrolne, uchwyty Béziera, modyfikatory i akcje narzędzia Pióro w trybie edycji.'
 ---
 
 # Edycja obiektów wektorowych
@@ -40,11 +40,11 @@ Aktywuje to edycję geometrii zaznaczonego wektora.
 
 ## Modyfikatory przeciągania uchwytów
 
-| Akcja | Mac | Windows / Linux |
-|-------|-----|-----------------|
-| Ciągły (gładki / ciągły) | <kbd>Cmd</kbd> + przeciągnij | <kbd>Ctrl</kbd> + przeciągnij |
-| Narożnikowy (niezależne uchwyty) | <kbd>Option</kbd> + przeciągnij | <kbd>Alt</kbd> + przeciągnij |
-| Blokada kierunku (tylko długość) | <kbd>Shift</kbd> + przeciągnij | <kbd>Shift</kbd> + przeciągnij |
+| Akcja                            | Mac                             | Windows / Linux                |
+| -------------------------------- | ------------------------------- | ------------------------------ |
+| Ciągły (gładki / ciągły)         | <kbd>Cmd</kbd> + przeciągnij    | <kbd>Ctrl</kbd> + przeciągnij  |
+| Narożnikowy (niezależne uchwyty) | <kbd>Option</kbd> + przeciągnij | <kbd>Alt</kbd> + przeciągnij   |
+| Blokada kierunku (tylko długość) | <kbd>Shift</kbd> + przeciągnij  | <kbd>Shift</kbd> + przeciągnij |
 
 ### Ciągły: <kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + przeciągnij
 

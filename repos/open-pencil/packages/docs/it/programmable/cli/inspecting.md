@@ -8,11 +8,13 @@ description: Esplora alberi di nodi, cerca per nome o tipo e analizza le proprie
 La CLI ti permette di esplorare file `.fig` senza aprire l'editor. Ogni comando funziona anche con l'app in esecuzione — basta omettere l'argomento del file.
 
 ::: tip Installazione
+
 ```sh
 npm install -g @open-pencil/cli
 # oppure
 brew install open-pencil/tap/open-pencil
 ```
+
 :::
 
 ## Informazioni sul Documento

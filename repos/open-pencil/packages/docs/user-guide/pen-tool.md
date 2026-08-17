@@ -6,6 +6,7 @@ description: Drawing vector paths with bezier curves using the pen tool in OpenP
 # Pen Tool
 
 The pen tool creates vector paths using a vector network data model, compatible with Figma's .fig format.
+
 ## Activating
 
 Press <kbd>P</kbd> to activate the pen tool.
@@ -32,10 +33,10 @@ Paths in OpenPencil use vector networks — a more flexible model than simple po
 
 ## Keyboard Shortcuts
 
-| Action | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Pen tool | <kbd>P</kbd> | <kbd>P</kbd> |
-| Commit open path | <kbd>Escape</kbd> | Escape |
+| Action           | Mac               | Windows / Linux |
+| ---------------- | ----------------- | --------------- |
+| Pen tool         | <kbd>P</kbd>      | <kbd>P</kbd>    |
+| Commit open path | <kbd>Escape</kbd> | Escape          |
 
 ## Tips
 

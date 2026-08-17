@@ -2,6 +2,7 @@
 title: Edición de texto
 description: Crear y editar texto con formato enriquecido en OpenPencil.
 ---
+
 # Edición de texto
 
 Crea nodos de texto y edítalos directamente en el lienzo con soporte completo de texto enriquecido.
@@ -18,12 +19,12 @@ El texto se renderiza directamente en el lienzo — no hay una capa de entrada d
 
 ## Navegación del cursor
 
-| Acción | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Izquierda/derecha | <kbd>←</kbd> / <kbd>→</kbd> | <kbd>←</kbd> / <kbd>→</kbd> |
-| Arriba/abajo | <kbd>↑</kbd> / <kbd>↓</kbd> | <kbd>↑</kbd> / <kbd>↓</kbd> |
-| Por palabra | <kbd>⌥</kbd><kbd>←</kbd> / <kbd>⌥</kbd><kbd>→</kbd> | <kbd>Ctrl</kbd> + <kbd>←</kbd> / <kbd>Ctrl</kbd> + <kbd>→</kbd> |
-| Inicio/fin de línea | <kbd>⌘</kbd><kbd>←</kbd> / <kbd>⌘</kbd><kbd>→</kbd> | <kbd>Home</kbd> / <kbd>End</kbd> |
+| Acción              | Mac                                                 | Windows / Linux                                                 |
+| ------------------- | --------------------------------------------------- | --------------------------------------------------------------- |
+| Izquierda/derecha   | <kbd>←</kbd> / <kbd>→</kbd>                         | <kbd>←</kbd> / <kbd>→</kbd>                                     |
+| Arriba/abajo        | <kbd>↑</kbd> / <kbd>↓</kbd>                         | <kbd>↑</kbd> / <kbd>↓</kbd>                                     |
+| Por palabra         | <kbd>⌥</kbd><kbd>←</kbd> / <kbd>⌥</kbd><kbd>→</kbd> | <kbd>Ctrl</kbd> + <kbd>←</kbd> / <kbd>Ctrl</kbd> + <kbd>→</kbd> |
+| Inicio/fin de línea | <kbd>⌘</kbd><kbd>←</kbd> / <kbd>⌘</kbd><kbd>→</kbd> | <kbd>Home</kbd> / <kbd>End</kbd>                                |
 
 Mantén <kbd>Shift</kbd> con cualquier tecla de movimiento para extender la selección.
 
@@ -31,10 +32,10 @@ Mantén <kbd>Shift</kbd> con cualquier tecla de movimiento para extender la sele
 
 Aplica formato al texto seleccionado, o alterna el estilo para todo el nodo cuando no hay selección.
 
-| Acción | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Negrita | <kbd>⌘</kbd><kbd>B</kbd> | <kbd>Ctrl</kbd> + <kbd>B</kbd> |
-| Cursiva | <kbd>⌘</kbd><kbd>I</kbd> | <kbd>Ctrl</kbd> + <kbd>I</kbd> |
+| Acción    | Mac                      | Windows / Linux                |
+| --------- | ------------------------ | ------------------------------ |
+| Negrita   | <kbd>⌘</kbd><kbd>B</kbd> | <kbd>Ctrl</kbd> + <kbd>B</kbd> |
+| Cursiva   | <kbd>⌘</kbd><kbd>I</kbd> | <kbd>Ctrl</kbd> + <kbd>I</kbd> |
 | Subrayado | <kbd>⌘</kbd><kbd>U</kbd> | <kbd>Ctrl</kbd> + <kbd>U</kbd> |
 
 El formato se aplica por carácter. Cuando escribes entre un segmento en negrita y uno regular, el nuevo texto hereda el estilo del segmento anterior.

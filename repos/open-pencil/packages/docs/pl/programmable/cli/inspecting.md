@@ -8,11 +8,13 @@ description: Przeglądaj drzewa węzłów, szukaj po nazwie lub typie i sprawdza
 CLI pozwala eksplorować pliki `.fig` bez otwierania edytora. Każde polecenie działa również na żywej aplikacji — wystarczy pominąć argument pliku.
 
 ::: tip Instalacja
+
 ```sh
 npm install -g @open-pencil/cli
 # lub
 brew install open-pencil/tap/open-pencil
 ```
+
 :::
 
 ## Informacje o dokumencie

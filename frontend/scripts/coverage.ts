@@ -25,9 +25,12 @@ for (const entry of MACHINES) {
   const orphanKeys = Object.keys(fills).filter((key) => !keys.includes(key));
   orphans += orphanKeys.length;
 
-  console.log(`\n${entry.title}: ${keys.length - missing.length}/${keys.length} filled`);
+  console.log(
+    `\n${entry.title}: ${keys.length - missing.length}/${keys.length} filled`,
+  );
   for (const key of missing) console.log(`  todo  ${key}`);
-  for (const key of orphanKeys) console.log(`  ORPHAN FILL (no such edge): ${key}`);
+  for (const key of orphanKeys)
+    console.log(`  ORPHAN FILL (no such edge): ${key}`);
 }
 
 let stale = 0;

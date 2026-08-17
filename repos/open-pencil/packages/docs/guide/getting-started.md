@@ -10,14 +10,13 @@ If you want to build on top of it instead of only using the default app, see the
 
 Pre-built binaries for macOS, Windows, and Linux are available on the [releases page](https://github.com/open-pencil/open-pencil/releases/latest).
 
-| Platform | Download |
-|----------|----------|
-| macOS (Apple Silicon) | `.dmg` (aarch64) |
-| macOS (Intel) | `.dmg` (x64) |
-| Windows (x64) | `.msi` / `.exe` |
-| Windows (ARM) | `.msi` / `.exe` |
-| Linux (x64) | `.AppImage` / `.deb` |
-
+| Platform              | Download             |
+| --------------------- | -------------------- |
+| macOS (Apple Silicon) | `.dmg` (aarch64)     |
+| macOS (Intel)         | `.dmg` (x64)         |
+| Windows (x64)         | `.msi` / `.exe`      |
+| Windows (ARM)         | `.msi` / `.exe`      |
+| Linux (x64)           | `.AppImage` / `.deb` |
 
 ## macOS via Homebrew
 
@@ -52,16 +51,16 @@ Opens the editor at `http://localhost:1420`.
 
 ## Available Scripts
 
-| Command | Description |
-|---------|-------------|
-| `bun run dev` | Dev server with HMR |
-| `bun run build` | Production build |
-| `bun run check` | Lint (oxlint) + typecheck (tsgo) |
-| `bun run test` | E2E visual regression (Playwright) |
-| `bun run test:update` | Regenerate screenshot baselines |
-| `bun run test:unit` | Unit tests (bun:test) |
-| `bun run docs:dev` | Documentation dev server |
-| `bun run docs:build` | Build documentation site |
+| Command               | Description                        |
+| --------------------- | ---------------------------------- |
+| `bun run dev`         | Dev server with HMR                |
+| `bun run build`       | Production build                   |
+| `bun run check`       | Lint (oxlint) + typecheck (tsgo)   |
+| `bun run test`        | E2E visual regression (Playwright) |
+| `bun run test:update` | Regenerate screenshot baselines    |
+| `bun run test:unit`   | Unit tests (bun:test)              |
+| `bun run docs:dev`    | Documentation dev server           |
+| `bun run docs:build`  | Build documentation site           |
 
 ## Desktop App (Tauri)
 

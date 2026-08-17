@@ -6,15 +6,16 @@ description: Creating rectangles, ellipses, lines, frames, sections, polygons, a
 # Drawing Shapes
 
 The bottom toolbar provides tools for creating shapes, frames, and sections. Select a tool, then click and drag on the canvas to draw.
+
 ## Toolbar Tools
 
-| Tool | Shortcut | Description |
-|------|----------|-------------|
-| Rectangle | <kbd>R</kbd> | Draws a rectangle |
-| Ellipse | <kbd>O</kbd> | Draws an ellipse |
-| Line | <kbd>L</kbd> | Draws a line |
-| Frame | <kbd>F</kbd> | Draws a frame (container for other nodes) |
-| Section | <kbd>S</kbd> | Draws a section (auto-adopts overlapping siblings) |
+| Tool      | Shortcut     | Description                                        |
+| --------- | ------------ | -------------------------------------------------- |
+| Rectangle | <kbd>R</kbd> | Draws a rectangle                                  |
+| Ellipse   | <kbd>O</kbd> | Draws an ellipse                                   |
+| Line      | <kbd>L</kbd> | Draws a line                                       |
+| Frame     | <kbd>F</kbd> | Draws a frame (container for other nodes)          |
+| Section   | <kbd>S</kbd> | Draws a section (auto-adopts overlapping siblings) |
 
 ## Shapes Flyout
 
@@ -82,13 +83,13 @@ Select the Frame tool to browse collapsible presets for phones, tablets, desktop
 
 ## Keyboard Shortcuts
 
-| Action | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Rectangle tool | <kbd>R</kbd> | <kbd>R</kbd> |
-| Ellipse tool | <kbd>O</kbd> | <kbd>O</kbd> |
-| Line tool | <kbd>L</kbd> | <kbd>L</kbd> |
-| Frame tool | <kbd>F</kbd> | <kbd>F</kbd> |
-| Section tool | <kbd>S</kbd> | <kbd>S</kbd> |
+| Action                     | Mac                     | Windows / Linux         |
+| -------------------------- | ----------------------- | ----------------------- |
+| Rectangle tool             | <kbd>R</kbd>            | <kbd>R</kbd>            |
+| Ellipse tool               | <kbd>O</kbd>            | <kbd>O</kbd>            |
+| Line tool                  | <kbd>L</kbd>            | <kbd>L</kbd>            |
+| Frame tool                 | <kbd>F</kbd>            | <kbd>F</kbd>            |
+| Section tool               | <kbd>S</kbd>            | <kbd>S</kbd>            |
 | Constrain to square/circle | <kbd>Shift</kbd> + drag | <kbd>Shift</kbd> + drag |
 
 ## Tips

@@ -23,18 +23,24 @@ export const composerMachine = Machine.define({
   states: {
     Idle: {
       on: {
-        SubmittedNewTodo: [when(titleIsPresent, "Saving", () => Saving({ draftTitle: "" }))],
+        SubmittedNewTodo: [
+          when(titleIsPresent, "Saving", () => Saving({ draftTitle: "" })),
+        ],
       },
     },
     Saving: {
       on: {
         CreatedTodo: to("Idle", () => Idle({ draftTitle: "" })),
-        FailedMutateTodo: to("Failed", ({ message }) => Failed({ draftTitle: "", error: message.error })),
+        FailedMutateTodo: to("Failed", ({ message }) =>
+          Failed({ draftTitle: "", error: message.error }),
+        ),
       },
     },
     Failed: {
       on: {
-        SubmittedNewTodo: [when(titleIsPresent, "Saving", () => Saving({ draftTitle: "" }))],
+        SubmittedNewTodo: [
+          when(titleIsPresent, "Saving", () => Saving({ draftTitle: "" })),
+        ],
       },
     },
   },

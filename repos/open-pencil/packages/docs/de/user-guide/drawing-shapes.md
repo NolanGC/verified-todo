@@ -9,13 +9,13 @@ Die untere Werkzeugleiste bietet Werkzeuge zum Erstellen von Formen, Frames und 
 
 ## Werkzeugleiste
 
-| Werkzeug | Kürzel | Beschreibung |
-|----------|--------|--------------|
-| Rechteck | <kbd>R</kbd> | Zeichnet ein Rechteck |
-| Ellipse | <kbd>O</kbd> | Zeichnet eine Ellipse |
-| Linie | <kbd>L</kbd> | Zeichnet eine Linie |
-| Frame | <kbd>F</kbd> | Zeichnet einen Frame (Container) |
-| Sektion | <kbd>S</kbd> | Zeichnet eine Sektion (übernimmt überlappende Geschwister) |
+| Werkzeug | Kürzel       | Beschreibung                                               |
+| -------- | ------------ | ---------------------------------------------------------- |
+| Rechteck | <kbd>R</kbd> | Zeichnet ein Rechteck                                      |
+| Ellipse  | <kbd>O</kbd> | Zeichnet eine Ellipse                                      |
+| Linie    | <kbd>L</kbd> | Zeichnet eine Linie                                        |
+| Frame    | <kbd>F</kbd> | Zeichnet einen Frame (Container)                           |
+| Sektion  | <kbd>S</kbd> | Zeichnet eine Sektion (übernimmt überlappende Geschwister) |
 
 ## Formen-Flyout
 
@@ -69,11 +69,11 @@ Verfügbar für Rechtecke, Frames, Komponenten und Instanzen. Jede Ecke einzeln 
 
 ## Tastenkürzel
 
-| Aktion | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Rechteck | <kbd>R</kbd> | <kbd>R</kbd> |
-| Ellipse | <kbd>O</kbd> | <kbd>O</kbd> |
-| Linie | <kbd>L</kbd> | <kbd>L</kbd> |
-| Frame | <kbd>F</kbd> | <kbd>F</kbd> |
-| Sektion | <kbd>S</kbd> | <kbd>S</kbd> |
+| Aktion                  | Mac                                  | Windows / Linux                      |
+| ----------------------- | ------------------------------------ | ------------------------------------ |
+| Rechteck                | <kbd>R</kbd>                         | <kbd>R</kbd>                         |
+| Ellipse                 | <kbd>O</kbd>                         | <kbd>O</kbd>                         |
+| Linie                   | <kbd>L</kbd>                         | <kbd>L</kbd>                         |
+| Frame                   | <kbd>F</kbd>                         | <kbd>F</kbd>                         |
+| Sektion                 | <kbd>S</kbd>                         | <kbd>S</kbd>                         |
 | Quadrat/Kreis erzwingen | <kbd>Shift</kbd> + <kbd>Ziehen</kbd> | <kbd>Shift</kbd> + <kbd>Ziehen</kbd> |

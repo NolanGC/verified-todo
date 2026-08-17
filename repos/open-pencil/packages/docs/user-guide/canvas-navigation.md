@@ -6,6 +6,7 @@ description: Panning, zooming, and the hand tool in OpenPencil.
 # Canvas Navigation
 
 The canvas is your infinite workspace. You can pan and zoom freely to navigate your design.
+
 ## Panning
 
 Move the visible area of the canvas without affecting any objects.
@@ -30,12 +31,12 @@ Pinch-to-zoom on UI panels (layers, properties) is prevented so it doesn't accid
 
 ## Keyboard Shortcuts
 
-| Action | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Pan | <kbd>Space</kbd> + drag | <kbd>Space</kbd> + drag |
-| Hand tool | <kbd>H</kbd> | <kbd>H</kbd> |
-| Zoom in | <kbd>⌘</kbd><kbd>+</kbd> | <kbd>Ctrl</kbd> + <kbd>+</kbd> |
-| Zoom out | <kbd>⌘</kbd><kbd>−</kbd> | <kbd>Ctrl</kbd> + <kbd>−</kbd> |
+| Action       | Mac                      | Windows / Linux                |
+| ------------ | ------------------------ | ------------------------------ |
+| Pan          | <kbd>Space</kbd> + drag  | <kbd>Space</kbd> + drag        |
+| Hand tool    | <kbd>H</kbd>             | <kbd>H</kbd>                   |
+| Zoom in      | <kbd>⌘</kbd><kbd>+</kbd> | <kbd>Ctrl</kbd> + <kbd>+</kbd> |
+| Zoom out     | <kbd>⌘</kbd><kbd>−</kbd> | <kbd>Ctrl</kbd> + <kbd>−</kbd> |
 | Zoom to 100% | <kbd>⌘</kbd><kbd>0</kbd> | <kbd>Ctrl</kbd> + <kbd>0</kbd> |
 
 ## Tips

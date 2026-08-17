@@ -16,14 +16,14 @@ description: Встроенный ИИ-ассистент с более чем 9
 
 ### Поддерживаемые провайдеры
 
-| Провайдер | Модели | Настройка |
-|-----------|--------|-----------|
-| **OpenRouter** | Claude, GPT-4, Gemini, DeepSeek и другие | Ключ API с [openrouter.ai](https://openrouter.ai) |
-| **Anthropic** | Claude 3.5 Sonnet, Claude 3 Opus и др. | Ключ API с [console.anthropic.com](https://console.anthropic.com) |
-| **OpenAI** | GPT-4o, GPT-4 и др. | Ключ API с [platform.openai.com](https://platform.openai.com) |
-| **Google AI** | Gemini 2.0, Gemini 1.5 и др. | Ключ API с [aistudio.google.dev](https://aistudio.google.dev) |
-| **Совместимый с OpenAI** | Любой эндпоинт с форматом API OpenAI | Собственный базовый URL + ключ. Поддержка переключения между API Completions и Responses. |
-| **Совместимый с Anthropic** | Любой эндпоинт с форматом API Anthropic | Собственный базовый URL + ключ |
+| Провайдер                   | Модели                                   | Настройка                                                                                 |
+| --------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------- |
+| **OpenRouter**              | Claude, GPT-4, Gemini, DeepSeek и другие | Ключ API с [openrouter.ai](https://openrouter.ai)                                         |
+| **Anthropic**               | Claude 3.5 Sonnet, Claude 3 Opus и др.   | Ключ API с [console.anthropic.com](https://console.anthropic.com)                         |
+| **OpenAI**                  | GPT-4o, GPT-4 и др.                      | Ключ API с [platform.openai.com](https://platform.openai.com)                             |
+| **Google AI**               | Gemini 2.0, Gemini 1.5 и др.             | Ключ API с [aistudio.google.dev](https://aistudio.google.dev)                             |
+| **Совместимый с OpenAI**    | Любой эндпоинт с форматом API OpenAI     | Собственный базовый URL + ключ. Поддержка переключения между API Completions и Responses. |
+| **Совместимый с Anthropic** | Любой эндпоинт с форматом API Anthropic  | Собственный базовый URL + ключ                                                            |
 
 Без сервера и подписки — ключ обращается напрямую к провайдеру. Запросы из браузера зависят от политики CORS провайдера, а надёжность потоковых вызовов инструментов различается между развёртываниями моделей. Измеренные результаты и воспроизводимые проверки приведены в англоязычном справочнике [совместимости BYOK-провайдеров и моделей](/programmable/byok-provider-compatibility).
 

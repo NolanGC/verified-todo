@@ -16,14 +16,14 @@ Presiona <kbd>⌘</kbd><kbd>J</kbd> (<kbd>Ctrl</kbd> + <kbd>J</kbd>) para abrir 
 
 ### Proveedores compatibles
 
-| Proveedor | Modelos | Configuración |
-|-----------|---------|---------------|
-| **OpenRouter** | Claude, GPT-4, Gemini, DeepSeek y otros | Clave API de [openrouter.ai](https://openrouter.ai) |
-| **Anthropic** | Claude 3.5 Sonnet, Claude 3 Opus, etc. | Clave API de [console.anthropic.com](https://console.anthropic.com) |
-| **OpenAI** | GPT-4o, GPT-4, etc. | Clave API de [platform.openai.com](https://platform.openai.com) |
-| **Google AI** | Gemini 2.0, Gemini 1.5, etc. | Clave API de [aistudio.google.dev](https://aistudio.google.dev) |
-| **Compatible con OpenAI** | Cualquier endpoint con formato de API OpenAI | URL base personalizada + clave. Admite alternancia entre API de Completions y Responses. |
-| **Compatible con Anthropic** | Cualquier endpoint con formato de API Anthropic | URL base personalizada + clave |
+| Proveedor                    | Modelos                                         | Configuración                                                                            |
+| ---------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| **OpenRouter**               | Claude, GPT-4, Gemini, DeepSeek y otros         | Clave API de [openrouter.ai](https://openrouter.ai)                                      |
+| **Anthropic**                | Claude 3.5 Sonnet, Claude 3 Opus, etc.          | Clave API de [console.anthropic.com](https://console.anthropic.com)                      |
+| **OpenAI**                   | GPT-4o, GPT-4, etc.                             | Clave API de [platform.openai.com](https://platform.openai.com)                          |
+| **Google AI**                | Gemini 2.0, Gemini 1.5, etc.                    | Clave API de [aistudio.google.dev](https://aistudio.google.dev)                          |
+| **Compatible con OpenAI**    | Cualquier endpoint con formato de API OpenAI    | URL base personalizada + clave. Admite alternancia entre API de Completions y Responses. |
+| **Compatible con Anthropic** | Cualquier endpoint con formato de API Anthropic | URL base personalizada + clave                                                           |
 
 Sin backend ni suscripción: tu clave se comunica directamente con el proveedor. Las solicitudes del navegador están sujetas a la política CORS del proveedor, y la fiabilidad de las llamadas a herramientas en streaming varía entre despliegues. Consulta la referencia en inglés sobre [compatibilidad de proveedores y modelos BYOK](/programmable/byok-provider-compatibility) para ver resultados medidos y pruebas reproducibles.
 

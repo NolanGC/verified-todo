@@ -25,15 +25,7 @@ const exportState = useExport()
 ## Базовый пример
 
 ```ts
-const {
-  settings,
-  nodeName,
-  scales,
-  formats,
-  addSetting,
-  updateScale,
-  updateFormat,
-} = useExport()
+const { settings, nodeName, scales, formats, addSetting, updateScale, updateFormat } = useExport()
 ```
 
 ## Практические примеры

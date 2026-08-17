@@ -31,13 +31,13 @@ description: Перемещение, масштабирование и инст�
 
 ## Сочетания клавиш
 
-| Действие | Mac | Windows / Linux |
-|----------|-----|-----------------|
-| Перемещение | <kbd>Space</kbd> + перетаскивание | Space + перетаскивание |
-| Инструмент «Рука» | <kbd>H</kbd> | <kbd>H</kbd> |
-| Увеличить | <kbd>⌘</kbd><kbd>+</kbd> | <kbd>Ctrl</kbd> + <kbd>+</kbd> |
-| Уменьшить | <kbd>⌘</kbd><kbd>−</kbd> | <kbd>Ctrl</kbd> + <kbd>−</kbd> |
-| Масштаб 100% | <kbd>⌘</kbd><kbd>0</kbd> | <kbd>Ctrl</kbd> + <kbd>0</kbd> |
+| Действие          | Mac                               | Windows / Linux                |
+| ----------------- | --------------------------------- | ------------------------------ |
+| Перемещение       | <kbd>Space</kbd> + перетаскивание | Space + перетаскивание         |
+| Инструмент «Рука» | <kbd>H</kbd>                      | <kbd>H</kbd>                   |
+| Увеличить         | <kbd>⌘</kbd><kbd>+</kbd>          | <kbd>Ctrl</kbd> + <kbd>+</kbd> |
+| Уменьшить         | <kbd>⌘</kbd><kbd>−</kbd>          | <kbd>Ctrl</kbd> + <kbd>−</kbd> |
+| Масштаб 100%      | <kbd>⌘</kbd><kbd>0</kbd>          | <kbd>Ctrl</kbd> + <kbd>0</kbd> |
 
 ## Советы
 

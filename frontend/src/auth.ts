@@ -72,71 +72,69 @@ const postJson = (payload: unknown): RequestInit => ({
 // authority; the localStorage copy only provides instant first paint.
 export const CheckSession = Command.define("CheckSession", {
   messages: [GotSession, FailedCheckSession],
-  execute:
-    authFetch("/api/auth/get-session").pipe(
-      Effect.map(({ body }) =>
-        GotSession({
-          maybeSession: Option.map(decodeUserPayload(body), toSession),
-        }),
-      ),
-      Effect.catch((error) =>
-        Effect.succeed(FailedCheckSession({ error: String(error) })),
-      ),
+  execute: authFetch("/api/auth/get-session").pipe(
+    Effect.map(({ body }) =>
+      GotSession({
+        maybeSession: Option.map(decodeUserPayload(body), toSession),
+      }),
     ),
+    Effect.catch((error) =>
+      Effect.succeed(FailedCheckSession({ error: String(error) })),
+    ),
+  ),
 });
 
 export const SignIn = Command.define("SignIn", {
   args: { email: S.String, password: S.String },
   messages: [SucceededAuth, FailedAuth],
   execute: ({ email, password }) =>
-  authFetch("/api/auth/sign-in/email", postJson({ email, password })).pipe(
-    Effect.map(({ response, body }) =>
-      Option.match(response.ok ? decodeUserPayload(body) : Option.none(), {
-        onNone: () =>
-          FailedAuth({
-            error: errorMessage(body, "Sign in failed."),
-          }),
-        onSome: (payload) => SucceededAuth({ session: toSession(payload) }),
-      }),
+    authFetch("/api/auth/sign-in/email", postJson({ email, password })).pipe(
+      Effect.map(({ response, body }) =>
+        Option.match(response.ok ? decodeUserPayload(body) : Option.none(), {
+          onNone: () =>
+            FailedAuth({
+              error: errorMessage(body, "Sign in failed."),
+            }),
+          onSome: (payload) => SucceededAuth({ session: toSession(payload) }),
+        }),
+      ),
+      Effect.catch((error) =>
+        Effect.succeed(FailedAuth({ error: String(error) })),
+      ),
     ),
-    Effect.catch((error) =>
-      Effect.succeed(FailedAuth({ error: String(error) })),
-    ),
-  ),
 });
 
 export const SignUp = Command.define("SignUp", {
   args: { name: S.String, email: S.String, password: S.String },
   messages: [SucceededAuth, FailedAuth],
   execute: ({ name, email, password }) =>
-  authFetch(
-    "/api/auth/sign-up/email",
-    postJson({ name, email, password }),
-  ).pipe(
-    Effect.map(({ response, body }) =>
-      Option.match(response.ok ? decodeUserPayload(body) : Option.none(), {
-        onNone: () =>
-          FailedAuth({
-            error: errorMessage(body, "Sign up failed."),
-          }),
-        onSome: (payload) => SucceededAuth({ session: toSession(payload) }),
-      }),
+    authFetch(
+      "/api/auth/sign-up/email",
+      postJson({ name, email, password }),
+    ).pipe(
+      Effect.map(({ response, body }) =>
+        Option.match(response.ok ? decodeUserPayload(body) : Option.none(), {
+          onNone: () =>
+            FailedAuth({
+              error: errorMessage(body, "Sign up failed."),
+            }),
+          onSome: (payload) => SucceededAuth({ session: toSession(payload) }),
+        }),
+      ),
+      Effect.catch((error) =>
+        Effect.succeed(FailedAuth({ error: String(error) })),
+      ),
     ),
-    Effect.catch((error) =>
-      Effect.succeed(FailedAuth({ error: String(error) })),
-    ),
-  ),
 });
 
 // Sign-out is best-effort: the client drops its state either way, and the
 // server-side session expires on its own if the request never lands.
 export const SignOut = Command.define("SignOut", {
   messages: [CompletedSignOut],
-  execute:
-    authFetch("/api/auth/sign-out", postJson({})).pipe(
-      Effect.ignore,
-      Effect.as(CompletedSignOut()),
-    ),
+  execute: authFetch("/api/auth/sign-out", postJson({})).pipe(
+    Effect.ignore,
+    Effect.as(CompletedSignOut()),
+  ),
 });
 
 // SESSION CACHE (localStorage)
@@ -163,9 +161,8 @@ export const SaveSession = Command.define("SaveSession", {
 
 export const ClearSession = Command.define("ClearSession", {
   messages: [CompletedSessionPersistence],
-  execute:
-    Effect.sync(() => localStorage.removeItem(SESSION_STORAGE_KEY)).pipe(
-      Effect.ignore,
-      Effect.as(CompletedSessionPersistence()),
-    ),
+  execute: Effect.sync(() => localStorage.removeItem(SESSION_STORAGE_KEY)).pipe(
+    Effect.ignore,
+    Effect.as(CompletedSessionPersistence()),
+  ),
 });

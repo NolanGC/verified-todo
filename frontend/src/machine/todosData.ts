@@ -21,7 +21,9 @@ export const todosDataMachine = Machine.define({
     Loading: {
       on: {
         GotTodos: to("Loaded", () => Loaded()),
-        FailedFetchTodos: to("Failed", ({ message }) => Failed({ error: message.error })),
+        FailedFetchTodos: to("Failed", ({ message }) =>
+          Failed({ error: message.error }),
+        ),
       },
     },
   },

@@ -40,11 +40,11 @@ La modification de géométrie est alors activée pour le vecteur sélectionné.
 
 ## Modificateurs de déplacement des poignées
 
-| Action | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Continu (Lisse / Continu) | <kbd>Cmd</kbd> + glisser | <kbd>Ctrl</kbd> + glisser |
-| Coin (poignées indépendantes) | <kbd>Option</kbd> + glisser | <kbd>Alt</kbd> + glisser |
-| Verrouillage de direction (longueur uniquement) | <kbd>Shift</kbd> + glisser | <kbd>Shift</kbd> + glisser |
+| Action                                          | Mac                         | Windows / Linux            |
+| ----------------------------------------------- | --------------------------- | -------------------------- |
+| Continu (Lisse / Continu)                       | <kbd>Cmd</kbd> + glisser    | <kbd>Ctrl</kbd> + glisser  |
+| Coin (poignées indépendantes)                   | <kbd>Option</kbd> + glisser | <kbd>Alt</kbd> + glisser   |
+| Verrouillage de direction (longueur uniquement) | <kbd>Shift</kbd> + glisser  | <kbd>Shift</kbd> + glisser |
 
 ### Continu : <kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + glisser
 

@@ -23,10 +23,10 @@ Premi <kbd>H</kbd> per attivare lo strumento mano. Passa a un altro strumento (e
 - **Gesto pinch** — pinch sul trackpad
 - Scorciatoie da tastiera — vedi tabella
 
-| Azione | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Panoramica | <kbd>Spazio</kbd> + trascinamento | Spazio + trascinamento |
-| Strumento mano | <kbd>H</kbd> | <kbd>H</kbd> |
-| Zoom avanti | <kbd>⌘</kbd><kbd>+</kbd> | <kbd>Ctrl</kbd> + <kbd>+</kbd> |
-| Zoom indietro | <kbd>⌘</kbd><kbd>−</kbd> | <kbd>Ctrl</kbd> + <kbd>−</kbd> |
-| Zoom 100% | <kbd>⌘</kbd><kbd>0</kbd> | <kbd>Ctrl</kbd> + <kbd>0</kbd> |
+| Azione         | Mac                               | Windows / Linux                |
+| -------------- | --------------------------------- | ------------------------------ |
+| Panoramica     | <kbd>Spazio</kbd> + trascinamento | Spazio + trascinamento         |
+| Strumento mano | <kbd>H</kbd>                      | <kbd>H</kbd>                   |
+| Zoom avanti    | <kbd>⌘</kbd><kbd>+</kbd>          | <kbd>Ctrl</kbd> + <kbd>+</kbd> |
+| Zoom indietro  | <kbd>⌘</kbd><kbd>−</kbd>          | <kbd>Ctrl</kbd> + <kbd>−</kbd> |
+| Zoom 100%      | <kbd>⌘</kbd><kbd>0</kbd>          | <kbd>Ctrl</kbd> + <kbd>0</kbd> |

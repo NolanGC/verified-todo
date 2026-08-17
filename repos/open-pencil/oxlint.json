@@ -1,16 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "import",
-    "unicorn",
-    "vue",
-    "promise",
-    "node"
-  ],
-  "jsPlugins": [
-    "./lint/plugin.js"
-  ],
+  "plugins": ["typescript", "import", "unicorn", "vue", "promise", "node"],
+  "jsPlugins": ["./lint/plugin.js"],
   "env": {
     "browser": true,
     "es2024": true
@@ -20,13 +11,7 @@
     "no-console": [
       "warn",
       {
-        "allow": [
-          "warn",
-          "error",
-          "debug",
-          "time",
-          "timeEnd"
-        ]
+        "allow": ["warn", "error", "debug", "time", "timeEnd"]
       }
     ],
     "eqeqeq": [
@@ -48,30 +33,18 @@
           },
           {
             "name": "node:module",
-            "importNames": [
-              "createRequire"
-            ],
+            "importNames": ["createRequire"],
             "message": "Use ESM imports or import.meta.resolve instead of createRequire/require."
           }
         ],
         "patterns": [
           {
-            "group": [
-              "@/engine/*"
-            ],
+            "group": ["@/engine/*"],
             "message": "Import from @open-pencil/core unless the module adds platform-specific logic.",
-            "allowImportNames": [
-              "loadFont",
-              "listFamilies",
-              "listFonts",
-              "preloadFonts"
-            ]
+            "allowImportNames": ["loadFont", "listFamilies", "listFonts", "preloadFonts"]
           },
           {
-            "group": [
-              "../../packages/*",
-              "../../../packages/*"
-            ],
+            "group": ["../../packages/*", "../../../packages/*"],
             "message": "Use the workspace package name (e.g. @open-pencil/core) instead of relative paths to packages/."
           }
         ]
@@ -416,19 +389,13 @@
   },
   "overrides": [
     {
-      "files": [
-        "src/**/*.ts",
-        "packages/*/src/**/*.ts"
-      ],
+      "files": ["src/**/*.ts", "packages/*/src/**/*.ts"],
       "rules": {
         "open-pencil/no-useless-pass-through-wrappers": "error"
       }
     },
     {
-      "files": [
-        "**/kiwi/schema-runtime/**",
-        "**/kiwi/src/schema-runtime/**"
-      ],
+      "files": ["**/kiwi/schema-runtime/**", "**/kiwi/src/schema-runtime/**"],
       "rules": {
         "typescript/no-explicit-any": "off",
         "typescript/no-non-null-assertion": "off",
@@ -445,18 +412,13 @@
       }
     },
     {
-      "files": [
-        "packages/cli/src/**",
-        "packages/mcp/src/**"
-      ],
+      "files": ["packages/cli/src/**", "packages/mcp/src/**"],
       "rules": {
         "no-console": "off"
       }
     },
     {
-      "files": [
-        "packages/cli/src/commands/**"
-      ],
+      "files": ["packages/cli/src/commands/**"],
       "rules": {
         "open-pencil/no-raw-console-format": "error"
       }
@@ -472,26 +434,19 @@
       }
     },
     {
-      "files": [
-        "scripts/**/*.ts",
-        "tools/**/*.ts"
-      ],
+      "files": ["scripts/**/*.ts", "tools/**/*.ts"],
       "rules": {
         "no-console": "off"
       }
     },
     {
-      "files": [
-        "packages/scene-graph/src/constants.ts"
-      ],
+      "files": ["packages/scene-graph/src/constants.ts"],
       "rules": {
         "open-pencil/no-hardcoded-color-constants": "off"
       }
     },
     {
-      "files": [
-        "packages/scene-graph/src/index.ts"
-      ],
+      "files": ["packages/scene-graph/src/index.ts"],
       "rules": {
         "open-pencil/no-direct-graph-emitter-subscriptions": "off"
       }
@@ -506,12 +461,7 @@
       }
     }
   ],
-  "ignorePatterns": [
-    "node_modules",
-    "dist",
-    "desktop",
-    "*.config.*"
-  ],
+  "ignorePatterns": ["node_modules", "dist", "desktop", "*.config.*"],
   "categories": {
     "correctness": "error"
   }

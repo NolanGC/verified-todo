@@ -2,6 +2,7 @@
 title: Eksportowanie
 description: Eksport obrazów (PNG, JPG, WEBP, SVG) i zarządzanie plikami .fig w OpenPencil.
 ---
+
 # Eksportowanie
 
 ## Eksport obrazów
@@ -15,29 +16,29 @@ Wybierz węzeł i użyj sekcji Eksport w panelu właściwości.
 
 ### Metody eksportu
 
-| Metoda | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Skrót klawiszowy | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>E</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>E</kbd> |
-| Menu kontekstowe | Prawy klik <kbd>→</kbd> Eksportuj… | Prawy klik <kbd>→</kbd> Eksportuj… |
-| Panel właściwości | Przycisk "Eksportuj" | Przycisk "Eksportuj" |
+| Metoda            | Mac                                  | Windows / Linux                                   |
+| ----------------- | ------------------------------------ | ------------------------------------------------- |
+| Skrót klawiszowy  | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>E</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>E</kbd> |
+| Menu kontekstowe  | Prawy klik <kbd>→</kbd> Eksportuj…   | Prawy klik <kbd>→</kbd> Eksportuj…                |
+| Panel właściwości | Przycisk "Eksportuj"                 | Przycisk "Eksportuj"                              |
 
 ## Kopiuj jako
 
 Menu kontekstowe **Kopiuj jako** oferuje dodatkowe formaty:
 
-| Action | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Kopiuj jako tekst | — | — |
-| Kopiuj jako SVG | — | — |
-| Kopiuj jako PNG | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>C</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>C</kbd> |
-| Kopiuj jako JSX | — | — |
+| Action            | Mac                                  | Windows / Linux                                   |
+| ----------------- | ------------------------------------ | ------------------------------------------------- |
+| Kopiuj jako tekst | —                                    | —                                                 |
+| Kopiuj jako SVG   | —                                    | —                                                 |
+| Kopiuj jako PNG   | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>C</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>C</kbd> |
+| Kopiuj jako JSX   | —                                    | —                                                 |
 
 ## Operacje na plikach .fig
 
-| Action | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Otwórz | <kbd>⌘</kbd><kbd>O</kbd> | <kbd>Ctrl</kbd> + <kbd>O</kbd> |
-| Zapisz | <kbd>⌘</kbd><kbd>S</kbd> | <kbd>Ctrl</kbd> + <kbd>S</kbd> |
+| Action      | Mac                                  | Windows / Linux                                   |
+| ----------- | ------------------------------------ | ------------------------------------------------- |
+| Otwórz      | <kbd>⌘</kbd><kbd>O</kbd>             | <kbd>Ctrl</kbd> + <kbd>O</kbd>                    |
+| Zapisz      | <kbd>⌘</kbd><kbd>S</kbd>             | <kbd>Ctrl</kbd> + <kbd>S</kbd>                    |
 | Zapisz jako | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>S</kbd> |
 
 Pliki eksportowane z OpenPencil można otwierać w Figmie i odwrotnie.

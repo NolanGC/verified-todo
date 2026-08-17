@@ -37,11 +37,11 @@ bun run docs:dev     # Dokumentation auf localhost:5173
 
 ### Werkzeuge
 
-| Werkzeug | Befehl | Zweck |
-|----------|--------|-------|
-| oxlint | `bun run lint` | Linting (Rust-basiert, schnell) |
-| oxfmt | `bun run format` | Code-Formatierung |
-| tsgo | `bun run typecheck` | Typprüfung (Go-basierter TypeScript-Prüfer) |
+| Werkzeug | Befehl              | Zweck                                       |
+| -------- | ------------------- | ------------------------------------------- |
+| oxlint   | `bun run lint`      | Linting (Rust-basiert, schnell)             |
+| oxfmt    | `bun run format`    | Code-Formatierung                           |
+| tsgo     | `bun run typecheck` | Typprüfung (Go-basierter TypeScript-Prüfer) |
 
 Alle Prüfungen ausführen:
 
@@ -71,20 +71,20 @@ Entwickler und KI-Agenten sollten `AGENTS.md` im Repo-Root lesen ([auf GitHub an
 
 Der Core-Engine-Quellcode lebt in `packages/core/src/`. App-spezifischer Editor-, Dokument-, KI-, Kollaborations-, Shell-, Demo- und Automatisierungscode liegt unter `src/app/*`; das Vue SDK verwaltet wiederverwendbaren Canvas- und Composable-Code unter `packages/vue/src/`.
 
-| Datei | Zweck |
-|-------|-------|
-| `packages/scene-graph/src/` | Szenengraph: Knoten, Variablen, Instanzen, Hit-Testing und Undo |
-| `packages/core/src/canvas/renderer.ts` | CanvasKit-Rendering-Pipeline |
-| `packages/core/src/layout/` | Yoga-Layout-Adapter |
-| `packages/core/src/clipboard.ts` | Figma-kompatible Zwischenablage |
-| `packages/core/src/vector/` | Vektornetzwerk-Modell |
-| `packages/kiwi/src/schema-runtime/` | Kiwi-Schema-Runtime und Binär-Codec |
-| `packages/fig/src/node-change/` | SceneGraph- und Figma-NodeChange-Konvertierung |
-| `packages/core/src/io/formats/fig/` | App-seitige .fig-Lese-/Schreiborchestrierung |
-| `packages/core/src/tools/` | Vereinheitlichte Werkzeugdefinitionen (KI, MCP, CLI) |
-| `packages/core/src/figma-api/` | Figma Plugin API-Implementierung |
-| `packages/mcp/src/server.ts` | MCP-Server-Factory |
-| `packages/cli/src/index.ts` | CLI-Einstiegspunkt |
-| `src/app/editor/session/create.ts` | Editor session assembly |
-| `packages/vue/src/canvas/CanvasRoot.vue` | Canvas-Rendering-Composable |
-| `src/app/shell/keyboard/use.ts` | Tastenkürzel-Behandlung |
+| Datei                                    | Zweck                                                           |
+| ---------------------------------------- | --------------------------------------------------------------- |
+| `packages/scene-graph/src/`              | Szenengraph: Knoten, Variablen, Instanzen, Hit-Testing und Undo |
+| `packages/core/src/canvas/renderer.ts`   | CanvasKit-Rendering-Pipeline                                    |
+| `packages/core/src/layout/`              | Yoga-Layout-Adapter                                             |
+| `packages/core/src/clipboard.ts`         | Figma-kompatible Zwischenablage                                 |
+| `packages/core/src/vector/`              | Vektornetzwerk-Modell                                           |
+| `packages/kiwi/src/schema-runtime/`      | Kiwi-Schema-Runtime und Binär-Codec                             |
+| `packages/fig/src/node-change/`          | SceneGraph- und Figma-NodeChange-Konvertierung                  |
+| `packages/core/src/io/formats/fig/`      | App-seitige .fig-Lese-/Schreiborchestrierung                    |
+| `packages/core/src/tools/`               | Vereinheitlichte Werkzeugdefinitionen (KI, MCP, CLI)            |
+| `packages/core/src/figma-api/`           | Figma Plugin API-Implementierung                                |
+| `packages/mcp/src/server.ts`             | MCP-Server-Factory                                              |
+| `packages/cli/src/index.ts`              | CLI-Einstiegspunkt                                              |
+| `src/app/editor/session/create.ts`       | Editor session assembly                                         |
+| `packages/vue/src/canvas/CanvasRoot.vue` | Canvas-Rendering-Composable                                     |
+| `src/app/shell/keyboard/use.ts`          | Tastenkürzel-Behandlung                                         |

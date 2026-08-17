@@ -2,6 +2,7 @@
 title: Mise en page auto
 description: Layout flex et grille dans OpenPencil — direction, espacement, padding, alignement, dimensionnement et tracks CSS Grid.
 ---
+
 # Mise en page auto
 
 La mise en page auto positionne automatiquement les enfants dans un cadre. Deux modes sont pris en charge : **flex** (flux horizontal/vertical) et **grille** (lignes et colonnes avec dimensionnement de pistes).
@@ -9,18 +10,22 @@ La mise en page auto positionne automatiquement les enfants dans un cadre. Deux 
 <kbd>⇧</kbd><kbd>A</kbd> pour activer/désactiver ou envelopper la sélection.
 
 ## Direction
+
 - **Horizontale** — de gauche à droite
 - **Verticale** — de haut en bas
 - **Retour à la ligne** — retour quand l'espace manque
 
 ## Espacement
+
 **Gap** entre enfants adjacents. **Padding** entre bord du cadre et enfants.
 
 ## Alignement
+
 - **Axe principal (Justify) :** début, centre, fin, espace entre
 - **Axe transversal (Align) :** début, centre, fin, étirer
 
 ## Dimensionnement enfants
+
 - **Fixe** — largeur/hauteur explicite
 - **Remplir** — s'étend dans l'espace disponible
 - **Ajuster** — se réduit au contenu

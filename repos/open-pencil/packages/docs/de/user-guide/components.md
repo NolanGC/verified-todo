@@ -57,19 +57,19 @@ Komponenten und Instanzen sind opake Container — Klicken wählt die Komponente
 
 ## Visuelles Erscheinungsbild
 
-| Element | Darstellung |
-|---------|------------|
-| Komponenten-Label | Lila mit Diamant-Symbol |
-| Instanz-Label | Lila mit Diamant-Symbol |
-| Komponenten-Set-Rand | Gestrichelt lila |
+| Element              | Darstellung             |
+| -------------------- | ----------------------- |
+| Komponenten-Label    | Lila mit Diamant-Symbol |
+| Instanz-Label        | Lila mit Diamant-Symbol |
+| Komponenten-Set-Rand | Gestrichelt lila        |
 
 ## Tastenkürzel
 
-| Aktion | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Komponente erstellen | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd> | Strg + <kbd>Alt</kbd> + <kbd>K</kbd> |
+| Aktion                    | Mac                                  | Windows / Linux                        |
+| ------------------------- | ------------------------------------ | -------------------------------------- |
+| Komponente erstellen      | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd> | Strg + <kbd>Alt</kbd> + <kbd>K</kbd>   |
 | Komponenten-Set erstellen | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>K</kbd> | <kbd>Shift</kbd> + <kbd>Strg</kbd> + K |
-| Instanz lösen | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd> | Strg + <kbd>Alt</kbd> + <kbd>B</kbd> |
+| Instanz lösen             | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd> | Strg + <kbd>Alt</kbd> + <kbd>B</kbd>   |
 
 ## Tipps
 

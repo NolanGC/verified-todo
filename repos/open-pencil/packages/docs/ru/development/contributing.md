@@ -40,11 +40,11 @@ bun run docs:dev     # Документация на localhost:5173
 
 ### Инструменты
 
-| Инструмент | Команда | Назначение |
-|------------|---------|------------|
-| oxlint | `bun run lint` | Линтинг (на Rust, быстрый) |
-| oxfmt | `bun run format` | Форматирование кода |
-| tsgo | `bun run typecheck` | Проверка типов (TypeScript-чекер на Go) |
+| Инструмент | Команда             | Назначение                              |
+| ---------- | ------------------- | --------------------------------------- |
+| oxlint     | `bun run lint`      | Линтинг (на Rust, быстрый)              |
+| oxfmt      | `bun run format`    | Форматирование кода                     |
+| tsgo       | `bun run typecheck` | Проверка типов (TypeScript-чекер на Go) |
 
 Запуск всех проверок:
 
@@ -74,23 +74,23 @@ bun run check
 
 Исходники core-движка находятся в `packages/core/src/`. Код приложения для редактора, документов, AI, коллаборации, shell, демо и автоматизации живёт в `src/app/*`; Vue SDK содержит переиспользуемый canvas/composable-код в `packages/vue/src/`.
 
-| Файл | Назначение |
-|------|------------|
-| `packages/scene-graph/src/` | Граф сцены: узлы, переменные, экземпляры, проверка попадания и отмена |
-| `packages/core/src/canvas/renderer.ts` | Конвейер отрисовки CanvasKit |
-| `packages/core/src/layout/` | Адаптер компоновки Yoga |
-| `packages/core/src/clipboard.ts` | Figma-совместимый буфер обмена |
-| `packages/core/src/vector/` | Модель векторных сетей |
-| `packages/core/src/io/formats/raster/render.ts` | Внеэкранный экспорт изображений (PNG/JPG/WEBP) |
-| `packages/kiwi/src/schema-runtime/` | Среда схемы и бинарный кодек Kiwi |
-| `packages/fig/src/node-change/` | Преобразование SceneGraph и Figma NodeChange |
-| `packages/core/src/io/formats/fig/` | Оркестрация чтения и записи .fig для приложения |
-| `packages/cli/src/index.ts` | Точка входа CLI |
-| `packages/core/src/tools/` | Унифицированные определения инструментов по доменам (read, create, modify, structure, variables, vector, analyze) |
-| `packages/core/src/figma-api/` | Реализация Figma Plugin API |
-| `packages/mcp/src/server.ts` | Фабрика MCP-сервера |
-| `packages/cli/src/commands/` | Команды CLI (info, tree, find, export, eval, analyze) |
-| `src/app/editor/session/create.ts` | Editor session assembly |
-| `packages/vue/src/canvas/CanvasRoot.vue` | Composable отрисовки холста |
-| `packages/vue/src/canvas/useCanvasInput.ts` | Обработка ввода мышью/тачем |
-| `src/app/shell/keyboard/use.ts` | Обработка сочетаний клавиш |
+| Файл                                            | Назначение                                                                                                        |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `packages/scene-graph/src/`                     | Граф сцены: узлы, переменные, экземпляры, проверка попадания и отмена                                             |
+| `packages/core/src/canvas/renderer.ts`          | Конвейер отрисовки CanvasKit                                                                                      |
+| `packages/core/src/layout/`                     | Адаптер компоновки Yoga                                                                                           |
+| `packages/core/src/clipboard.ts`                | Figma-совместимый буфер обмена                                                                                    |
+| `packages/core/src/vector/`                     | Модель векторных сетей                                                                                            |
+| `packages/core/src/io/formats/raster/render.ts` | Внеэкранный экспорт изображений (PNG/JPG/WEBP)                                                                    |
+| `packages/kiwi/src/schema-runtime/`             | Среда схемы и бинарный кодек Kiwi                                                                                 |
+| `packages/fig/src/node-change/`                 | Преобразование SceneGraph и Figma NodeChange                                                                      |
+| `packages/core/src/io/formats/fig/`             | Оркестрация чтения и записи .fig для приложения                                                                   |
+| `packages/cli/src/index.ts`                     | Точка входа CLI                                                                                                   |
+| `packages/core/src/tools/`                      | Унифицированные определения инструментов по доменам (read, create, modify, structure, variables, vector, analyze) |
+| `packages/core/src/figma-api/`                  | Реализация Figma Plugin API                                                                                       |
+| `packages/mcp/src/server.ts`                    | Фабрика MCP-сервера                                                                                               |
+| `packages/cli/src/commands/`                    | Команды CLI (info, tree, find, export, eval, analyze)                                                             |
+| `src/app/editor/session/create.ts`              | Editor session assembly                                                                                           |
+| `packages/vue/src/canvas/CanvasRoot.vue`        | Composable отрисовки холста                                                                                       |
+| `packages/vue/src/canvas/useCanvasInput.ts`     | Обработка ввода мышью/тачем                                                                                       |
+| `src/app/shell/keyboard/use.ts`                 | Обработка сочетаний клавиш                                                                                        |

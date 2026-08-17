@@ -1,6 +1,6 @@
 ---
 title: Vector Object Editing
-description: "How to edit vector path geometry: anchors, bezier handles, modifiers, and Pen tool actions in edit mode."
+description: 'How to edit vector path geometry: anchors, bezier handles, modifiers, and Pen tool actions in edit mode.'
 ---
 
 # Vector Object Editing
@@ -40,11 +40,11 @@ This activates geometry editing for the selected vector.
 
 ## Handle Drag Modifiers
 
-| Action | Mac | Windows / Linux |
-|----------|-----|-----------------|
-| Continuous (Smooth / Continuous) | <kbd>Cmd</kbd> + drag | <kbd>Ctrl</kbd> + drag |
-| Corner (Independent handles) | <kbd>Option</kbd> + drag | <kbd>Alt</kbd> + drag |
-| Direction lock (length only) | <kbd>Shift</kbd> + drag | <kbd>Shift</kbd> + drag |
+| Action                           | Mac                      | Windows / Linux         |
+| -------------------------------- | ------------------------ | ----------------------- |
+| Continuous (Smooth / Continuous) | <kbd>Cmd</kbd> + drag    | <kbd>Ctrl</kbd> + drag  |
+| Corner (Independent handles)     | <kbd>Option</kbd> + drag | <kbd>Alt</kbd> + drag   |
+| Direction lock (length only)     | <kbd>Shift</kbd> + drag  | <kbd>Shift</kbd> + drag |
 
 ### Continuous: <kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + drag
 

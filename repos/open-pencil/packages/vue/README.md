@@ -26,7 +26,7 @@ import { provideEditor } from '@open-pencil/vue'
 
 const editor = createEditor({
   width: 1200,
-  height: 800,
+  height: 800
 })
 
 editor.createShape('RECTANGLE', 100, 100, 200, 150)

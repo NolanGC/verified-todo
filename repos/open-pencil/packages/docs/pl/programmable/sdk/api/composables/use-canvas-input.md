@@ -23,13 +23,7 @@ Obsługuje zagadnienia interakcji takie jak:
 Ten kompozyt jest zazwyczaj parowany z `useCanvas()` i pomocnikami testów trafień z renderera.
 
 ```ts
-useCanvasInput(
-  canvasRef,
-  editor,
-  hitTestSectionTitle,
-  hitTestComponentLabel,
-  hitTestFrameTitle,
-)
+useCanvasInput(canvasRef, editor, hitTestSectionTitle, hitTestComponentLabel, hitTestFrameTitle)
 ```
 
 ## Podstawowy przykład
@@ -42,7 +36,7 @@ useCanvasInput(
   editor,
   canvas.hitTestSectionTitle,
   canvas.hitTestComponentLabel,
-  canvas.hitTestFrameTitle,
+  canvas.hitTestFrameTitle
 )
 ```
 
@@ -59,7 +53,7 @@ useCanvasInput(
   hitTestFrameTitle,
   (cx, cy) => {
     console.log(cx, cy)
-  },
+  }
 )
 ```
 

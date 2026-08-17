@@ -10,7 +10,10 @@ import * as VirtualList from "@foldkit/ui/virtualList";
 
 import { TODO_ROW_HEIGHT_PX } from "../../src/main";
 
-export const measuredTodoList = (id: string, containerHeight = 600): VirtualList.Model => ({
+export const measuredTodoList = (
+  id: string,
+  containerHeight = 600,
+): VirtualList.Model => ({
   ...VirtualList.init({ id, rowHeightPx: TODO_ROW_HEIGHT_PX }),
   measurement: { _tag: "Measured", containerHeight },
 });

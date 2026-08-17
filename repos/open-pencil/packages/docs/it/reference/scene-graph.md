@@ -45,12 +45,12 @@ The editor state tracks `hoveredNodeId` — the node currently under the cursor.
 
 The system uses Figma's **inverse command** pattern. Each undo entry contains the forward changes and their automatically-computed inverse:
 
-| Operation | Forward | Inverse |
-|-----------|---------|---------|
-| Create node | `{guid, phase: CREATED, ...props}` | `{guid, phase: REMOVED}` |
-| Delete node | `{guid, phase: REMOVED}` | `{guid, phase: CREATED, ...allProps}` |
-| Change prop | `{guid, fill: "#F00"}` | `{guid, fill: "#00F"}` |
-| Move node | `{guid, parentIndex: newParent}` | `{guid, parentIndex: oldParent}` |
+| Operation   | Forward                            | Inverse                               |
+| ----------- | ---------------------------------- | ------------------------------------- |
+| Create node | `{guid, phase: CREATED, ...props}` | `{guid, phase: REMOVED}`              |
+| Delete node | `{guid, phase: REMOVED}`           | `{guid, phase: CREATED, ...allProps}` |
+| Change prop | `{guid, fill: "#F00"}`             | `{guid, fill: "#00F"}`                |
+| Move node   | `{guid, parentIndex: newParent}`   | `{guid, parentIndex: oldParent}`      |
 
 Before applying any change, affected fields are snapshotted. The snapshot becomes the inverse.
 
@@ -60,18 +60,18 @@ Before applying any change, affected fields are snapshotted. The snapshot become
 
 Figma's auto-layout properties map to Yoga flexbox:
 
-| Figma Property | Yoga Equivalent |
-|---|---|
-| `stackMode: HORIZONTAL` | `flexDirection: row` |
-| `stackMode: VERTICAL` | `flexDirection: column` |
-| `stackSpacing` | `gap` |
-| `stackPadding` | `padding` |
-| `stackJustify: MIN/CENTER/MAX/SPACE_BETWEEN` | `justifyContent` |
-| `stackCounterAlign` | `alignItems` |
-| `stackPrimarySizing: FIXED/HUG/FILL` | width/height + flex-grow |
-| `stackChildPrimaryGrow` | `flexGrow` |
-| `stackChildAlignSelf` | `alignSelf` |
-| `stackPositioning: ABSOLUTE` | `position: absolute` |
+| Figma Property                               | Yoga Equivalent          |
+| -------------------------------------------- | ------------------------ |
+| `stackMode: HORIZONTAL`                      | `flexDirection: row`     |
+| `stackMode: VERTICAL`                        | `flexDirection: column`  |
+| `stackSpacing`                               | `gap`                    |
+| `stackPadding`                               | `padding`                |
+| `stackJustify: MIN/CENTER/MAX/SPACE_BETWEEN` | `justifyContent`         |
+| `stackCounterAlign`                          | `alignItems`             |
+| `stackPrimarySizing: FIXED/HUG/FILL`         | width/height + flex-grow |
+| `stackChildPrimaryGrow`                      | `flexGrow`               |
+| `stackChildAlignSelf`                        | `alignSelf`              |
+| `stackPositioning: ABSOLUTE`                 | `position: absolute`     |
 
 ## Hit Testing
 

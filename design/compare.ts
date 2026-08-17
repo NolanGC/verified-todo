@@ -5,10 +5,10 @@
 //   bun design/compare.ts <key> [key...]     # specific frames
 import { $ } from "bun";
 
+import { fileUrl, screenshotAll, type Shot } from "./screenshot";
+
 const DIR = new URL(".", import.meta.url).pathname;
 const FRONTEND = new URL("../frontend/", import.meta.url).pathname;
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const fileUrl = (p: string) => `file://${p}`;
 
 const specDir = `${DIR}out/spec/`;
 const appDir = `${DIR}out/app/`;
@@ -29,42 +29,83 @@ const AE_TOLERANCE_PCT = 0.3;
 
 const { VIEWPORTS } = await import("./render.ts");
 const requested = process.argv.slice(2);
-const targets = requested.length ? requested.filter((k) => k in VIEWPORTS) : Object.keys(VIEWPORTS);
+const targets = requested.length
+  ? requested.filter((k) => k in VIEWPORTS)
+  : Object.keys(VIEWPORTS);
 if (!targets.length) throw new Error("no fixtures found (VIEWPORTS is empty)");
 
 await $`rm -rf ${pxDir}`.quiet();
 await $`mkdir -p ${pxDir}`;
 
-let failed = 0;
-for (const key of targets) {
-  await $`bun ${DIR}render.ts ${key}`;
-  await $`bun ${FRONTEND}scripts/render-app.ts ${key}`;
+// Every stage here is batched across frames rather than run per frame, because
+// each one is dominated by a fixed startup cost paid per invocation: `bun`
+// process spawn, the app render script's module graph, and above all Chrome's
+// ~3s cold start. Batching leaves that cost paid once per run instead of once
+// per frame, which is what makes this scale to more fixtures.
+await Promise.all([
+  $`bun ${DIR}render.ts ${targets}`,
+  $`bun ${FRONTEND}scripts/render-app.ts ${targets}`,
+]);
 
+const shots: Shot[] = targets.flatMap((key): Shot[] => {
   const { width, height } = VIEWPORTS[key];
-  const shot = (htmlPath: string, pngPath: string) =>
-    $`${CHROME} --headless --disable-gpu --force-device-scale-factor=1 --hide-scrollbars --window-size=${width},${height} --screenshot=${pngPath} ${fileUrl(htmlPath)}`.quiet();
-  await shot(`${specDir}${key}.html`, `${pxDir}spec-${key}.png`);
-  await shot(`${appDir}${key}.html`, `${pxDir}app-${key}.png`);
+  return [
+    {
+      url: fileUrl(`${specDir}${key}.html`),
+      out: `${pxDir}spec-${key}.png`,
+      width,
+      height,
+    },
+    {
+      url: fileUrl(`${appDir}${key}.html`),
+      out: `${pxDir}app-${key}.png`,
+      width,
+      height,
+    },
+  ];
+});
+await screenshotAll(shots);
 
-  // -metric writes "SSE (count)" to stderr; the parenthesised count is AE.
-  // ImageMagick switches to scientific notation (e.g. "1.296e+06") once the
-  // count is large, so the pattern must accept that, not just plain digits —
-  // a failed match must throw, never silently default to a false "0px".
-  const { stderr } = await $`compare -metric AE ${pxDir}spec-${key}.png ${pxDir}app-${key}.png null:`.nothrow();
-  const compareOutput = stderr.toString().trim();
-  const aeMatch = compareOutput.match(/\(([\d.]+(?:e[+-]?\d+)?)\)/);
-  if (!aeMatch) throw new Error(`could not parse AE from compare output: ${compareOutput}`);
-  const ae = Number(aeMatch[1]);
+const results = await Promise.all(
+  targets.map(async (key) => {
+    const { width, height } = VIEWPORTS[key];
 
-  // Diff image: differing pixels highlighted, so you can see where they are.
-  await $`compare ${pxDir}spec-${key}.png ${pxDir}app-${key}.png ${pxDir}diff-${key}.png`.quiet().nothrow();
+    // -metric writes "SSE (count)" to stderr; the parenthesised count is AE.
+    // ImageMagick switches to scientific notation (e.g. "1.296e+06") once the
+    // count is large, so the pattern must accept that, not just plain digits —
+    // a failed match must throw, never silently default to a false "0px".
+    const { stderr } =
+      await $`compare -metric AE ${pxDir}spec-${key}.png ${pxDir}app-${key}.png null:`
+        .nothrow()
+        .quiet();
+    const compareOutput = stderr.toString().trim();
+    const aeMatch = compareOutput.match(/\(([\d.]+(?:e[+-]?\d+)?)\)/);
+    if (!aeMatch)
+      throw new Error(
+        `could not parse AE from compare output: ${compareOutput}`,
+      );
+    const ae = Number(aeMatch[1]);
 
-  const pct = (100 * ae) / (width * height);
-  const pass = pct <= AE_TOLERANCE_PCT;
+    // Diff image: differing pixels highlighted, so you can see where they are.
+    await $`compare ${pxDir}spec-${key}.png ${pxDir}app-${key}.png ${pxDir}diff-${key}.png`
+      .quiet()
+      .nothrow();
+
+    const pct = (100 * ae) / (width * height);
+    return { key, ae, pct, pass: pct <= AE_TOLERANCE_PCT };
+  }),
+);
+
+let failed = 0;
+for (const { key, ae, pct, pass } of results) {
   console.log(`${key}: ${ae}px (${pct.toFixed(2)}%) ${pass ? "PASS" : "FAIL"}`);
   if (!pass) failed++;
 }
 
 console.log(`\nOutputs (overwritten each run): ${pxDir}`);
-console.log(failed ? `${failed} frame(s) differ` : "all frames match their OpenPencil specs");
+console.log(
+  failed
+    ? `${failed} frame(s) differ`
+    : "all frames match their OpenPencil specs",
+);
 process.exit(failed ? 1 : 0);

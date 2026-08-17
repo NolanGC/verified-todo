@@ -2,6 +2,7 @@
 title: Auto-layout
 description: Layout flex e griglia in OpenPencil — direzione, spaziatura, padding, allineamento, dimensionamento e track CSS Grid.
 ---
+
 # Auto-layout
 
 L'auto-layout posiziona i figli automaticamente all'interno di un frame. Supporta due modalità: **flex** (flusso orizzontale/verticale) e **griglia** (righe e colonne con dimensionamento dei track).
@@ -9,23 +10,28 @@ L'auto-layout posiziona i figli automaticamente all'interno di un frame. Support
 <kbd>⇧</kbd><kbd>A</kbd> per attivare/disattivare o avvolgere la selezione in un frame auto-layout.
 
 ## Direzione
+
 - **Orizzontale** — da sinistra a destra
 - **Verticale** — dall'alto in basso
 - **A capo** — va a capo quando lo spazio finisce
 
 ## Spaziatura
+
 **Gap** tra figli adiacenti. **Padding** tra bordo del frame e figli (uniforme o per lato).
 
 ## Allineamento
+
 - **Asse principale (Justify):** inizio, centro, fine, spazio tra
 - **Asse trasversale (Align):** inizio, centro, fine, estendi
 
 ## Dimensionamento figli
+
 - **Fisso** — larghezza/altezza esplicita
 - **Riempi** — si estende nello spazio disponibile
 - **Adatta** — si restringe al contenuto
 
 ## Riordino per trascinamento
+
 Trascina un figlio per riordinarlo, con indicatore visuale di inserimento.
 
 ## CSS Grid

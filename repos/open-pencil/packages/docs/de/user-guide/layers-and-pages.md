@@ -68,6 +68,6 @@ KI-Chat-Interface (auch mit <kbd>⌘</kbd><kbd>J</kbd> umschaltbar).
 
 ## Tastenkürzel
 
-| Aktion | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| KI-Chat umschalten | <kbd>⌘</kbd><kbd>J</kbd> | Strg + J |
+| Aktion             | Mac                      | Windows / Linux |
+| ------------------ | ------------------------ | --------------- |
+| KI-Chat umschalten | <kbd>⌘</kbd><kbd>J</kbd> | Strg + J        |

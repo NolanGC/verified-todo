@@ -22,10 +22,10 @@ Appuyez sur <kbd>H</kbd> pour activer l'outil main. Changez d'outil (ex. **V**) 
 - <kbd>Ctrl</kbd> + molette (ou <kbd>⌘</kbd> + molette sur Mac) — zoom avant/arrière
 - **Geste de pincement** — pincez sur le trackpad
 
-| Action | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Panoramique | <kbd>Espace</kbd> + glisser | Espace + glisser |
-| Outil main | <kbd>H</kbd> | <kbd>H</kbd> |
-| Zoom avant | <kbd>⌘</kbd><kbd>+</kbd> | <kbd>Ctrl</kbd> + <kbd>+</kbd> |
-| Zoom arrière | <kbd>⌘</kbd><kbd>−</kbd> | <kbd>Ctrl</kbd> + <kbd>−</kbd> |
-| Zoom 100% | <kbd>⌘</kbd><kbd>0</kbd> | <kbd>Ctrl</kbd> + <kbd>0</kbd> |
+| Action       | Mac                         | Windows / Linux                |
+| ------------ | --------------------------- | ------------------------------ |
+| Panoramique  | <kbd>Espace</kbd> + glisser | Espace + glisser               |
+| Outil main   | <kbd>H</kbd>                | <kbd>H</kbd>                   |
+| Zoom avant   | <kbd>⌘</kbd><kbd>+</kbd>    | <kbd>Ctrl</kbd> + <kbd>+</kbd> |
+| Zoom arrière | <kbd>⌘</kbd><kbd>−</kbd>    | <kbd>Ctrl</kbd> + <kbd>−</kbd> |
+| Zoom 100%    | <kbd>⌘</kbd><kbd>0</kbd>    | <kbd>Ctrl</kbd> + <kbd>0</kbd> |

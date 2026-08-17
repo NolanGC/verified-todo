@@ -64,18 +64,18 @@ description: Выделение, перемещение, изменение ра
 
 ## Сочетания клавиш
 
-| Действие | Mac | Windows / Linux |
-|----------|-----|-----------------|
-| Выделить всё | <kbd>⌘</kbd><kbd>A</kbd> | <kbd>Ctrl</kbd> + <kbd>A</kbd> |
-| Дублировать | <kbd>⌘</kbd><kbd>D</kbd> | <kbd>Ctrl</kbd> + <kbd>D</kbd> |
-| Дублировать + переместить | <kbd>⌥</kbd> + перетаскивание | Alt + перетаскивание |
-| Удалить | <kbd>⌫</kbd> / Delete | <kbd>Backspace</kbd> / Delete |
-| Сдвиг на 1 px | Клавиши-стрелки | Клавиши-стрелки |
-| Сдвиг на 10 px | <kbd>⇧</kbd> + стрелки | Shift + стрелки |
-| На передний план | ] | ] |
-| На задний план | [ | [ |
-| Переключить видимость | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>H</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>H</kbd> |
-| Переключить блокировку | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>L</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>L</kbd> |
+| Действие                  | Mac                                  | Windows / Linux                                   |
+| ------------------------- | ------------------------------------ | ------------------------------------------------- |
+| Выделить всё              | <kbd>⌘</kbd><kbd>A</kbd>             | <kbd>Ctrl</kbd> + <kbd>A</kbd>                    |
+| Дублировать               | <kbd>⌘</kbd><kbd>D</kbd>             | <kbd>Ctrl</kbd> + <kbd>D</kbd>                    |
+| Дублировать + переместить | <kbd>⌥</kbd> + перетаскивание        | Alt + перетаскивание                              |
+| Удалить                   | <kbd>⌫</kbd> / Delete                | <kbd>Backspace</kbd> / Delete                     |
+| Сдвиг на 1 px             | Клавиши-стрелки                      | Клавиши-стрелки                                   |
+| Сдвиг на 10 px            | <kbd>⇧</kbd> + стрелки               | Shift + стрелки                                   |
+| На передний план          | ]                                    | ]                                                 |
+| На задний план            | [                                    | [                                                 |
+| Переключить видимость     | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>H</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>H</kbd> |
+| Переключить блокировку    | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>L</kbd> | <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>L</kbd> |
 
 ## Советы
 

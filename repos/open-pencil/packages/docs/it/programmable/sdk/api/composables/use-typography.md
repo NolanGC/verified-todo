@@ -27,15 +27,8 @@ const typography = useTypography()
 ## Esempio base
 
 ```ts
-const {
-  fontFamily,
-  fontWeight,
-  fontSize,
-  activeFormatting,
-  setFamily,
-  setWeight,
-  setAlign,
-} = useTypography()
+const { fontFamily, fontWeight, fontSize, activeFormatting, setFamily, setWeight, setAlign } =
+  useTypography()
 ```
 
 ## Esempi pratici
@@ -46,7 +39,7 @@ const {
 const typography = useTypography({
   loadFont: async (family, style) => {
     await myFontLoader(family, style)
-  },
+  }
 })
 ```
 

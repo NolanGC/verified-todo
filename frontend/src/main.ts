@@ -181,7 +181,10 @@ const initLoggedIn = (route: AppRoute, session: Session): LoggedIn =>
     creating: false,
     deleting: [],
     actionError: Option.none(),
-    todoList: VirtualList.init({ id: "todo-list", rowHeightPx: TODO_ROW_HEIGHT_PX }),
+    todoList: VirtualList.init({
+      id: "todo-list",
+      rowHeightPx: TODO_ROW_HEIGHT_PX,
+    }),
   });
 
 export const init: Runtime.RoutingApplicationInit<Model, Message, Flags> = (
@@ -220,7 +223,8 @@ const HomeRouteValue: AppRoute = { _tag: "Home" };
 const NavigateInternal = Command.define("NavigateInternal", {
   args: { url: S.String },
   messages: [CompletedNavigateInternal],
-  execute: ({ url }) => pushUrl(url).pipe(Effect.as(CompletedNavigateInternal())),
+  execute: ({ url }) =>
+    pushUrl(url).pipe(Effect.as(CompletedNavigateInternal())),
 });
 
 const LoadExternal = Command.define("LoadExternal", {
@@ -231,17 +235,23 @@ const LoadExternal = Command.define("LoadExternal", {
 
 const RedirectToLogin = Command.define("RedirectToLogin", {
   messages: [CompletedNavigateInternal],
-  execute: replaceUrl(loginRouter()).pipe(Effect.as(CompletedNavigateInternal())),
+  execute: replaceUrl(loginRouter()).pipe(
+    Effect.as(CompletedNavigateInternal()),
+  ),
 });
 
 const RedirectToTodos = Command.define("RedirectToTodos", {
   messages: [CompletedNavigateInternal],
-  execute: replaceUrl(todosRouter()).pipe(Effect.as(CompletedNavigateInternal())),
+  execute: replaceUrl(todosRouter()).pipe(
+    Effect.as(CompletedNavigateInternal()),
+  ),
 });
 
 const RedirectToHome = Command.define("RedirectToHome", {
   messages: [CompletedNavigateInternal],
-  execute: replaceUrl(homeRouter()).pipe(Effect.as(CompletedNavigateInternal())),
+  execute: replaceUrl(homeRouter()).pipe(
+    Effect.as(CompletedNavigateInternal()),
+  ),
 });
 
 // Cookie-authenticated across an origin split, so every call is credentialed.
@@ -284,8 +294,7 @@ const decodeTodo = S.decodeUnknownOption(Todo);
 
 export const FetchTodos = Command.define("FetchTodos", {
   messages: [GotTodos, FailedFetchTodos],
-  execute:
-    apiFetch("/api/todos").pipe(
+  execute: apiFetch("/api/todos").pipe(
     Effect.map(({ response, text }) =>
       Option.match(response.ok ? decodeTodos(parseJson(text)) : Option.none(), {
         onNone: () =>
@@ -306,19 +315,22 @@ export const CreateTodo = Command.define("CreateTodo", {
   messages: [CreatedTodo, FailedMutateTodo],
   execute: ({ title }) =>
     apiFetch("/api/todos", jsonInit("POST", { title })).pipe(
-    Effect.map(({ response, text }) =>
-      Option.match(response.ok ? decodeTodo(parseJson(text)) : Option.none(), {
-        onNone: () =>
-          FailedMutateTodo({
-            error: errorMessage(response, text, "Failed to add the todo."),
-          }),
-        onSome: (todo) => CreatedTodo({ todo }),
-      }),
+      Effect.map(({ response, text }) =>
+        Option.match(
+          response.ok ? decodeTodo(parseJson(text)) : Option.none(),
+          {
+            onNone: () =>
+              FailedMutateTodo({
+                error: errorMessage(response, text, "Failed to add the todo."),
+              }),
+            onSome: (todo) => CreatedTodo({ todo }),
+          },
+        ),
+      ),
+      Effect.catch((error) =>
+        Effect.succeed(FailedMutateTodo({ error: String(error) })),
+      ),
     ),
-    Effect.catch((error) =>
-      Effect.succeed(FailedMutateTodo({ error: String(error) })),
-    ),
-  ),
 });
 
 export const ToggleTodo = Command.define("ToggleTodo", {
@@ -326,19 +338,26 @@ export const ToggleTodo = Command.define("ToggleTodo", {
   messages: [UpdatedTodo, FailedMutateTodo],
   execute: ({ completed, id }) =>
     apiFetch(`/api/todos/${id}`, jsonInit("PATCH", { completed })).pipe(
-    Effect.map(({ response, text }) =>
-      Option.match(response.ok ? decodeTodo(parseJson(text)) : Option.none(), {
-        onNone: () =>
-          FailedMutateTodo({
-            error: errorMessage(response, text, "Failed to update the todo."),
-          }),
-        onSome: (todo) => UpdatedTodo({ todo }),
-      }),
+      Effect.map(({ response, text }) =>
+        Option.match(
+          response.ok ? decodeTodo(parseJson(text)) : Option.none(),
+          {
+            onNone: () =>
+              FailedMutateTodo({
+                error: errorMessage(
+                  response,
+                  text,
+                  "Failed to update the todo.",
+                ),
+              }),
+            onSome: (todo) => UpdatedTodo({ todo }),
+          },
+        ),
+      ),
+      Effect.catch((error) =>
+        Effect.succeed(FailedMutateTodo({ error: String(error) })),
+      ),
     ),
-    Effect.catch((error) =>
-      Effect.succeed(FailedMutateTodo({ error: String(error) })),
-    ),
-  ),
 });
 
 export const DeleteTodo = Command.define("DeleteTodo", {
@@ -346,23 +365,26 @@ export const DeleteTodo = Command.define("DeleteTodo", {
   messages: [DeletedTodo, FailedDeleteTodo],
   execute: ({ id }) =>
     apiFetch(`/api/todos/${id}`, { method: "DELETE" }).pipe(
-    Effect.map(({ response, text }) =>
-      response.ok
-        ? DeletedTodo({ id })
-        : FailedDeleteTodo({
-            id,
-            error: errorMessage(response, text, "Failed to delete the todo."),
-          }),
+      Effect.map(({ response, text }) =>
+        response.ok
+          ? DeletedTodo({ id })
+          : FailedDeleteTodo({
+              id,
+              error: errorMessage(response, text, "Failed to delete the todo."),
+            }),
+      ),
+      Effect.catch((error) =>
+        Effect.succeed(FailedDeleteTodo({ id, error: String(error) })),
+      ),
     ),
-    Effect.catch((error) =>
-      Effect.succeed(FailedDeleteTodo({ id, error: String(error) })),
-    ),
-  ),
 });
 
 // UPDATE
 
-type UpdateReturn = readonly [Model, ReadonlyArray<Command.Command<Message, never, never>>];
+type UpdateReturn = readonly [
+  Model,
+  ReadonlyArray<Command.Command<Message, never, never>>,
+];
 const withUpdateReturn = M.withReturnType<UpdateReturn>();
 
 // Entering the logged-in world from anywhere: land on the todo list,
@@ -485,7 +507,10 @@ export const update = (model: Model, message: Message): UpdateReturn =>
 
       GotVirtualListMessage: ({ message }) => {
         if (model._tag !== "LoggedIn") return [model, []];
-        const [todoList, commands] = VirtualList.update(model.todoList, message);
+        const [todoList, commands] = VirtualList.update(
+          model.todoList,
+          message,
+        );
         return [
           evo(model, { todoList: () => todoList }),
           Command.mapMessages(commands, (message) =>
@@ -624,14 +649,15 @@ const fallbackVirtualListModel = VirtualList.init({
   rowHeightPx: TODO_ROW_HEIGHT_PX,
 });
 
-export const subscriptions: Subscription.Subscriptions<Model, Message> = Subscription.lift({
-  todoListContainerEvents: VirtualList.subscriptions.containerEvents,
-})({
-  when: (model: Model) => model._tag === "LoggedIn",
-  toChildModel: (model: Model) =>
-    model._tag === "LoggedIn" ? model.todoList : fallbackVirtualListModel,
-  toParentMessage: (message) => GotVirtualListMessage({ message }),
-});
+export const subscriptions: Subscription.Subscriptions<Model, Message> =
+  Subscription.lift({
+    todoListContainerEvents: VirtualList.subscriptions.containerEvents,
+  })({
+    when: (model: Model) => model._tag === "LoggedIn",
+    toChildModel: (model: Model) =>
+      model._tag === "LoggedIn" ? model.todoList : fallbackVirtualListModel,
+    toParentMessage: (message) => GotVirtualListMessage({ message }),
+  });
 
 export const managedResources = undefined;
 
@@ -1075,7 +1101,8 @@ const loggedInView = (model: LoggedIn, h: HtmlBuilder<Message>): Document => {
   );
 
   return {
-    title: model.route._tag === "NotFound" ? "Not Found" : `Todos — ${APP_NAME}`,
+    title:
+      model.route._tag === "NotFound" ? "Not Found" : `Todos — ${APP_NAME}`,
     body: h.div(
       [...sx(h, shared.screen)],
       [navigationView(model, h), routeContent],
@@ -1134,7 +1161,11 @@ const todoItemView = (todo: Todo, h: HtmlBuilder<Message>): Html => {
           h.AriaChecked(todo.completed),
           h.OnClick(ClickedToggle({ id: todo.id, completed: !todo.completed })),
           h.AriaLabel(toggleLabel),
-          ...sx(h, styles.todoCheckbox, todo.completed && styles.todoCheckboxDone),
+          ...sx(
+            h,
+            styles.todoCheckbox,
+            todo.completed && styles.todoCheckboxDone,
+          ),
         ],
         todo.completed ? [checkIcon(h)] : [],
       ),
@@ -1161,10 +1192,7 @@ const todoListView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
     M.tagsExhaustive({
       TodosLoading: () => h.div([...sx(h, styles.status)], ["Loading…"]),
       TodosFailed: ({ error }) =>
-        h.div(
-          [...sx(h, styles.listError), h.Role("alert")],
-          [error],
-        ),
+        h.div([...sx(h, styles.listError), h.Role("alert")], [error]),
       TodosLoaded: ({ todos }) => {
         // In-flight deletes are excluded from rows, empty state and count.
         const visible = Array.filter(
@@ -1182,7 +1210,8 @@ const todoListView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
             items: visible,
             itemToKey: (todo) => todo.id,
             itemToView: (todo) => todoItemView(todo, h),
-            containerClassName: stylex.props(styles.todoListContainer).className,
+            containerClassName: stylex.props(styles.todoListContainer)
+              .className,
           },
           toParentMessage: (message) => GotVirtualListMessage({ message }),
         });
@@ -1269,7 +1298,11 @@ const todosView = (model: LoggedIn, h: HtmlBuilder<Message>): Html => {
   );
 };
 
-const notFoundView = (heading: string, detail: string, h: HtmlBuilder<Message>): Html => {
+const notFoundView = (
+  heading: string,
+  detail: string,
+  h: HtmlBuilder<Message>,
+): Html => {
   return h.section(
     [...sx(h, styles.notFound)],
     [

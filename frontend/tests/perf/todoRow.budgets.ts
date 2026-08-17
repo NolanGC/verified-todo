@@ -2,11 +2,19 @@
 // docs/generated-performance-tests.md. All three cases use "manyMounted"
 // (2,000 todos, real DOM mount) since patch-size requires an actual patch()
 // call — see dataClasses.ts for why that's a smaller scale than "many".
-import { ClickedDelete, DeletedTodo, UpdatedTodo } from "../../src/main";
+import {
+  ClickedDelete,
+  ClickedToggle,
+  DeletedTodo,
+  UpdatedTodo,
+} from "../../src/main";
 import { dataClasses } from "./dataClasses";
 import type { PerfBudgets } from "./types";
 
-const target = dataClasses.manyMounted.todos[Math.floor(dataClasses.manyMounted.todos.length / 2)];
+const target =
+  dataClasses.manyMounted.todos[
+    Math.floor(dataClasses.manyMounted.todos.length / 2)
+  ];
 
 export const budgets: PerfBudgets = {
   // Toggling one item among 2,000 must only patch that row's own subtree —
@@ -15,7 +23,20 @@ export const budgets: PerfBudgets = {
   "TodoRow: Toggling --UpdatedTodo--> Viewing [manyMounted]": {
     budget: { kind: "patchSize", dataClass: "manyMounted", max: 40 },
     before: () => dataClasses.manyMounted.build(),
-    message: () => UpdatedTodo({ todo: { ...target, completed: !target.completed } }),
+    message: () =>
+      UpdatedTodo({ todo: { ...target, completed: !target.completed } }),
+  },
+
+  // User-initiated: clicking the checkbox must move the checkbox. The upper
+  // bound matches the toggle-applied edge above, since an optimistic toggle
+  // patches the same single row's subtree; the floor is what actually has
+  // teeth here, because a handler that only fires ToggleTodo and leaves the
+  // model alone scores 0 and would sail under any ceiling.
+  "TodoRow: Viewing --ClickedToggle--> Toggling [manyMounted]": {
+    budget: { kind: "patchSize", dataClass: "manyMounted", max: 40, min: 1 },
+    before: () => dataClasses.manyMounted.build(),
+    message: () =>
+      ClickedToggle({ id: target.id, completed: !target.completed }),
   },
 
   // Optimistic hide: the row disappears from `visible` immediately. Under
@@ -24,7 +45,7 @@ export const budgets: PerfBudgets = {
   // window — bounded by the window size (overscan + viewport), not list
   // size. Measured 21 mutations today (was 1 pre-virtualization).
   "TodoRow: Viewing --ClickedDelete--> Deleting [manyMounted]": {
-    budget: { kind: "patchSize", dataClass: "manyMounted", max: 40 },
+    budget: { kind: "patchSize", dataClass: "manyMounted", max: 40, min: 1 },
     before: () => dataClasses.manyMounted.build(),
     message: () => ClickedDelete({ id: target.id }),
   },

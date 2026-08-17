@@ -30,7 +30,7 @@ const {
   opacityPercent,
   cornerRadiusValue,
   toggleVisibility,
-  toggleIndependentCorners,
+  toggleIndependentCorners
 } = useAppearance()
 ```
 

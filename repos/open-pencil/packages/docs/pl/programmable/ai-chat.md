@@ -16,14 +16,14 @@ Naciśnij <kbd>⌘</kbd><kbd>J</kbd> (<kbd>Ctrl</kbd> + <kbd>J</kbd>), aby otwor
 
 ### Obsługiwani dostawcy
 
-| Dostawca | Modele | Konfiguracja |
-|----------|--------|--------------|
-| **OpenRouter** | Claude, GPT-4, Gemini, DeepSeek i inne | Klucz API z [openrouter.ai](https://openrouter.ai) |
-| **Anthropic** | Claude 3.5 Sonnet, Claude 3 Opus itp. | Klucz API z [console.anthropic.com](https://console.anthropic.com) |
-| **OpenAI** | GPT-4o, GPT-4 itp. | Klucz API z [platform.openai.com](https://platform.openai.com) |
-| **Google AI** | Gemini 2.0, Gemini 1.5 itp. | Klucz API z [aistudio.google.dev](https://aistudio.google.dev) |
-| **Kompatybilny z OpenAI** | Dowolny endpoint w formacie API OpenAI | Własny bazowy URL + klucz. Obsługuje przełączanie między API Completions i Responses. |
-| **Kompatybilny z Anthropic** | Dowolny endpoint w formacie API Anthropic | Własny bazowy URL + klucz |
+| Dostawca                     | Modele                                    | Konfiguracja                                                                          |
+| ---------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------- |
+| **OpenRouter**               | Claude, GPT-4, Gemini, DeepSeek i inne    | Klucz API z [openrouter.ai](https://openrouter.ai)                                    |
+| **Anthropic**                | Claude 3.5 Sonnet, Claude 3 Opus itp.     | Klucz API z [console.anthropic.com](https://console.anthropic.com)                    |
+| **OpenAI**                   | GPT-4o, GPT-4 itp.                        | Klucz API z [platform.openai.com](https://platform.openai.com)                        |
+| **Google AI**                | Gemini 2.0, Gemini 1.5 itp.               | Klucz API z [aistudio.google.dev](https://aistudio.google.dev)                        |
+| **Kompatybilny z OpenAI**    | Dowolny endpoint w formacie API OpenAI    | Własny bazowy URL + klucz. Obsługuje przełączanie między API Completions i Responses. |
+| **Kompatybilny z Anthropic** | Dowolny endpoint w formacie API Anthropic | Własny bazowy URL + klucz                                                             |
 
 Bez backendu i subskrypcji — klucz komunikuje się bezpośrednio z dostawcą. Żądania z przeglądarki podlegają zasadom CORS dostawcy, a niezawodność strumieniowych wywołań narzędzi zależy od wdrożenia modelu. Zobacz anglojęzyczną stronę [zgodności dostawców i modeli BYOK](/programmable/byok-provider-compatibility), aby poznać zmierzone wyniki i odtwarzalne testy.
 

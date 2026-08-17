@@ -23,7 +23,7 @@ import {
   localeSetting,
   setLocale,
   AVAILABLE_LOCALES,
-  LOCALE_LABELS,
+  LOCALE_LABELS
 } from '@open-pencil/vue'
 ```
 

@@ -44,7 +44,10 @@ const isCodeLine = (source: string, index: number): boolean => {
 
 const runSuite = (): Promise<number> =>
   new Promise((resolve) => {
-    const child = spawn("bun", ["run", "test:generated"], { cwd: FRONTEND, stdio: "ignore" });
+    const child = spawn("bun", ["run", "test:generated"], {
+      cwd: FRONTEND,
+      stdio: "ignore",
+    });
     child.on("exit", (code) => resolve(code ?? 0));
   });
 
@@ -62,13 +65,19 @@ for (const rule of RULES) {
   let index = original.indexOf(rule.find);
   while (index !== -1) {
     if (isCodeLine(original, index)) {
-      mutants.push({ rule, index, line: original.slice(0, index).split("\n").length });
+      mutants.push({
+        rule,
+        index,
+        line: original.slice(0, index).split("\n").length,
+      });
     }
     index = original.indexOf(rule.find, index + 1);
   }
 }
 const selected = mutants.slice(0, MAX_MUTANTS);
-console.log(`mutation sites found: ${mutants.length}, running ${selected.length} (cap ${MAX_MUTANTS})`);
+console.log(
+  `mutation sites found: ${mutants.length}, running ${selected.length} (cap ${MAX_MUTANTS})`,
+);
 
 const baseline = await runSuite();
 if (baseline !== 0) {
@@ -93,15 +102,20 @@ try {
     } else {
       survivors.push(mutant);
     }
-    console.log(`  [${i + 1}/${selected.length}] ${failed ? "killed " : "SURVIVED"} ${mutant.rule.name} @ line ${mutant.line}`);
+    console.log(
+      `  [${i + 1}/${selected.length}] ${failed ? "killed " : "SURVIVED"} ${mutant.rule.name} @ line ${mutant.line}`,
+    );
   }
 } finally {
   writeFileSync(SRC, original);
   unlinkSync(BAK);
 }
 
-console.log(`\nkilled ${killed}/${selected.length} (${selected.length === 0 ? 100 : Math.round((killed / selected.length) * 100)}%)`);
+console.log(
+  `\nkilled ${killed}/${selected.length} (${selected.length === 0 ? 100 : Math.round((killed / selected.length) * 100)}%)`,
+);
 if (survivors.length > 0) {
   console.log("survivors:");
-  for (const s of survivors) console.log(`  ${s.rule.name} @ src/main.ts:${s.line}`);
+  for (const s of survivors)
+    console.log(`  ${s.rule.name} @ src/main.ts:${s.line}`);
 }

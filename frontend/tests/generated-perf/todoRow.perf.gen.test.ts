@@ -6,5 +6,6 @@ import { budgets } from "../perf/todoRow.budgets";
 import { runPerfCase } from "../perf/runPerfCase";
 
 test("TodoRow: Toggling --UpdatedTodo--> Viewing [manyMounted]", () => runPerfCase(budgets["TodoRow: Toggling --UpdatedTodo--> Viewing [manyMounted]"]));
+test("TodoRow: Viewing --ClickedToggle--> Toggling [manyMounted]", () => runPerfCase(budgets["TodoRow: Viewing --ClickedToggle--> Toggling [manyMounted]"]));
 test("TodoRow: Viewing --ClickedDelete--> Deleting [manyMounted]", () => runPerfCase(budgets["TodoRow: Viewing --ClickedDelete--> Deleting [manyMounted]"]));
 test("TodoRow: Deleting --DeletedTodo--> Gone [manyMounted]", () => runPerfCase(budgets["TodoRow: Deleting --DeletedTodo--> Gone [manyMounted]"]));

@@ -21,22 +21,22 @@ Sie können mehrere Export-Einstellungen hinzufügen. Eine Live-Vorschau mit Sch
 
 ### Export-Methoden
 
-| Methode | Mac | Windows / Linux |
-|---------|-----|-----------------|
-| Tastenkürzel | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>E</kbd> | <kbd>Shift</kbd> + <kbd>Strg</kbd> + E |
-| Kontextmenü | Rechtsklick <kbd>→</kbd> Exportieren… | Rechtsklick <kbd>→</kbd> Exportieren… |
-| Eigenschaftspanel | Klick auf „Exportieren" | Klick auf „Exportieren" |
+| Methode           | Mac                                   | Windows / Linux                        |
+| ----------------- | ------------------------------------- | -------------------------------------- |
+| Tastenkürzel      | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>E</kbd>  | <kbd>Shift</kbd> + <kbd>Strg</kbd> + E |
+| Kontextmenü       | Rechtsklick <kbd>→</kbd> Exportieren… | Rechtsklick <kbd>→</kbd> Exportieren…  |
+| Eigenschaftspanel | Klick auf „Exportieren"               | Klick auf „Exportieren"                |
 
 ## Als kopieren
 
 Das Kontextmenü bietet **Als kopieren** mit mehreren Zwischenablage-Formaten:
 
-| Aktion | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Als Text kopieren | — | — |
-| Als SVG kopieren | — | — |
-| Als PNG kopieren | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>C</kbd> | <kbd>Shift</kbd> + <kbd>Strg</kbd> + C |
-| Als JSX kopieren | — | — |
+| Aktion            | Mac                                  | Windows / Linux                        |
+| ----------------- | ------------------------------------ | -------------------------------------- |
+| Als Text kopieren | —                                    | —                                      |
+| Als SVG kopieren  | —                                    | —                                      |
+| Als PNG kopieren  | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>C</kbd> | <kbd>Shift</kbd> + <kbd>Strg</kbd> + C |
+| Als JSX kopieren  | —                                    | —                                      |
 
 ## .fig-Dateioperationen
 
@@ -44,15 +44,15 @@ OpenPencil verwendet das .fig-Format — kompatibel mit Figma. Gespeicherte Date
 
 ### Dateien öffnen
 
-| Aktion | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Datei öffnen | <kbd>⌘</kbd><kbd>O</kbd> | Strg + O |
+| Aktion       | Mac                      | Windows / Linux |
+| ------------ | ------------------------ | --------------- |
+| Datei öffnen | <kbd>⌘</kbd><kbd>O</kbd> | Strg + O        |
 
 ### Dateien speichern
 
-| Aktion | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Speichern | <kbd>⌘</kbd><kbd>S</kbd> | Strg + S |
+| Aktion          | Mac                                  | Windows / Linux                        |
+| --------------- | ------------------------------------ | -------------------------------------- |
+| Speichern       | <kbd>⌘</kbd><kbd>S</kbd>             | Strg + S                               |
 | Speichern unter | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd> | <kbd>Shift</kbd> + <kbd>Strg</kbd> + S |
 
 - **Speichern** überschreibt die aktuelle Datei ohne Dialog
@@ -64,13 +64,13 @@ Aus OpenPencil exportierte Dateien können in Figma geöffnet werden und umgekeh
 
 ## Tastenkürzel
 
-| Aktion | Mac | Windows / Linux |
-|--------|-----|-----------------|
+| Aktion              | Mac                                  | Windows / Linux                        |
+| ------------------- | ------------------------------------ | -------------------------------------- |
 | Auswahl exportieren | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>E</kbd> | <kbd>Shift</kbd> + <kbd>Strg</kbd> + E |
-| Als PNG kopieren | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>C</kbd> | <kbd>Shift</kbd> + <kbd>Strg</kbd> + C |
-| Datei öffnen | <kbd>⌘</kbd><kbd>O</kbd> | Strg + O |
-| Speichern | <kbd>⌘</kbd><kbd>S</kbd> | Strg + S |
-| Speichern unter | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd> | <kbd>Shift</kbd> + <kbd>Strg</kbd> + S |
+| Als PNG kopieren    | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>C</kbd> | <kbd>Shift</kbd> + <kbd>Strg</kbd> + C |
+| Datei öffnen        | <kbd>⌘</kbd><kbd>O</kbd>             | Strg + O                               |
+| Speichern           | <kbd>⌘</kbd><kbd>S</kbd>             | Strg + S                               |
+| Speichern unter     | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd> | <kbd>Shift</kbd> + <kbd>Strg</kbd> + S |
 
 ## Tipps
 

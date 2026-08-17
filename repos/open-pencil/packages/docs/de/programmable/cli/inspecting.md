@@ -8,11 +8,13 @@ description: Knotenbäume durchsuchen, nach Name oder Typ suchen und Eigenschaft
 Das CLI ermöglicht es, `.fig`-Dateien zu erkunden, ohne den Editor zu öffnen. Jeder Befehl funktioniert auch mit der laufenden App — lass einfach das Dateiargument weg.
 
 ::: tip Installation
+
 ```sh
 npm install -g @open-pencil/cli
 # oder
 brew install open-pencil/tap/open-pencil
 ```
+
 :::
 
 ## Dokumentinformationen

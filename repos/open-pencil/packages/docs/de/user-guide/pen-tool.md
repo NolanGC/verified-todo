@@ -33,10 +33,10 @@ Pfade verwenden das Vektornetzwerk-Datenmodell statt einfacher Punktlisten. Vekt
 
 ## Tastenkürzel
 
-| Aktion | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Stiftwerkzeug | <kbd>P</kbd> | <kbd>P</kbd> |
-| Offenen Pfad bestätigen | <kbd>Escape</kbd> | Escape |
+| Aktion                  | Mac               | Windows / Linux |
+| ----------------------- | ----------------- | --------------- |
+| Stiftwerkzeug           | <kbd>P</kbd>      | <kbd>P</kbd>    |
+| Offenen Pfad bestätigen | <kbd>Escape</kbd> | Escape          |
 
 ## Tipps
 

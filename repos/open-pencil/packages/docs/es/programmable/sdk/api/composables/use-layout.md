@@ -26,15 +26,8 @@ const layout = useLayout()
 ## Ejemplo básico
 
 ```ts
-const {
-  isGrid,
-  isFlex,
-  widthSizing,
-  heightSizing,
-  setAxisSizing,
-  updateAxisSize,
-  commitAxisSize,
-} = useLayout()
+const { isGrid, isFlex, widthSizing, heightSizing, setAxisSizing, updateAxisSize, commitAxisSize } =
+  useLayout()
 ```
 
 ## Ejemplos prácticos

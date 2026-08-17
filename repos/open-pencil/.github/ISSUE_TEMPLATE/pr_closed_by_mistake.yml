@@ -1,6 +1,6 @@
 name: PR closed by mistake
 description: Ask us to re-check a low-effort PR closure
-title: "PR closure review: "
+title: 'PR closure review: '
 labels: [question]
 body:
   - type: markdown

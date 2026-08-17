@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import DefaultTheme from 'vitepress/theme'
 import { useData } from 'vitepress'
+import DefaultTheme from 'vitepress/theme'
+
 import SchemaOrg from './SchemaOrg.vue'
 
 const { Layout } = DefaultTheme
@@ -11,10 +12,7 @@ const { frontmatter } = useData()
   <Layout>
     <template #home-hero-after>
       <div v-if="frontmatter.layout === 'home'" class="screenshot">
-        <img
-          src="/screenshot.png"
-          alt="OpenPencil editor with a Material 3 design file open"
-        />
+        <img src="/screenshot.png" alt="OpenPencil editor with a Material 3 design file open" />
       </div>
     </template>
     <template #home-features-after>

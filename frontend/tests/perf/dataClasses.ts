@@ -49,7 +49,9 @@ const buildModel = (overrides: ModelOverrides): Model => ({
   _tag: "LoggedIn",
   route: TodosRoute(),
   session,
-  todos: overrides.loading ? TodosLoading() : TodosLoaded({ todos: overrides.todos ?? [] }),
+  todos: overrides.loading
+    ? TodosLoading()
+    : TodosLoaded({ todos: overrides.todos ?? [] }),
   newTitle: overrides.newTitle ?? "",
   creating: overrides.creating ?? false,
   deleting: overrides.deleting ?? [],
@@ -68,7 +70,13 @@ const MANY_MOUNTED_COUNT = 2_000;
 const manyTodos = makeTodos(MANY_COUNT);
 const manyMountedTodos = makeTodos(MANY_MOUNTED_COUNT);
 
-export const dataClasses: Record<DataClass, { readonly todos: ReadonlyArray<Todo>; readonly build: (overrides?: Omit<ModelOverrides, "todos">) => Model }> = {
+export const dataClasses: Record<
+  DataClass,
+  {
+    readonly todos: ReadonlyArray<Todo>;
+    readonly build: (overrides?: Omit<ModelOverrides, "todos">) => Model;
+  }
+> = {
   empty: {
     todos: [],
     build: (overrides = {}) => buildModel({ ...overrides, todos: [] }),
@@ -79,6 +87,7 @@ export const dataClasses: Record<DataClass, { readonly todos: ReadonlyArray<Todo
   },
   manyMounted: {
     todos: manyMountedTodos,
-    build: (overrides = {}) => buildModel({ ...overrides, todos: manyMountedTodos }),
+    build: (overrides = {}) =>
+      buildModel({ ...overrides, todos: manyMountedTodos }),
   },
 };

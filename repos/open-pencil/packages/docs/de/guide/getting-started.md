@@ -8,13 +8,13 @@ OpenPencil läuft im Browser — keine Installation nötig. Öffne [app.openpenc
 
 Vorgefertigte Binärdateien für macOS, Windows und Linux sind auf der [Releases-Seite](https://github.com/open-pencil/open-pencil/releases/latest) verfügbar.
 
-| Plattform | Download |
-|-----------|----------|
-| macOS (Apple Silicon) | `.dmg` (aarch64) |
-| macOS (Intel) | `.dmg` (x64) |
-| Windows (x64) | `.msi` / `.exe` |
-| Windows (ARM) | `.msi` / `.exe` |
-| Linux (x64) | `.AppImage` / `.deb` |
+| Plattform             | Download             |
+| --------------------- | -------------------- |
+| macOS (Apple Silicon) | `.dmg` (aarch64)     |
+| macOS (Intel)         | `.dmg` (x64)         |
+| Windows (x64)         | `.msi` / `.exe`      |
+| Windows (ARM)         | `.msi` / `.exe`      |
+| Linux (x64)           | `.AppImage` / `.deb` |
 
 ## Aus Quellcode bauen
 
@@ -41,16 +41,16 @@ bun run dev
 
 ## Verfügbare Befehle
 
-| Befehl | Beschreibung |
-|--------|--------------|
-| `bun run dev` | Entwicklungsserver mit HMR |
-| `bun run build` | Produktions-Build |
-| `bun run check` | Lint (oxlint) + Typprüfung (tsgo) |
-| `bun run test` | E2E visuelle Regression (Playwright) |
-| `bun run test:update` | Screenshot-Baselines erneuern |
-| `bun run test:unit` | Unit-Tests (bun:test) |
-| `bun run docs:dev` | Dokumentations-Entwicklungsserver |
-| `bun run docs:build` | Dokumentationsseite bauen |
+| Befehl                | Beschreibung                         |
+| --------------------- | ------------------------------------ |
+| `bun run dev`         | Entwicklungsserver mit HMR           |
+| `bun run build`       | Produktions-Build                    |
+| `bun run check`       | Lint (oxlint) + Typprüfung (tsgo)    |
+| `bun run test`        | E2E visuelle Regression (Playwright) |
+| `bun run test:update` | Screenshot-Baselines erneuern        |
+| `bun run test:unit`   | Unit-Tests (bun:test)                |
+| `bun run docs:dev`    | Dokumentations-Entwicklungsserver    |
+| `bun run docs:build`  | Dokumentationsseite bauen            |
 
 ## Desktop-App (Tauri)
 

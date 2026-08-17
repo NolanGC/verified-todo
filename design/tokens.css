@@ -1,15 +1,15 @@
 :root {
-  --color-page: #0A0A0A;
+  --color-page: #0a0a0a;
   --color-surface: #161616;
   --color-surface-hover: #202020;
   --color-divider: #262626;
   --color-border: #262626;
   --color-border-control: #333333;
-  --color-text: #FFFFFF;
+  --color-text: #ffffff;
   --color-text-muted: #666666;
   --color-text-faint: #333333;
-  --color-text-danger: #C4614A;
-  --color-danger: #8A3A2E;
+  --color-text-danger: #c4614a;
+  --color-danger: #8a3a2e;
   --font-sans: Inter;
   --font-serif: Instrument Serif;
   --text-xs: 12px;

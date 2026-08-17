@@ -1,6 +1,6 @@
 ---
 title: Modifica oggetti vettoriali
-description: "Come modificare la geometria di un percorso vettoriale: ancoraggi, maniglie di Bézier, modificatori e azioni dello strumento penna in modalità modifica."
+description: 'Come modificare la geometria di un percorso vettoriale: ancoraggi, maniglie di Bézier, modificatori e azioni dello strumento penna in modalità modifica.'
 ---
 
 # Modifica oggetti vettoriali
@@ -40,11 +40,11 @@ Questo attiva la modifica della geometria per il vettore selezionato.
 
 ## Modificatori per il trascinamento delle maniglie
 
-| Azione | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Continuo (Uniforme / Continuo) | <kbd>Cmd</kbd> + trascina | <kbd>Ctrl</kbd> + trascina |
-| Angolo (maniglie indipendenti) | <kbd>Option</kbd> + trascina | <kbd>Alt</kbd> + trascina |
-| Blocco direzione (solo lunghezza) | <kbd>Shift</kbd> + trascina | <kbd>Shift</kbd> + trascina |
+| Azione                            | Mac                          | Windows / Linux             |
+| --------------------------------- | ---------------------------- | --------------------------- |
+| Continuo (Uniforme / Continuo)    | <kbd>Cmd</kbd> + trascina    | <kbd>Ctrl</kbd> + trascina  |
+| Angolo (maniglie indipendenti)    | <kbd>Option</kbd> + trascina | <kbd>Alt</kbd> + trascina   |
+| Blocco direzione (solo lunghezza) | <kbd>Shift</kbd> + trascina  | <kbd>Shift</kbd> + trascina |
 
 ### Continuo: <kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + trascina
 

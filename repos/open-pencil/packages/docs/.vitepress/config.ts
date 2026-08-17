@@ -22,7 +22,7 @@ export default defineConfig({
 
   sitemap: {
     hostname: BASE,
-    transformItems: withAlternateSitemapLinks,
+    transformItems: withAlternateSitemapLinks
   },
 
   head: siteHead,
@@ -75,5 +75,5 @@ export default defineConfig({
 
   locales: docsLocales,
 
-  themeConfig: rootThemeConfig(),
+  themeConfig: rootThemeConfig()
 })

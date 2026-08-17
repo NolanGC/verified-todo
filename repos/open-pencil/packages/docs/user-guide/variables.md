@@ -6,6 +6,7 @@ description: Design variables, collections, modes, and fill bindings in OpenPenc
 # Variables
 
 Variables store reusable design tokens — colors, spacing values, and other properties — that can be bound to nodes. Change a variable's value and every node using it updates.
+
 ## Opening the Variables Dialog
 
 With no nodes selected, the Design tab shows page-level properties including a Variables section with collection and variable counts. Click the settings icon to open the variables dialog.

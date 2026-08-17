@@ -22,13 +22,48 @@ const createdAt = DateTime.makeUnsafe(0);
 
 // Mirrors design/spec/todos_in_loaded_many@1440.jsx: seven todos, three done.
 const todos: readonly Todo[] = [
-  { id: TodoId.make("00000000-0000-4000-8000-000000000001"), title: "Draft the quotient coverage argument", completed: false, createdAt },
-  { id: TodoId.make("00000000-0000-4000-8000-000000000002"), title: "Wire StyleX into the vitest config", completed: true, createdAt },
-  { id: TodoId.make("00000000-0000-4000-8000-000000000003"), title: "Export Paper frames for the todos route", completed: false, createdAt },
-  { id: TodoId.make("00000000-0000-4000-8000-000000000004"), title: "Write frameKey exhaustiveness test", completed: false, createdAt },
-  { id: TodoId.make("00000000-0000-4000-8000-000000000005"), title: "Pin the NixOS image for Playwright", completed: true, createdAt },
-  { id: TodoId.make("00000000-0000-4000-8000-000000000006"), title: "Normalize the machine table adapter", completed: false, createdAt },
-  { id: TodoId.make("00000000-0000-4000-8000-000000000007"), title: "Seed design tokens from Paper", completed: true, createdAt },
+  {
+    id: TodoId.make("00000000-0000-4000-8000-000000000001"),
+    title: "Draft the quotient coverage argument",
+    completed: false,
+    createdAt,
+  },
+  {
+    id: TodoId.make("00000000-0000-4000-8000-000000000002"),
+    title: "Wire StyleX into the vitest config",
+    completed: true,
+    createdAt,
+  },
+  {
+    id: TodoId.make("00000000-0000-4000-8000-000000000003"),
+    title: "Export Paper frames for the todos route",
+    completed: false,
+    createdAt,
+  },
+  {
+    id: TodoId.make("00000000-0000-4000-8000-000000000004"),
+    title: "Write frameKey exhaustiveness test",
+    completed: false,
+    createdAt,
+  },
+  {
+    id: TodoId.make("00000000-0000-4000-8000-000000000005"),
+    title: "Pin the NixOS image for Playwright",
+    completed: true,
+    createdAt,
+  },
+  {
+    id: TodoId.make("00000000-0000-4000-8000-000000000006"),
+    title: "Normalize the machine table adapter",
+    completed: false,
+    createdAt,
+  },
+  {
+    id: TodoId.make("00000000-0000-4000-8000-000000000007"),
+    title: "Seed design tokens from Paper",
+    completed: true,
+    createdAt,
+  },
 ];
 
 const baseModel = (): Omit<Extract<Model, { _tag: "LoggedIn" }>, "todos"> => ({

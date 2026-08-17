@@ -60,12 +60,9 @@ The convenience helpers run the full pipeline:
 ```ts
 import { htmlToSceneGraph } from '@open-pencil/dom-css'
 
-const graph = await htmlToSceneGraph(
-  '<article class="card"><h1>OpenPencil</h1></article>',
-  {
-    cssText: '.card { display: flex; gap: 12px; width: 320px; padding: 24px; }'
-  }
-)
+const graph = await htmlToSceneGraph('<article class="card"><h1>OpenPencil</h1></article>', {
+  cssText: '.card { display: flex; gap: 12px; width: 320px; padding: 24px; }'
+})
 ```
 
 For DesignDOM output without creating a scene graph, use `htmlToDesignDocument()`.

@@ -64,10 +64,24 @@ export const runPerfCase = (kase: PerfCase): void => {
     return;
   }
 
-  const mutations = countPatchMutations(bodyOf(renderStandalone(before)), bodyOf(renderStandalone(after)));
+  const mutations = countPatchMutations(
+    bodyOf(renderStandalone(before)),
+    bodyOf(renderStandalone(after)),
+  );
   if (mutations > kase.budget.max) {
     throw new Error(
       `patch mutations ${mutations} exceed budget ${kase.budget.max} (data class: ${kase.budget.dataClass})`,
+    );
+  }
+  // The floor is the responsiveness half of the budget: this edge is one a
+  // user triggers, so the render it produces has to differ from the render
+  // before it. Zero mutations means the click landed and the screen did not
+  // move — the user waits on the network to find out anything happened.
+  if (kase.budget.min !== undefined && mutations < kase.budget.min) {
+    throw new Error(
+      `patch mutations ${mutations} below responsiveness floor ${kase.budget.min} ` +
+        `(data class: ${kase.budget.dataClass}) — this edge is user-initiated, so it must ` +
+        `produce visible feedback in the same tick, without waiting for a command to resolve`,
     );
   }
 };

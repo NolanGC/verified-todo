@@ -2,11 +2,11 @@
 
 ## Panoramica
 
-| Type | Framework | Command | Location |
-|------|-----------|---------|----------|
-| E2E visual regression | Playwright | `bun run test` | `tests/e2e/` |
-| Figma CDP reference | Playwright | `bun run test:figma` | `tests/figma/` |
-| Unit tests | bun:test | `bun run test:unit` | `tests/engine/` |
+| Type                  | Framework  | Command              | Location        |
+| --------------------- | ---------- | -------------------- | --------------- |
+| E2E visual regression | Playwright | `bun run test`       | `tests/e2e/`    |
+| Figma CDP reference   | Playwright | `bun run test:figma` | `tests/figma/`  |
+| Unit tests            | bun:test   | `bun run test:unit`  | `tests/engine/` |
 
 ## Regressione visuale E2E
 
@@ -39,14 +39,14 @@ bun run test:unit
 
 ## Copertura test E2E
 
-| Test file | Scope |
-|-----------|-------|
-| `tests/e2e/layers-panel.spec.ts` | Layers panel |
-| `tests/e2e/visual.spec.ts` | Visual regression |
+| Test file                        | Scope             |
+| -------------------------------- | ----------------- |
+| `tests/e2e/layers-panel.spec.ts` | Layers panel      |
+| `tests/e2e/visual.spec.ts`       | Visual regression |
 
 ## Obiettivi di prestazione
 
-| Metric | Target |
-|--------|--------|
-| E2E suite | < 3s |
+| Metric     | Target |
+| ---------- | ------ |
+| E2E suite  | < 3s   |
 | Unit tests | < 50ms |

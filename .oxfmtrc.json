@@ -11,6 +11,7 @@
   },
   "ignorePatterns": [
     ".alchemy/**",
+    "**/*.gen.test.ts",
     "repos/**",
     "dist/**",
     "frontend/dist/**",

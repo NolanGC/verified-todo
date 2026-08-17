@@ -2,25 +2,25 @@
 
 ## Core Technologies
 
-| Layer | Technology | Why |
-|-------|-----------|-----|
-| **Rendering** | Skia CanvasKit WASM | Same engine as Figma — proven performance, GPU-accelerated, pixel-perfect |
-| **UI Framework** | Vue 3 + VueUse | Reactive composition API, excellent TypeScript support |
-| **Components** | Reka UI | Headless, accessible UI primitives (tree, slider, etc.) |
-| **Styling** | Tailwind CSS 4 | Utility-first, fast iteration, dark theme |
-| **Layout** | Yoga WASM | CSS flexbox and grid engine from Meta, battle-tested in React Native |
-| **File Format** | Kiwi binary + Zstd | Figma's own format — compact, fast parsing, .fig compatible |
-| **Collaboration** | Trystero + Yjs | P2P WebRTC via MQTT signaling, CRDT sync, y-indexeddb persistence |
-| **Color** | culori | Color space conversions (HSV, RGB, hex) |
-| **AI/MCP** | MCP SDK + Hono | 90+ tools for AI coding tools, stdio + HTTP transports |
-| **JSX Transform** | Sucrase | Lightweight (201 KB) JSX → JS, synchronous, browser-compatible |
-| **Events** | nanoevents | 108 bytes, typed event emitter for SceneGraph mutations |
-| **Desktop** | Tauri v2 | ~5MB native app (vs Electron's ~100MB), Rust backend |
-| **Build** | Vite 7 | Fast HMR, native ES modules |
-| **Testing** | Playwright + bun:test | Visual regression (E2E) + fast unit tests |
-| **Linting** | oxlint | Rust-based, orders of magnitude faster than ESLint |
-| **Formatting** | oxfmt | Rust-based formatter |
-| **Type Checking** | typescript-go (tsgo) | Native Go implementation of TypeScript type checker |
+| Layer             | Technology            | Why                                                                       |
+| ----------------- | --------------------- | ------------------------------------------------------------------------- |
+| **Rendering**     | Skia CanvasKit WASM   | Same engine as Figma — proven performance, GPU-accelerated, pixel-perfect |
+| **UI Framework**  | Vue 3 + VueUse        | Reactive composition API, excellent TypeScript support                    |
+| **Components**    | Reka UI               | Headless, accessible UI primitives (tree, slider, etc.)                   |
+| **Styling**       | Tailwind CSS 4        | Utility-first, fast iteration, dark theme                                 |
+| **Layout**        | Yoga WASM             | CSS flexbox and grid engine from Meta, battle-tested in React Native      |
+| **File Format**   | Kiwi binary + Zstd    | Figma's own format — compact, fast parsing, .fig compatible               |
+| **Collaboration** | Trystero + Yjs        | P2P WebRTC via MQTT signaling, CRDT sync, y-indexeddb persistence         |
+| **Color**         | culori                | Color space conversions (HSV, RGB, hex)                                   |
+| **AI/MCP**        | MCP SDK + Hono        | 90+ tools for AI coding tools, stdio + HTTP transports                    |
+| **JSX Transform** | Sucrase               | Lightweight (201 KB) JSX → JS, synchronous, browser-compatible            |
+| **Events**        | nanoevents            | 108 bytes, typed event emitter for SceneGraph mutations                   |
+| **Desktop**       | Tauri v2              | ~5MB native app (vs Electron's ~100MB), Rust backend                      |
+| **Build**         | Vite 7                | Fast HMR, native ES modules                                               |
+| **Testing**       | Playwright + bun:test | Visual regression (E2E) + fast unit tests                                 |
+| **Linting**       | oxlint                | Rust-based, orders of magnitude faster than ESLint                        |
+| **Formatting**    | oxfmt                 | Rust-based formatter                                                      |
+| **Type Checking** | typescript-go (tsgo)  | Native Go implementation of TypeScript type checker                       |
 
 ## Key Dependencies
 
@@ -62,6 +62,6 @@ Yoga is maintained by Meta, battle-tested across billions of React Native device
 
 ## Additional Technologies
 
-| Technology | Purpose | Status |
-|-----------|---------|--------|
+| Technology       | Purpose                | Status                                                                                              |
+| ---------------- | ---------------------- | --------------------------------------------------------------------------------------------------- |
 | CSS Grid in Yoga | Grid-based auto layout | Shipped via [Yoga fork](https://github.com/open-pencil/yoga/tree/grid) (`@open-pencil/yoga-layout`) |

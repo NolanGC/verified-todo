@@ -8,15 +8,15 @@ Penpot 2.x include un renderer Rust/Skia WASM (`render-wasm/v1`) attivabile tram
 
 ## 1. Scala e dimensione del codice
 
-| Metrica | Open Pencil | Penpot |
-|---------|-------------|--------|
-| LOC totali | **~26.000** | **~299.000** |
-| File sorgente | ~143 | ~2.900 |
-| Linguaggi | TypeScript, Vue | Clojure, ClojureScript, Rust, JS, SQL, SCSS |
-| Motore di rendering | ~3.200 LOC (TS, 10 Dateien) | 22.000 LOC (Rust/Skia WASM) |
-| Codice UI | ~4.500 LOC | ~175.000 LOC (CLJS + SCSS) |
-| Backend | Nessuno (local-first) | 32.600 LOC + 151 file SQL |
-| Rapporto LOC | **1×** | **~11×** |
+| Metrica             | Open Pencil                 | Penpot                                      |
+| ------------------- | --------------------------- | ------------------------------------------- |
+| LOC totali          | **~26.000**                 | **~299.000**                                |
+| File sorgente       | ~143                        | ~2.900                                      |
+| Linguaggi           | TypeScript, Vue             | Clojure, ClojureScript, Rust, JS, SQL, SCSS |
+| Motore di rendering | ~3.200 LOC (TS, 10 Dateien) | 22.000 LOC (Rust/Skia WASM)                 |
+| Codice UI           | ~4.500 LOC                  | ~175.000 LOC (CLJS + SCSS)                  |
+| Backend             | Nessuno (local-first)       | 32.600 LOC + 151 file SQL                   |
+| Rapporto LOC        | **1×**                      | **~11×**                                    |
 
 Open Pencil è **~11× più piccolo** — e questo è il punto. Non è una semplificazione; è un'architettura fondamentalmente diversa.
 
@@ -104,14 +104,14 @@ Quando disabilitato (default), rendering come albero DOM SVG. Quando abilitato, 
 
 ### Verdetto: Rendering
 
-| Aspetto | Open Pencil | Penpot |
-|---------|-------------|--------|
-| Confine JS→WASM | Diretto (oggetti TS) | Impacchettamento binario (104 byte per forma) |
-| Modello di rendering | Immediato/ridisegno completo | Cache a tile |
-| Gestione superfici | 1 superficie | 11 superfici |
-| Overhead memoria | Basso | Alto (1024 voci cache) |
-| Complessità codice | 1.646 LOC | 22.000 LOC |
-| Codice unsafe | Nessuno | Stato globale `unsafe` |
+| Aspetto              | Open Pencil                  | Penpot                                        |
+| -------------------- | ---------------------------- | --------------------------------------------- |
+| Confine JS→WASM      | Diretto (oggetti TS)         | Impacchettamento binario (104 byte per forma) |
+| Modello di rendering | Immediato/ridisegno completo | Cache a tile                                  |
+| Gestione superfici   | 1 superficie                 | 11 superfici                                  |
+| Overhead memoria     | Basso                        | Alto (1024 voci cache)                        |
+| Complessità codice   | 1.646 LOC                    | 22.000 LOC                                    |
+| Codice unsafe        | Nessuno                      | Stato globale `unsafe`                        |
 
 ## 4. Grafo della scena e modello dati
 
@@ -173,8 +173,14 @@ Open Pencil ha un vantaggio significativo — può leggere file Figma nativament
 ```typescript
 // 110 LOC — pattern di comando inverso
 class UndoManager {
-  apply(entry) { entry.forward(); this.undoStack.push(entry) }
-  undo() { entry.inverse(); this.redoStack.push(entry) }
+  apply(entry) {
+    entry.forward()
+    this.undoStack.push(entry)
+  }
+  undo() {
+    entry.inverse()
+    this.redoStack.push(entry)
+  }
 }
 ```
 
@@ -184,24 +190,24 @@ Gestione stato via Potok. Undo con vettori di cambiamenti inversi (max 50 voci),
 
 ## 8. Esperienza sviluppatore
 
-| Metrica | Open Pencil | Penpot |
-|---------|-------------|--------|
-| Setup dev | `bun install && bun dev` | Docker Compose + JVM + Node + Rust |
-| Hot reload | Vite HMR (~50ms) | shadow-cljs (secondi) |
-| Type checking | TypeScript (strict) | Runtime (schemi Malli) |
-| Tempo build | <5s (Vite) | Minuti (JVM + CLJS + Rust WASM) |
-| Barriera prima contribuzione | Bassa (TS/Vue) | Alta (Clojure + Rust + Docker) |
-| Desktop | Tauri v2 (~5MB) | N/A (solo browser) |
+| Metrica                      | Open Pencil              | Penpot                             |
+| ---------------------------- | ------------------------ | ---------------------------------- |
+| Setup dev                    | `bun install && bun dev` | Docker Compose + JVM + Node + Rust |
+| Hot reload                   | Vite HMR (~50ms)         | shadow-cljs (secondi)              |
+| Type checking                | TypeScript (strict)      | Runtime (schemi Malli)             |
+| Tempo build                  | <5s (Vite)               | Minuti (JVM + CLJS + Rust WASM)    |
+| Barriera prima contribuzione | Bassa (TS/Vue)           | Alta (Clojure + Rust + Docker)     |
+| Desktop                      | Tauri v2 (~5MB)          | N/A (solo browser)                 |
 
 ## 9. Caratteristiche di prestazione
 
-| Scenario | Open Pencil | Penpot |
-|----------|-------------|--------|
-| Avvio a freddo | <2s (caricamento WASM) | 10s+ (server + client + WASM) |
-| Latenza operazione | <1ms (in-process) | 10-50ms (round-trip rete) |
-| Frame di render | Chiamata Skia diretta | CLJS→JS→WASM FFI→Skia |
-| Memoria base | ~50MB (tab browser) | ~300MB+ (JVM + Postgres + Valkey + browser) |
-| Capacità offline | Completa (local-first) | Nessuna (dipende dal server) |
+| Scenario           | Open Pencil            | Penpot                                      |
+| ------------------ | ---------------------- | ------------------------------------------- |
+| Avvio a freddo     | <2s (caricamento WASM) | 10s+ (server + client + WASM)               |
+| Latenza operazione | <1ms (in-process)      | 10-50ms (round-trip rete)                   |
+| Frame di render    | Chiamata Skia diretta  | CLJS→JS→WASM FFI→Skia                       |
+| Memoria base       | ~50MB (tab browser)    | ~300MB+ (JVM + Postgres + Valkey + browser) |
+| Capacità offline   | Completa (local-first) | Nessuna (dipende dal server)                |
 
 ## 10. Cosa fa meglio Penpot
 
@@ -219,17 +225,17 @@ OpenPencil include un [comando `eval`](/programmable/cli/scripting) che fornisce
 
 ## Riepilogo
 
-| Dimensione | Vincitore | Perché |
-|-----------|---------|--------|
-| **Semplicità architetturale** | Open Pencil | Un processo vs 5+ servizi |
-| **Prestazioni di rendering** | Open Pencil | CanvasKit diretto vs SVG DOM (default) o WASM impacchettato |
-| **Manutenibilità codice** | Open Pencil | ~26K LOC in 1 linguaggio vs 299K in 4+ |
-| **Compatibilità Figma** | Open Pencil | Codec Kiwi nativo vs nessun supporto .fig |
-| **Onboarding sviluppatori** | Open Pencil | TS/Vue vs Clojure/Rust/Docker |
-| **Esperienza desktop** | Open Pencil | Tauri nativo vs solo browser |
-| **Motore di layout** | Open Pencil | Yoga (provato) vs doppia implementazione |
-| **Collaborazione** | Pareggio | Penpot: server con controllo accessi; Open Pencil: P2P via Trystero + Yjs |
-| **Self-hosting** | Penpot | Docker-ready vs solo desktop |
-| **Maturità ecosistema** | Penpot | Anni di produzione vs stadio iniziale |
+| Dimensione                    | Vincitore   | Perché                                                                    |
+| ----------------------------- | ----------- | ------------------------------------------------------------------------- |
+| **Semplicità architetturale** | Open Pencil | Un processo vs 5+ servizi                                                 |
+| **Prestazioni di rendering**  | Open Pencil | CanvasKit diretto vs SVG DOM (default) o WASM impacchettato               |
+| **Manutenibilità codice**     | Open Pencil | ~26K LOC in 1 linguaggio vs 299K in 4+                                    |
+| **Compatibilità Figma**       | Open Pencil | Codec Kiwi nativo vs nessun supporto .fig                                 |
+| **Onboarding sviluppatori**   | Open Pencil | TS/Vue vs Clojure/Rust/Docker                                             |
+| **Esperienza desktop**        | Open Pencil | Tauri nativo vs solo browser                                              |
+| **Motore di layout**          | Open Pencil | Yoga (provato) vs doppia implementazione                                  |
+| **Collaborazione**            | Pareggio    | Penpot: server con controllo accessi; Open Pencil: P2P via Trystero + Yjs |
+| **Self-hosting**              | Penpot      | Docker-ready vs solo desktop                                              |
+| **Maturità ecosistema**       | Penpot      | Anni di produzione vs stadio iniziale                                     |
 
 Open Pencil è architetturalmente più snello — un renderer CanvasKit monoprocesso in ~26K LOC TypeScript, compatibile Figma per design. Penpot è una piattaforma full-stack con ~299K LOC. Open Pencil ha scripting headless, **90 strumenti AI/MCP**, export SVG e app desktop nativa.

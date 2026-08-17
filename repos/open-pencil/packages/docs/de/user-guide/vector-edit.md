@@ -1,6 +1,6 @@
 ---
 title: Vektorobjekt bearbeiten
-description: "Vektorpfad-Geometrie bearbeiten: Ankerpunkte, Bézier-Griffe, Modifikatoren und Stiftwerkzeug-Aktionen im Bearbeitungsmodus."
+description: 'Vektorpfad-Geometrie bearbeiten: Ankerpunkte, Bézier-Griffe, Modifikatoren und Stiftwerkzeug-Aktionen im Bearbeitungsmodus.'
 ---
 
 # Vektorobjekt bearbeiten
@@ -40,11 +40,11 @@ Damit wird die Geometriebearbeitung für das ausgewählte Vektorobjekt aktiviert
 
 ## Modifikatoren beim Ziehen von Griffen
 
-| Aktion | Mac | Windows / Linux |
-|--------|-----|-----------------|
-| Kontinuierlich (Glatt / Kontinuierlich) | <kbd>Cmd</kbd> + Ziehen | <kbd>Strg</kbd> + Ziehen |
-| Ecke (unabhängige Griffe) | <kbd>Option</kbd> + Ziehen | <kbd>Alt</kbd> + Ziehen |
-| Richtungssperre (nur Länge) | <kbd>Shift</kbd> + Ziehen | <kbd>Shift</kbd> + Ziehen |
+| Aktion                                  | Mac                        | Windows / Linux           |
+| --------------------------------------- | -------------------------- | ------------------------- |
+| Kontinuierlich (Glatt / Kontinuierlich) | <kbd>Cmd</kbd> + Ziehen    | <kbd>Strg</kbd> + Ziehen  |
+| Ecke (unabhängige Griffe)               | <kbd>Option</kbd> + Ziehen | <kbd>Alt</kbd> + Ziehen   |
+| Richtungssperre (nur Länge)             | <kbd>Shift</kbd> + Ziehen  | <kbd>Shift</kbd> + Ziehen |
 
 ### Kontinuierlich: <kbd>Cmd</kbd>/<kbd>Strg</kbd> + Ziehen
 

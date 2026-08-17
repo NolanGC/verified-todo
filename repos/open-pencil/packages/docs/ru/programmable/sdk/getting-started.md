@@ -35,7 +35,7 @@ import { createEditor } from '@open-pencil/core/editor'
 
 const editor = createEditor({
   width: 1200,
-  height: 800,
+  height: 800
 })
 ```
 
@@ -106,16 +106,14 @@ const { selectedCount } = useSelectionState()
 useCanvas(canvasRef, editor, {
   onReady: () => {
     console.log('Canvas ready')
-  },
+  }
 })
 </script>
 
 <template>
   <div class="grid h-full grid-rows-[1fr_auto]">
     <canvas ref="canvasRef" class="size-full" />
-    <div class="border-t px-3 py-2 text-xs text-muted">
-      Selected: {{ selectedCount }}
-    </div>
+    <div class="border-t px-3 py-2 text-xs text-muted">Selected: {{ selectedCount }}</div>
   </div>
 </template>
 ```

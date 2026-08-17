@@ -7,9 +7,13 @@ interface VNodeLike {
   readonly children?: ReadonlyArray<VNodeLike | string> | undefined;
 }
 
-export const countVNodes = (node: VNodeLike | string | null | undefined): number => {
+export const countVNodes = (
+  node: VNodeLike | string | null | undefined,
+): number => {
   if (node === null || node === undefined) return 0;
   if (typeof node === "string") return 1;
   const children = node.children ?? [];
-  return 1 + children.reduce((sum: number, child) => sum + countVNodes(child), 0);
+  return (
+    1 + children.reduce((sum: number, child) => sum + countVNodes(child), 0)
+  );
 };

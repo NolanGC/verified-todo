@@ -41,7 +41,4 @@ paths = [
   '''tests/engine/io/fig/heavy/component-metadata\.test\.ts''',
   '''tests/fixtures/figma-oracles/.*\.json'''
 ]
-regexes = [
-  '''componentKey''',
-  '''"fileKey"'''
-]
+regexes = ['''componentKey''', '''"fileKey"''']
